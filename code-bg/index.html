@@ -234,13 +234,13 @@ html,body{background:#fafbfd}
 .logo3d{will-change:auto;transition:none}
 }
 .nav__right{display:flex;align-items:center;gap:1rem}
-.share{position:relative;flex:none;width:40px;height:40px;padding:0;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;color:#000;cursor:pointer;pointer-events:auto;font:inherit;background:rgba(255,255,255,.05);backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px -10px rgba(20,28,32,.25);transition:background 300ms,transform 300ms cubic-bezier(.2,.8,.2,1),box-shadow 300ms;-webkit-tap-highlight-color:transparent}
-.share:hover{background:rgba(255,255,255,.14);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 22px -12px rgba(70,95,125,.35)}
+.share{position:relative;flex:none;width:40px;height:40px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#000;cursor:pointer;pointer-events:auto;font:inherit;background:transparent;border:1px solid rgba(255,255,255,.6);box-shadow:0 0 0 .5px rgba(40,55,70,.1),inset 0 1px 0 rgba(255,255,255,.35);transition:background 300ms,transform 300ms cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
+.share:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
 .share:active{transform:scale(.93)}
 .share:focus-visible{outline:2px solid rgba(0,0,0,.5);outline-offset:3px}
 .share__toast{position:absolute;top:calc(100% + 10px);right:0;white-space:nowrap;font-size:.75rem;letter-spacing:.025em;padding:.4rem .75rem;border-radius:999px;background:rgba(255,255,255,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.55);box-shadow:0 6px 18px -10px rgba(20,28,32,.25);opacity:0;transform:translateY(-4px);transition:opacity 250ms,transform 250ms;pointer-events:none}
 .share.is-copied .share__toast{opacity:1;transform:none}
-@media (pointer:coarse){.share{width:44px;height:44px;backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.12))}.share:hover{transform:none}}
+@media (pointer:coarse){.share{width:44px;height:44px}.share:hover{transform:none;background:transparent}}
 </style>
 </head>
 <body>
