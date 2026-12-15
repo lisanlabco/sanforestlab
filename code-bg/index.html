@@ -224,6 +224,7 @@ html,body{background:#fafbfd}
 .lg-hi{opacity:1}
 }
 @media (max-width:767px) and (max-height:640px){.logo3d{width:min(74vw,320px)}}
+@media (pointer:fine){html{cursor:grab}}html.is-grabbing,html.is-grabbing *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
 </style>
 </head>
 <body>
@@ -362,9 +363,27 @@ html,body{background:#fafbfd}
     var vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
     tx=px/vw*2-1;ty=py/vh*2-1});
   window.addEventListener('pointerout',function(e){if(!e.relatedTarget){px=null;py=null}});
-  function endTouch(e){if(e.pointerType!=='mouse'){px=null;py=null}}
+  function endTouch(e){if(e.pointerType!=='mouse'&&tid===null){px=null;py=null}}
   window.addEventListener('pointerup',endTouch);window.addEventListener('pointercancel',endTouch);
-  window.addEventListener('pointerdown',function(e){if(still)return;px=e.clientX;py=e.clientY;ripples.push({x:e.clientX,y:e.clientY,t:performance.now()/1000});if(ripples.length>5)ripples.shift()});
+  // 拖曳撥動：手指／滑鼠按住背景拖，玻璃被推開，放開後慢慢彈回（不攔捲動、不擋按鈕）
+  var drag=null,dox=0,doy=0,dvx=0,dvy=0,dgx=0,dgy=0,dragS=0,downX=0,downY=0,downT=0;
+  function onUI(t){return !!(t&&t.closest&&t.closest('a,button,input,textarea,select,label,.menu.is-open'))}
+  function dStart(x,y){if(still)return;drag={sx:x,sy:y,x:x,y:y};dgx=x-dox;dgy=y-doy;dvx=dvy=0}
+  function dMove(x,y){if(drag){drag.x=x;drag.y=y}}
+  function dEnd(){if(drag){drag=null;document.documentElement.classList.remove('is-grabbing')}}
+  function tap(x,y){if(still)return;ripples.push({x:x,y:y,t:performance.now()/1000});if(ripples.length>5)ripples.shift()}
+  window.addEventListener('pointerdown',function(e){if(still)return;px=e.clientX;py=e.clientY;downX=e.clientX;downY=e.clientY;downT=1;
+    if(e.pointerType==='mouse'&&e.button===0&&!onUI(e.target)){e.preventDefault();dStart(e.clientX,e.clientY);document.documentElement.classList.add('is-grabbing')}});
+  window.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')dMove(e.clientX,e.clientY)});
+  window.addEventListener('pointerup',function(e){if(downT&&Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY)<10)tap(e.clientX,e.clientY);downT=0;if(e.pointerType==='mouse')dEnd()});
+  window.addEventListener('blur',dEnd);
+  // 觸控用 passive 的 touch 事件：不呼叫 preventDefault，所以點按鈕、捲動、縮放都照常
+  var tid=null;
+  window.addEventListener('touchstart',function(e){var t=e.changedTouches[0];if(tid!==null||onUI(e.target))return;tid=t.identifier;dStart(t.clientX,t.clientY);px=t.clientX;py=t.clientY},{passive:true});
+  function findT(e){for(var i=0;i<e.changedTouches.length;i++)if(e.changedTouches[i].identifier===tid)return e.changedTouches[i];return null}
+  window.addEventListener('touchmove',function(e){var t=findT(e);if(!t)return;dMove(t.clientX,t.clientY);px=t.clientX;py=t.clientY},{passive:true});
+  function tEnd(e){if(findT(e)){tid=null;dEnd();px=null;py=null}}
+  window.addEventListener('touchend',tEnd,{passive:true});window.addEventListener('touchcancel',tEnd,{passive:true});
   if(video.getAttribute('src')){
     // 影片只當素材：每格畫進背景 canvas，再疊上毛玻璃形狀，卡片才折射得到
     video.addEventListener('loadeddata',function(){videoReady=true;var p=video.play();if(p&&p.catch)p.catch(function(){})});
@@ -416,7 +435,7 @@ html,body{background:#fafbfd}
     var vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
     var fs=[
 'precision highp float;',
-'uniform vec2 uRes;uniform float uT;uniform vec2 uC;uniform float uU;uniform vec2 uP;uniform vec3 uM;uniform vec3 uR[3];',
+'uniform vec2 uRes;uniform float uT;uniform vec2 uC;uniform float uU;uniform vec2 uP;uniform vec3 uM;uniform vec3 uR[3];uniform vec4 uD;uniform float uG;',
 'float shape(vec2 p,vec2 c,vec2 r,float rot,float t,vec3 ph){',
 ' vec2 q=p-c;float cs=cos(rot),sn=sin(rot);q=vec2(cs*q.x+sn*q.y,-sn*q.x+cs*q.y);q/=r;',
 ' float a=atan(q.y,q.x);',
@@ -430,7 +449,10 @@ html,body{background:#fafbfd}
 ' vec3 col=vec3(.980,.984,.992);',
 // 手指／游標附近像隔著透鏡：玻璃微微被放大、往那邊彎
 ' vec2 m=(uM.xy-uC)/uU;vec2 dm=p-m;float lk=exp(-dot(dm,dm)/.045);',
-' p-=dm*lk*.3*uM.z;',
+' p-=dm*lk*.3*uM.z*(1.-uG*.75);float hl=lk*uM.z;',
+// 拖曳撥動：手指底下那塊玻璃跟著被推過去，整片也稍微一起動
+' vec2 dO=uD.zw/uU;vec2 gq=p-(uD.xy-uC)/uU;float gw=exp(-dot(gq,gq)/.09);',
+' p-=dO*(gw+.08);',
 // 點一下：玻璃上散開一圈很淡的折射波（GPU 算，不卡）
 ' float rw=0.;',
 ' for(int i=0;i<3;i++){vec3 r=uR[i];if(r.z<0.||r.z>1.6)continue;',
@@ -446,20 +468,20 @@ html,body{background:#fafbfd}
 // 後面那顆：彩虹玻璃
 ' float inA=smoothstep(px,-px,dA);',
 ' col=mix(col,vec3(.935,.968,.952),inA*.55);',
-' float hA=atan(pA.y-cA.y,pA.x-cA.x)/6.2832+t*.025+pA.x*.35;vec3 irA=irid(hA);',
+' float hA=atan(pA.y-cA.y,pA.x-cA.x)/6.2832+t*.025+pA.x*.35+hl*(.3+.15*sin(uT*1.3));vec3 irA=irid(hA);',
 ' float bandA=inA*exp(-pow(max(-dA,0.)/.045,1.5));',
-' col=mix(col,irA,bandA*.34);',
+' col=mix(col,irA,bandA*(.34+hl*.4));',
 ' col=mix(col,irA,exp(-max(dA,0.)/.012)*(1.-inA)*.18);',
 ' float lineA=exp(-sq(dA/(px*1.2+.0025)));',
-' col=mix(col,mix(irA,vec3(1.),.35),lineA*.75);',
+' col=mix(col,mix(irA,vec3(1.),.35-hl*.25),clamp(lineA*(.75+hl*.35),0.,1.));',
 // 裡面的彩虹折線
 ' float inC=smoothstep(px,-px,dC)*inA;',
 ' col=mix(col,vec3(.962,.982,.972),inC*.3);',
-' vec3 irC=irid(atan(pA.y-cA.y-.05,pA.x-cA.x-.07)/6.2832-t*.03+pA.y*.5+.2);',
+' vec3 irC=irid(atan(pA.y-cA.y-.05,pA.x-cA.x-.07)/6.2832-t*.03+pA.y*.5+.2+hl*.3);',
 ' float aC=atan(pA.y-cA.y-.05,pA.x-cA.x-.07);float mC=1.-.8*exp(-sq((aC-.45)/.7));',
 ' float rib=exp(-sq(dC/.013))*inA*mC;',
 ' float core=exp(-sq((dC+.004)/(.0025+px)))*inA*mC;',
-' col=mix(col,irC,rib*.58);col=mix(col,vec3(1.),core*.6);',
+' col=mix(col,irC,clamp(rib*(.58+hl*.4),0.,1.));col=mix(col,vec3(1.),core*.6);',
 // 前面那顆：薄荷綠玻璃，厚邊
 ' float inB=smoothstep(px,-px,dB);',
 ' col=mix(col,vec3(.925,.965,.945),inB*.4);',
@@ -469,6 +491,9 @@ html,body{background:#fafbfd}
 ' col=mix(col,vec3(.72,.86,.80),exp(-sq(dB/(px+.002)))*.35);',
 ' col=mix(col,vec3(.80,.92,.87),exp(-max(dB,0.)/.01)*(1.-inB)*.12);',
 ' float aB=atan(pB.y-cB.y,pB.x-cB.x);',
+// 薄荷那顆的邊在手指旁邊也透出彩虹
+' vec3 irB=irid(aB/6.2832+t*.03+pB.y*.4+hl*.35);',
+' col=mix(col,irB,clamp((rimB*.5+exp(-sq(dB/(px+.004)))*.6)*hl,0.,1.));',
 ' float gl1=exp(-sq((aB-.55-.18*sin(t*.2))/.09))*exp(-sq((dB+.011)/(.005+px)));',
 ' float aA=atan(pA.y-cA.y,pA.x-cA.x);',
 ' float gl2=exp(-sq((aA+2.35+.2*sin(t*.17))/.12))*exp(-sq((dA+.006)/(.004+px)));',
@@ -487,7 +512,7 @@ html,body{background:#fafbfd}
     var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     var loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-    ['uRes','uT','uC','uU','uP','uM','uR'].forEach(function(n){glU[n]=gl.getUniformLocation(pr,n)});
+    ['uRes','uT','uC','uU','uP','uM','uR','uD','uG'].forEach(function(n){glU[n]=gl.getUniformLocation(pr,n)});
   }catch(e){gl=null}})();
   var lensT=0,lensS=0,lmx=0,lmy=0;
   function drawGL(t,w,h){
@@ -507,6 +532,19 @@ html,body{background:#fafbfd}
     if(px!==null){var gx=px*DPR,gy=py*DPR;if(lensS<.01){lmx=gx;lmy=gy}else{var f=Math.min(1,dt*10);lmx+=(gx-lmx)*f;lmy+=(gy-lmy)*f}}
     lensS+=(on-lensS)*Math.min(1,dt*(on?5:2.5));
     gl.uniform3f(glU.uM,lmx,lmy,lensS);
+    var vw=w/DPR,vh=h/DPR,mD=Math.min(vw,vh)*.2;
+    if(drag&&!still){
+      if(!document.documentElement.classList.contains('is-grabbing')&&Math.abs(drag.x-drag.sx)+Math.abs(drag.y-drag.sy)>3&&tid===null)document.documentElement.classList.add('is-grabbing');
+      var rx=drag.x-drag.sx,ry=drag.y-drag.sy,L=Math.sqrt(rx*rx+ry*ry),k=L>0?mD*Math.tanh(L/mD)/L:0,f2=Math.min(1,dt*16);
+      var nx=dox+(rx*k-dox)*f2,ny=doy+(ry*k-doy)*f2;if(dt>0){dvx=(nx-dox)/dt;dvy=(ny-doy)/dt}dox=nx;doy=ny;dgx=drag.sx;dgy=drag.sy;
+    }else if(dox||doy||dvx||dvy){
+      // 放開後像果凍：慢慢彈回，會晃一兩下
+      var n=Math.max(1,Math.ceil(dt/.008)),h2=dt/n;
+      for(var j=0;j<n;j++){dvx+=(-22*dox-4.2*dvx)*h2;dvy+=(-22*doy-4.2*dvy)*h2;dox+=dvx*h2;doy+=dvy*h2}
+      if(Math.abs(dox)+Math.abs(doy)<.05&&Math.abs(dvx)+Math.abs(dvy)<.5){dox=doy=dvx=dvy=0}
+    }
+    dragS+=((drag?1:0)-dragS)*Math.min(1,dt*6);
+    gl.uniform4f(glU.uD,(dgx+dox)*DPR,(dgy+doy)*DPR,dox*DPR,doy*DPR);gl.uniform1f(glU.uG,dragS);
     var ra=new Float32Array(9);
     for(var i=0;i<3;i++){var r=ripples[ripples.length-1-i];
       if(r&&!still){ra[i*3]=r.x*DPR;ra[i*3+1]=r.y*DPR;ra[i*3+2]=t-r.t}else{ra[i*3+2]=-1}}
