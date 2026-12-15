@@ -424,14 +424,14 @@ html,body{background:#fafbfd}
   // 互動：背景跟著滑鼠／手指微微位移（視差），游標處有一圈柔光，點一下會有玻璃水波
   var tx=0,ty=0,sx=0,sy=0,ripples=[],lastT=0;
   function drawCover(src,iw,ih,w,h){
-    var z=still?1:1.06,c,dw,dh,ox,oy;
+    var z=still?1:1.025,c,dw,dh,ox,oy;
     if(h>w*1.1){
       // 直的手機螢幕：不硬撐滿，把玻璃縮到約一個螢幕寬、放在上半部，其餘是同色的白底
       c=w*1.25/iw;dw=iw*c;dh=ih*c;
       ox=(w-dw)/2-sx*w*.03;oy=h*.3-dh/2-sy*h*.012;
     }else{
       c=Math.max(w/iw,h/ih)*z;dw=iw*c;dh=ih*c;
-      ox=(w-dw)/2-sx*w*.022;oy=(h-dh)/2-sy*h*.022;
+      ox=(w-dw)/2-sx*(dw-w)*.45;oy=(h-dh)/2-sy*(dh-h)*.45;
     }
     try{bctx.drawImage(src,ox,oy,dw,dh)}catch(e){}
   }
