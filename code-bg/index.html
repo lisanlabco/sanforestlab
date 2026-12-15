@@ -218,10 +218,10 @@ html,body{background:#fafbfd}
 /* 手機版 logo 明顯一點：放大，厚度和邊緣加深一些，仍然是無色透明玻璃 */
 @media (max-width:767px){
 .logo3d{width:min(88vw,400px);margin-bottom:1rem}
-.lg-depth{background:rgba(85,105,130,.075);filter:blur(.4px)}
-.lg-shadow{opacity:.2;filter:blur(8px)}.lg-shadow .lg{background:#4a5c72}
-.lg-glass{background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 55%,rgba(225,232,240,.25) 100%)}
-.lg-hi{opacity:1}
+.lg-depth{background:rgba(170,185,200,.06);filter:none}
+.lg-shadow{opacity:.1;filter:blur(10px)}.lg-shadow .lg{background:#8a9bb0}
+.lg-glass{background:linear-gradient(180deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,.18) 55%,rgba(236,241,246,.3) 100%)}
+.lg-hi{opacity:1}.lg-hi image{filter:url(#logo-bevel-m)}
 }
 @media (max-width:767px) and (max-height:640px){.logo3d{width:min(74vw,320px)}}
 @media (pointer:fine){html{cursor:grab}}html.is-grabbing,html.is-grabbing *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
@@ -252,6 +252,24 @@ html,body{background:#fafbfd}
       <feFlood flood-color="#ffffff" flood-opacity=".9"/>
       <feComposite in2="topi" operator="in" result="topline"/>
       <feMerge><feMergeNode in="darkedge"/><feMergeNode in="topline"/><feMergeNode in="spi"/></feMerge>
+    </filter>
+    <filter id="logo-bevel-m" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="5" specularConstant=".9" specularExponent="30" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="270" elevation="55"/></feSpecularLighting>
+      <feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="sb"/>
+      <feComposite in="SourceAlpha" in2="sb" operator="out" result="edge"/>
+      <feGaussianBlur in="edge" stdDeviation="1.5" result="edgeb"/>
+      <feComposite in="edgeb" in2="SourceAlpha" operator="in" result="edgei"/>
+      <feFlood flood-color="#a9b8c6" flood-opacity=".7"/>
+      <feComposite in2="edgei" operator="in" result="coolEdge"/>
+      <feOffset in="SourceAlpha" dy="10" result="down"/>
+      <feComposite in="SourceAlpha" in2="down" operator="out" result="top"/>
+      <feGaussianBlur in="top" stdDeviation="1.5" result="topb"/>
+      <feComposite in="topb" in2="SourceAlpha" operator="in" result="topi"/>
+      <feFlood flood-color="#ffffff" flood-opacity="1"/>
+      <feComposite in2="topi" operator="in" result="topline"/>
+      <feMerge><feMergeNode in="coolEdge"/><feMergeNode in="spi"/><feMergeNode in="topline"/></feMerge>
     </filter>
     <filter id="liquid-glass-refraction" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.012 0.015" numOctaves="3" result="noise" />
