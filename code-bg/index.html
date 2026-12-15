@@ -392,7 +392,7 @@ html,body{background:#fafbfd}
   function dStart(x,y){if(still)return;drag={sx:x,sy:y,x:x,y:y};dgx=x-dox;dgy=y-doy;dvx=dvy=0}
   function dMove(x,y){if(drag){drag.x=x;drag.y=y}}
   function dEnd(){if(drag){drag=null;document.documentElement.classList.remove('is-grabbing')}}
-  function tap(x,y){if(still)return;ripples.push({x:x,y:y,t:performance.now()/1000});if(ripples.length>5)ripples.shift()}
+  function tap(x,y){}
   window.addEventListener('pointerdown',function(e){if(still)return;px=e.clientX;py=e.clientY;downX=e.clientX;downY=e.clientY;downT=1;
     if(e.pointerType==='mouse'&&e.button===0&&!onUI(e.target)){e.preventDefault();dStart(e.clientX,e.clientY);document.documentElement.classList.add('is-grabbing')}});
   window.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')dMove(e.clientX,e.clientY)});
