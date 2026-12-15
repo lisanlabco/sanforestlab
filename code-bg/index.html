@@ -217,13 +217,13 @@ html,body{background:#fafbfd}
 
 /* 手機版 logo 明顯一點：放大，厚度和邊緣加深一些，仍然是無色透明玻璃 */
 @media (max-width:767px){
-.logo3d{width:min(72vw,340px);margin-bottom:1rem}
+.logo3d{width:calc(100vw - 2.5rem);max-width:none;margin-bottom:1rem}
 .lg-depth{background:rgba(170,185,200,.06);filter:none}
 .lg-shadow{opacity:.1;filter:blur(10px)}.lg-shadow .lg{background:#8a9bb0}
 .lg-glass{background:linear-gradient(180deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,.18) 55%,rgba(236,241,246,.3) 100%)}
 .lg-hi{opacity:1}.lg-hi image{filter:url(#logo-bevel-m)}
 }
-@media (max-width:767px) and (max-height:640px){.logo3d{width:min(64vw,300px)}}
+@media (max-width:767px) and (max-height:640px){.logo3d{width:calc(100vw - 2.5rem)}}
 @media (pointer:fine){html{cursor:grab}}html.is-grabbing,html.is-grabbing *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
 </style>
 </head>
