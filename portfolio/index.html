@@ -233,6 +233,17 @@ html[data-page] .lede__title{font-size:clamp(3.2rem,10vw,7.5rem);font-weight:300
 .hero{transition:opacity .28s ease,transform .28s ease,filter .28s ease}
 html.is-leaving .hero{opacity:0;transform:translateY(-12px);filter:blur(6px)}
 @media (prefers-reduced-motion:reduce){.hero{transition:none}}
+
+/* 手機版：第一屏就看得到卡片頂端，加一個往下滑的提示 */
+.scroll-cue{display:none}
+@media (max-width:767px){
+.lede{min-height:calc(100vh - 56px - 7.5rem);min-height:calc(100dvh - 56px - env(safe-area-inset-top) - 7.5rem)}
+.scroll-cue{display:block;position:fixed;left:50%;bottom:6rem;z-index:20;width:1px;height:26px;margin-left:-.5px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.25));pointer-events:none;transition:opacity .4s ease}
+.scroll-cue::after{content:"";position:absolute;left:-2px;top:0;width:5px;height:5px;border-radius:50%;background:rgba(0,0,0,.42);animation:cue 1.6s ease-in-out infinite}
+html.scrolled .scroll-cue{opacity:0}
+}
+@keyframes cue{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(22px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.scroll-cue::after{animation:none}}
 </style>
 </head>
 <body>
@@ -303,6 +314,7 @@ html.is-leaving .hero{opacity:0;transform:translateY(-12px);filter:blur(6px)}
 </svg>
 
 <main class="hero">
+  <div class="scroll-cue" aria-hidden="true"></div>
   <div class="rule rule--left" aria-hidden="true"><span class="rule__seg rule__seg--end"></span><span class="rule__plus">+</span><span class="rule__seg rule__seg--mid"></span><span class="rule__plus">+</span><span class="rule__seg rule__seg--end"></span></div>
   <div class="rule rule--right" aria-hidden="true"><span class="rule__seg rule__seg--end"></span><span class="rule__plus">+</span><span class="rule__seg rule__seg--mid"></span><span class="rule__plus">+</span><span class="rule__seg rule__seg--end"></span></div>
 
@@ -718,6 +730,7 @@ html.is-leaving .hero{opacity:0;transform:translateY(-12px);filter:blur(6px)}
     setTimeout(function(){location.href=a.href},still?0:260);
   });
   window.addEventListener('pageshow',function(){document.documentElement.classList.remove('is-leaving')});
+  window.addEventListener('scroll',function(){document.documentElement.classList.toggle('scrolled',(window.scrollY||document.documentElement.scrollTop)>30)},{passive:true});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('is-open'))setMenu(false)});
 })();
 </script>
