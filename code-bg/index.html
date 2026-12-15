@@ -14,7 +14,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 h1,h2,h3,p{margin:0;font-weight:inherit}
 #bg-canvas,.bg-video{position:fixed;top:0;left:0;display:block;width:100%;height:100%;object-fit:cover;z-index:0;opacity:1;pointer-events:none}
 .glass-defs{position:absolute;width:0;height:0;pointer-events:none}
-.hero{position:relative;z-index:10;display:flex;flex-direction:column;width:100%;height:100vh;height:100dvh;color:#000;pointer-events:none}
+.hero{position:relative;z-index:10;display:flex;flex-direction:column;width:100%;height:100vh;height:100svh;color:#000;pointer-events:none}
 .icon{flex:none}
 .rule{position:absolute;top:0;bottom:0;display:none;flex-direction:column;align-items:center}
 .rule--left{left:1.25rem}.rule--right{right:1.25rem}
@@ -123,10 +123,10 @@ h1,h2,h3,p{margin:0;font-weight:inherit}
 /* 手機版：第一屏是 logo、標題和按鈕，往下滑才是玻璃卡片 */
 @media (max-width:767px){
 html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
-.hero{height:auto;min-height:100vh;min-height:100dvh}
+.hero{height:auto;min-height:100vh;min-height:100svh}
 .nav{padding:1rem 1.25rem;padding-top:calc(1rem + env(safe-area-inset-top))}
 .hero-bottom{margin-top:0;gap:2.5rem;padding:0 1.25rem calc(2rem + env(safe-area-inset-bottom))}
-.lede{min-height:calc(100vh - 56px);min-height:calc(100dvh - 56px - env(safe-area-inset-top));display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:1.5rem}
+.lede{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px - env(safe-area-inset-top));display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:1.5rem}
 .logo3d{width:100%;max-width:440px;margin-bottom:1rem}
 .lede__title{font-size:clamp(1.6rem,8vw,2.1rem);line-height:1.12;letter-spacing:-.03em;max-width:11em}
 .gbtn{height:48px;margin-top:1.5rem;padding:0 1.75rem}
@@ -407,9 +407,10 @@ html,body{background:#fafbfd}
   window.addEventListener('blur',dEnd);
   // 觸控用 passive 的 touch 事件：不呼叫 preventDefault，所以點按鈕、捲動、縮放都照常
   var tid=null;
-  window.addEventListener('touchstart',function(e){var t=e.changedTouches[0];if(tid!==null||onUI(e.target))return;tid=t.identifier;dStart(t.clientX,t.clientY);px=t.clientX;py=t.clientY},{passive:true});
+  var tScroll=0;
+  window.addEventListener('touchstart',function(e){var t=e.changedTouches[0];if(tid!==null||onUI(e.target))return;tid=t.identifier;tScroll=window.scrollY||0;dStart(t.clientX,t.clientY);px=t.clientX;py=t.clientY},{passive:true});
   function findT(e){for(var i=0;i<e.changedTouches.length;i++)if(e.changedTouches[i].identifier===tid)return e.changedTouches[i];return null}
-  window.addEventListener('touchmove',function(e){var t=findT(e);if(!t)return;dMove(t.clientX,t.clientY);px=t.clientX;py=t.clientY},{passive:true});
+  window.addEventListener('touchmove',function(e){var t=findT(e);if(!t)return;if(drag&&Math.abs((window.scrollY||0)-tScroll)>8)dEnd();dMove(t.clientX,t.clientY);px=t.clientX;py=t.clientY},{passive:true});
   function tEnd(e){if(findT(e)){tid=null;dEnd();px=null;py=null}}
   window.addEventListener('touchend',tEnd,{passive:true});window.addEventListener('touchcancel',tEnd,{passive:true});
   if(video.getAttribute('src')){
@@ -543,7 +544,7 @@ html,body{background:#fafbfd}
     ['uRes','uT','uC','uU','uP','uM','uR','uD','uG'].forEach(function(n){glU[n]=gl.getUniformLocation(pr,n)});
   }catch(e){gl=null}})();
   // 手機：WebGL 畫布直接顯示，不再每格複製到另一張畫布
-  if(gl&&coarse){glc.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block';bg.parentNode.insertBefore(glc,bg);bg.style.display='none';GL_DIRECT=true}
+  if(gl&&coarse){glc.style.cssText='position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block';bg.parentNode.insertBefore(glc,bg);bg.style.display='none';GL_DIRECT=true}
   var lensT=0,lensS=0,lmx=0,lmy=0;
   function drawGL(t,w,h){
     if(glc.width!==w||glc.height!==h){glc.width=w;glc.height=h;gl.viewport(0,0,w,h)}
@@ -664,6 +665,12 @@ html,body{background:#fafbfd}
   }
   function sizeBg(){
     var vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
+    if(coarse){
+      // 手機網址列縮放時高度會一直變：畫布用最大高度、只在變寬窄時重配，滑到底不會卡
+      vh=Math.max(vh,window.innerHeight||0);
+      if(bg.width===Math.ceil(vw*DPR)&&bg.height>=Math.ceil(vh*DPR))return;
+      vh=Math.max(vh,bg.width===Math.ceil(vw*DPR)?bg.height/DPR:0);
+    }
     bg.width=Math.ceil(vw*DPR);bg.height=Math.ceil(vh*DPR);
   }
   sizeBg();window.addEventListener('resize',function(){sizeBg();if(still)paint(0)});
