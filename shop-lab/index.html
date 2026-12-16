@@ -273,7 +273,7 @@ button{font:inherit;color:inherit}
   fl.addEventListener('pointerup',function(e){if(!fd)return;var d=fd;fd=null;if(!fmoved)return;lastDrag=performance.now();
     var n=performance.now(),a=d.s[0],l=d.s[d.s.length-1],v=l[1]-a[1]>4?(l[0]-a[0])/(l[1]-a[1]):0;if(n-l[1]>90)v=0;
     if(st.f===2){var proj=ang+v*140*180/(fl.clientWidth*.9),to=Math.round(proj/180)*180;side=((to/180)%2+2)%2;tweenV(ang,to,Math.max(320,Math.min(800,Math.abs(to-ang)*4)),function(x){ang=x;cd.style.transform='rotateY('+x+'deg)'})}
-    else{var tp=Math.abs(v)>.3?(v<0?1:0):(p3>.5?1:0);side=tp;tweenV(p3,tp,380,function(x){p3=x;fl.style.setProperty('--p',x)})}
+    else if(Math.abs(v)>.5){var tp=v<0?1:0;side=tp;tweenV(p3,tp,380,function(x){p3=x;fl.style.setProperty('--p',x)})}else{side=p3>.5?1:0}
     setView()});
   fl.addEventListener('pointercancel',function(){fd=null});
   fl.addEventListener('click',function(){if(fmoved||justDragged())return;if(st.f===4&&HOVER)return;flip()});
