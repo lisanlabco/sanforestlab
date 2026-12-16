@@ -120,20 +120,23 @@ let W=0,H=0,cur=-1;
 const N=Math.min(innerWidth,innerHeight)<600?900:1600;
 const P=Array.from({length:N},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:0,vy:0,tx:0,ty:0,on:false,a:0,sp:.15+Math.random()*.55,ph:Math.random()*6.28,r:Math.random()<.16}));
 const ptr={x:0,y:0,on:false};
-function sample(t){
+function sample(t,box){
  off.width=W;off.height=H;
  const num=/^\d+$/.test(t),fam=num?'Overpass, sans-serif':'"Noto Serif TC", serif',wt=num?800:900;
  ox.font=`${wt} 100px ${fam}`;
- const fs=Math.min(H*.34,W*.8*100/ox.measureText(t).width);
+ let fs=Math.min(H*.34,W*.8*100/ox.measureText(t).width),cy=H*.42;
+ if(box){fs=Math.min(fs,(box.b-box.t)*.92);cy=(box.t+box.b)/2}
  ox.font=`${wt} ${fs}px ${fam}`;ox.textAlign='center';ox.textBaseline='middle';ox.fillStyle='#fff';
- ox.fillText(t,W/2,H*.42);
+ ox.fillText(t,W/2,cy);
  const d=ox.getImageData(0,0,W,H).data,st=Math.max(3,Math.round(Math.sqrt(W*H)/250)),pts=[];
  for(let y=0;y<H;y+=st)for(let x=0;x<W;x+=st)if(d[(y*W+x)*4+3]>128)pts.push([x,y]);
  for(let i=pts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pts[i],pts[j]]=[pts[j],pts[i]]}
  return pts;
 }
 function shape(i){
- const s=S[i],pts=s&&s.shape?sample(s.shape):[],max=Math.floor(N*.86);
+ const s=S[i];let box=null;
+ if(s&&s.k==='end'){const c=els[i].querySelector('.cap');if(c){const b=c.getBoundingClientRect().top-Math.max(24,H*.04),t=Math.max(H*.06,b-H*.34);if(b-t>40)box={t,b}}}
+ const pts=s&&s.shape?sample(s.shape,box):[],max=Math.floor(N*.86);
  P.forEach((p,j)=>{if(j<pts.length&&j<max){p.on=true;p.tx=pts[j][0]+Math.random()-.5;p.ty=pts[j][1]+Math.random()-.5;if(rm){p.x=p.tx;p.y=p.ty}}else p.on=false});
 }
 function size(){
