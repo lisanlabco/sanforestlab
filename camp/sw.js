@@ -1,0 +1,7 @@
+const C='camp-932ac7ae',F=["./", "index.html", "fonts/fonts.css", "fonts/sans.woff2", "fonts/serif.woff2", "fonts/overpass.woff2", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "img/b1-03.jpg", "img/b1-07.jpg", "img/b1-08.jpg", "img/b1-09.jpg", "img/b1-10.jpg", "img/b1-11.jpg", "img/b1-12.jpg", "img/b1-13.jpg", "img/b1-14.jpg", "img/b2-11.jpg", "img/b4-01.jpg", "img/b4-02.jpg", "img/b4-03.jpg", "img/b4-04.jpg", "img/b4-06.jpg", "img/b4-07.jpg", "img/b4-10.jpg", "img/b5-01.jpg", "img/b5-03.jpg", "img/b5-04.jpg", "img/b5-10.jpg", "img/b5-13.jpg", "img/b5-14.jpg", "img/b6-05.jpg", "img/kiosk-c.jpg", "img/o-01.jpg", "img/ov-01.mp4", "img/ov-02.mp4"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('camp-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const r=e.request.headers.get('range');
+ e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(m=>{if(!m)return fetch(e.request);if(!r)return m;
+  return m.arrayBuffer().then(b=>{const x=/bytes=(\d+)-(\d*)/.exec(r);const s=+x[1],en=x[2]?+x[2]:b.byteLength-1;
+   return new Response(b.slice(s,en+1),{status:206,headers:{'Content-Type':m.headers.get('Content-Type')||'video/mp4','Content-Range':`bytes ${s}-${en}/${b.byteLength}`,'Content-Length':String(en-s+1)}})})}))});
