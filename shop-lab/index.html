@@ -42,6 +42,7 @@ button{font:inherit;color:inherit}
 .r1 .sw{position:absolute;inset:0;transform-origin:50% 7.3%}
 .hg{position:absolute;inset:0;width:100%;height:100%}
 .neck-bar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.r1 .neck-wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .r1 .it img,.r2 .it img{position:absolute;left:-3%;top:15%;width:106%;height:auto;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 12px 16px rgba(20,30,45,.16))}
 .tag{position:absolute;left:73.5%;top:22.5%;width:0;height:0;transform-origin:0 0;transition:opacity .35s;pointer-events:none}
 .tag i{position:absolute;left:0;top:0;width:1px;height:34px;background:rgba(60,60,60,.55);transform-origin:0 0;transform:rotate(-12deg)}
@@ -127,14 +128,15 @@ button{font:inherit;color:inherit}
   var $=function(i){return document.getElementById(i)};
   var V='?v=lab1';
   var T=[
-    {g:'Sumo',s:'tee',p:'NT$690',f:'../shop/img/tee-front.webp?v=1217c',b:'../shop/img/tee-back.webp?v=1217c'},
-    {g:'Logo',s:'tee',p:'NT$690',f:'../shop/img/tee2-front.webp?v=1217c',b:'../shop/img/tee2-back.webp?v=1217c'},
-    {g:'Tainan',s:'tee',p:'NT$690',f:'../shop/img/tee3-front.webp?v=1217c',b:'../shop/img/tee3-back.webp?v=1217c'}
+    {g:'Sumo',s:'tee',p:'NT$690',f:'../shop/img/tee-front.webp?v=1217d',b:'../shop/img/tee-back.webp?v=1217d'},
+    {g:'Logo',s:'tee',p:'NT$690',f:'../shop/img/tee2-front.webp?v=1217d',b:'../shop/img/tee2-back.webp?v=1217d'},
+    {g:'Tainan',s:'tee',p:'NT$690',f:'../shop/img/tee3-front.webp?v=1217d',b:'../shop/img/tee3-back.webp?v=1217d'}
   ];
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var HOVER=matchMedia('(hover:hover) and (pointer:fine)').matches;
   var stage=$('stage'),lastDrag=0;function justDragged(){return performance.now()-lastDrag<400}
-  var HANGER='<svg class="hg" viewBox="0 0 200 260" aria-hidden="true"><defs><linearGradient id="HG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5cbd0"/><stop offset=".5" stop-color="#89959e"/><stop offset="1" stop-color="#e8edf0"/></linearGradient></defs><path d="M100 38.5V25C100 22 103 21 103 18.5C103 13.2 93 13.2 93 20.5" fill="none" stroke="url(#HG)" stroke-width="1.25" stroke-linecap="round"/><path d="M100 38.5L51 55Q47 56.5 48 59.2Q48.7 62.3 51 62.3H149Q151.3 62.3 152 59.2Q153 56.5 149 55Z" fill="none" stroke="url(#HG)" stroke-width="1.25" stroke-linejoin="round"/></svg>';
+  var HANGER='<svg class="hg" viewBox="0 0 200 260" aria-hidden="true"><defs><linearGradient id="HG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5cbd0"/><stop offset=".5" stop-color="#89959e"/><stop offset="1" stop-color="#e8edf0"/></linearGradient></defs><path d="M100 38.5V25C100 22 103 21 103 18.5C103 13.2 93 13.2 93 20.5" fill="none" stroke="url(#HG)" stroke-width="1.25" stroke-linecap="round"/><path d="M100 38.5L55 55.6Q52.5 57.1 56 57.1H144Q147.5 57.1 145 55.6Z" fill="none" stroke="url(#HG)" stroke-width="1.25" stroke-linejoin="round"/></svg>';
+  var NECK_WIRE='<svg class="neck-wire" viewBox="0 0 200 260" aria-hidden="true"><path d="M79 46.48L100 38.5L122 46.86M82.8 57.1H117.2" fill="none" stroke="#626d73" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M79 46.32L100 38.34L122 46.7M82.8 56.94H117.2" fill="none" stroke="#d1d5d6" stroke-width=".55" stroke-opacity=".9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function nm(t){return t.g+' <i>'+t.s+'</i>'}
   function wrap(k,n){k=((k%n)+n)%n;return k>n/2?k-n:k}
   function eOut(t){return 1-Math.pow(1-t,3)}
@@ -161,7 +163,7 @@ button{font:inherit;color:inherit}
     var R=document.createElement('div');R.className='r1';R.innerHTML='<div class="rail"></div>';stage.appendChild(R);
     var P=T.concat([{e:1},{e:1}]),N=P.length,pos=0,cur=0;
     var els=P.map(function(p,i){var d=document.createElement('div');d.className='it';
-      d.innerHTML='<div class="sw">'+HANGER+(p.e?'':'<img src="'+p.f+'" alt="" draggable="false"/>')+'<div class="tag"><i></i><div><b>'+(p.e?'Coming soon':p.g+' '+p.s)+'</b><s>'+(p.e?'New season':p.p)+'</s></div></div></div>';
+      d.innerHTML='<div class="sw">'+HANGER+(p.e?'':'<img src="'+p.f+'" alt="" draggable="false"/>'+NECK_WIRE)+'<div class="tag"><i></i><div><b>'+(p.e?'Coming soon':p.g+' '+p.s)+'</b><s>'+(p.e?'New season':p.p)+'</s></div></div></div>';
       d._a=0;d._v=0;d._t=0;d._tv=0;R.appendChild(d);return d});
     var L={};
     function lay(){var w=R.clientWidth,h=R.clientHeight;var W=Math.min(w*.64,h*.66,430),H=W*1.3;L={w:w,h:h,W:W,H:H,d:W*(w<600?.8:.92),top:Math.max(8,(h-H)/2-10)};
