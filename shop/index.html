@@ -615,7 +615,8 @@ html.shop-empty .rack__ctrl{display:none}
   if(small&&video.getAttribute('data-mobile-src')){video.setAttribute('src',video.getAttribute('data-mobile-src'));video.load()}
   var coarse=window.matchMedia('(pointer:coarse)').matches;
   // 手機：背景用1倍解析度算（柔和的玻璃看不出差別），速度快很多
-  var DPR=coarse?1:Math.min(2,window.devicePixelRatio||1);
+  // 電腦：背景玻璃是柔焦畫面，Shop 頁用0.75倍解析度算再放大，看不出差別但快很多
+  var DPR=coarse?1:document.documentElement.getAttribute('data-page')==='shop'?.75:Math.min(1.5,window.devicePixelRatio||1);
   var GL_DIRECT=false,lastF=-1e9;
   var PAGE_T={shop:7,portfolio:14,about:21,contact:28}[document.documentElement.getAttribute('data-page')]||0;
   var DUP_PIXEL_RATIO=coarse?1:Math.min(DPR,1.5);
@@ -782,7 +783,8 @@ html.shop-empty .rack__ctrl{display:none}
     ['uRes','uT','uC','uU','uP','uM','uR','uD','uG'].forEach(function(n){glU[n]=gl.getUniformLocation(pr,n)});
   }catch(e){gl=null}})();
   // 手機：WebGL 畫布直接顯示，不再每格複製到另一張畫布
-  if(gl&&coarse){glc.style.cssText='position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block';bg.parentNode.insertBefore(glc,bg);bg.style.display='none';GL_DIRECT=true}
+  // Shop 頁沒有玻璃卡片要折射背景，電腦也直接顯示 WebGL 畫布，不再每格把整張畫面複製到 2D 畫布（這一步最卡）
+  if(gl&&(coarse||document.documentElement.getAttribute('data-page')==='shop')){glc.style.cssText='position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block';bg.parentNode.insertBefore(glc,bg);bg.style.display='none';GL_DIRECT=true}
   var lensT=0,lensS=0,lmx=0,lmy=0;
   function drawGL(t,w,h){
     if(glc.width!==w||glc.height!==h){glc.width=w;glc.height=h;gl.viewport(0,0,w,h)}
@@ -847,12 +849,17 @@ html.shop-empty .rack__ctrl{display:none}
     }
     try{bctx.drawImage(src,ox,oy,dw,dh)}catch(e){}
   }
+  var glow=null;
   function drawLight(t,w,h){
     if(still)return;
     var dt=Math.min(.05,Math.max(0,t-lastT));lastT=t;
     if(px===null){tx=Math.sin(t*.21)*.5;ty=Math.cos(t*.17)*.4}
     sx+=(tx-sx)*Math.min(1,dt*3);sy+=(ty-sy)*Math.min(1,dt*3);
-    if(px!==null&&!coarse){
+    if(GL_DIRECT&&!coarse){
+      // 直接顯示模式：游標柔光改用一個跟著游標的 CSS 圓，不畫進畫布
+      if(!glow){glow=document.createElement('div');glow.setAttribute('aria-hidden','true');glow.style.cssText='position:fixed;left:0;top:0;width:44vmax;height:44vmax;margin:-22vmax 0 0 -22vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));mix-blend-mode:screen;pointer-events:none;z-index:0;opacity:0;transition:opacity .4s;will-change:transform';glc.parentNode.insertBefore(glow,glc.nextSibling)}
+      if(px!==null){glow.style.transform='translate3d('+px+'px,'+py+'px,0)';glow.style.opacity='1'}else glow.style.opacity='0';
+    }else if(px!==null&&!coarse){
       var gx=px*DPR,gy=py*DPR;
       var R=Math.max(w,h)*.22,g=bctx.createRadialGradient(gx,gy,0,gx,gy,R);
       g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');
@@ -913,10 +920,13 @@ html.shop-empty .rack__ctrl{display:none}
   }
   sizeBg();window.addEventListener('resize',function(){sizeBg();if(still)paint(0)});
 
+  var zsh=document.getElementById('zsheet');
   function frame(ms){
     if(!still)requestAnimationFrame(frame);
     // 手機限30格，省電也比較順
-    if(coarse&&ms&&ms-lastF<(document.documentElement.classList.contains('rk-busy')?62:30))return;if(ms)lastF=ms;
+    if(zsh&&!zsh.hidden)return; // 放大鏡視窗蓋住整個畫面時，背景不用重畫
+    // 背景動得很慢，手機和 Shop 頁的電腦都限30格；拖曳背景時才跑滿
+    if((coarse||GL_DIRECT)&&!drag&&ms&&ms-lastF<(document.documentElement.classList.contains('rk-busy')?62:30))return;if(ms)lastF=ms;
     if(!useVideo)paint((ms||0)/1000);
     var r=card.getBoundingClientRect();
     if(!r.width||!r.height)return;
