@@ -37,9 +37,9 @@ button{font:inherit;color:inherit}
 
 /* 1 吊牌晃動 */
 .r1{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.r1 .rail{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#c6cdd1 12%,#aeb9c0 50%,#c6cdd1 88%,transparent);box-shadow:0 -1px 0 rgba(255,255,255,.8),0 1px 0 rgba(60,80,95,.18)}
-.r1 .it{position:absolute;left:0;top:0;transform-origin:50% 7.3%;will-change:transform,opacity;cursor:pointer}
-.r1 .sw{position:absolute;inset:0;transform-origin:50% 7.3%}
+.r1 .rail{position:absolute;left:0;right:0;height:3px;background:linear-gradient(180deg,#f8fafb 0%,#c8d0d5 28%,#a5b1b9 64%,#87959d 100%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);box-shadow:0 1px 0 rgba(60,80,95,.13)}
+.r1 .it{position:absolute;left:0;top:0;transform-origin:50% 7.7%;will-change:transform,opacity;cursor:pointer}
+.r1 .sw{position:absolute;inset:0;transform-origin:50% 7.7%}
 .r1 .it.has-photo .hg{clip-path:inset(0 38.25% 0 40%)}
 .hg{position:absolute;inset:0;width:100%;height:100%}
 .neck-bar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -129,14 +129,14 @@ button{font:inherit;color:inherit}
   var $=function(i){return document.getElementById(i)};
   var V='?v=lab1';
   var T=[
-    {g:'Sumo',s:'tee',p:'NT$690',f:'../shop/img/tee-front.webp?v=1217h',b:'../shop/img/tee-back.webp?v=1217h'},
-    {g:'Logo',s:'tee',p:'NT$690',f:'../shop/img/tee2-front.webp?v=1217h',b:'../shop/img/tee2-back.webp?v=1217h'},
-    {g:'Tainan',s:'tee',p:'NT$690',f:'../shop/img/tee3-front.webp?v=1217h',b:'../shop/img/tee3-back.webp?v=1217h'}
+    {g:'Sumo',s:'tee',p:'NT$690',f:'../shop/img/tee-front.webp?v=1217i',b:'../shop/img/tee-back.webp?v=1217i'},
+    {g:'Logo',s:'tee',p:'NT$690',f:'../shop/img/tee2-front.webp?v=1217i',b:'../shop/img/tee2-back.webp?v=1217i'},
+    {g:'Tainan',s:'tee',p:'NT$690',f:'../shop/img/tee3-front.webp?v=1217i',b:'../shop/img/tee3-back.webp?v=1217i'}
   ];
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var HOVER=matchMedia('(hover:hover) and (pointer:fine)').matches;
   var stage=$('stage'),lastDrag=0;function justDragged(){return performance.now()-lastDrag<400}
-  var HANGER='<svg class="hg" viewBox="0 0 200 260" aria-hidden="true"><defs><linearGradient id="HG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7ecef"/><stop offset=".24" stop-color="#87959e"/><stop offset=".43" stop-color="#f8fafb"/><stop offset=".62" stop-color="#9da9b0"/><stop offset=".83" stop-color="#e8eef0"/><stop offset="1" stop-color="#8b979e"/></linearGradient></defs><path d="M100 33.7V27.5C100 25.1 101.2 23.5 103.1 21.4C106.2 17.8 104.5 13.2 100.6 12.2C96.1 11.1 91.9 14.4 92 18.2L92.3 22.8" fill="none" stroke="#68747b" stroke-opacity=".94" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7V27.5C100 25.1 101.2 23.5 103.1 21.4C106.2 17.8 104.5 13.2 100.6 12.2C96.1 11.1 91.9 14.4 92 18.2L92.3 22.8" fill="none" stroke="url(#HG)" stroke-width=".88" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7V27.5C100 25.1 101.2 23.5 103.1 21.4C106.2 17.8 104.5 13.2 100.6 12.2C96.1 11.1 91.9 14.4 92 18.2L92.3 22.8" transform="translate(-.16 -.16)" fill="none" stroke="#f5f8f9" stroke-opacity=".76" stroke-width=".33" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7L45 53.8Q42.5 55 46 55H154Q157.5 55 155 53.8Z" fill="none" stroke="#68747b" stroke-opacity=".94" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7L45 53.8Q42.5 55 46 55H154Q157.5 55 155 53.8Z" fill="none" stroke="url(#HG)" stroke-width=".88" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7L45 53.8Q42.5 55 46 55H154Q157.5 55 155 53.8Z" transform="translate(-.16 -.16)" fill="none" stroke="#f5f8f9" stroke-opacity=".76" stroke-width=".33" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var HANGER='<svg class="hg" viewBox="0 0 200 260" aria-hidden="true"><defs><linearGradient id="HG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7ecef"/><stop offset=".24" stop-color="#87959e"/><stop offset=".43" stop-color="#f8fafb"/><stop offset=".62" stop-color="#9da9b0"/><stop offset=".83" stop-color="#e8eef0"/><stop offset="1" stop-color="#8b979e"/></linearGradient><mask id="HM" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="260"><rect width="200" height="260" fill="white"/><rect class="wire-rail-occlusion" x="0" y="20.02" width="200" height="2.4" fill="black"/></mask></defs><g mask="url(#HM)"><path d="M100 19.25C96.8 19.25 94.7 21.4 94.8 23.8L95.1 26.1" fill="none" stroke="#68747b" stroke-opacity=".94" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 19.25C96.8 19.25 94.7 21.4 94.8 23.8L95.1 26.1" fill="none" stroke="url(#HG)" stroke-width=".88" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 19.25C96.8 19.25 94.7 21.4 94.8 23.8L95.1 26.1" transform="translate(-.16 -.16)" fill="none" stroke="#f5f8f9" stroke-opacity=".76" stroke-width=".33" stroke-linecap="round" stroke-linejoin="round"/></g><ellipse cx="99.9" cy="20.2" rx="1.18" ry=".42" fill="#3b4b54" opacity=".22"/><path d="M100 33.7V29.4C100 27.6 100.8 26.4 102.1 24.9C104.6 22.2 102.9 19.25 100 19.25" fill="none" stroke="#68747b" stroke-opacity=".94" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7V29.4C100 27.6 100.8 26.4 102.1 24.9C104.6 22.2 102.9 19.25 100 19.25" fill="none" stroke="url(#HG)" stroke-width=".88" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7V29.4C100 27.6 100.8 26.4 102.1 24.9C104.6 22.2 102.9 19.25 100 19.25" transform="translate(-.16 -.16)" fill="none" stroke="#f5f8f9" stroke-opacity=".76" stroke-width=".33" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7L45 53.8Q42.5 55 46 55H154Q157.5 55 155 53.8Z" fill="none" stroke="#68747b" stroke-opacity=".94" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7L45 53.8Q42.5 55 46 55H154Q157.5 55 155 53.8Z" fill="none" stroke="url(#HG)" stroke-width=".88" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7L45 53.8Q42.5 55 46 55H154Q157.5 55 155 53.8Z" transform="translate(-.16 -.16)" fill="none" stroke="#f5f8f9" stroke-opacity=".76" stroke-width=".33" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var NECK_WIRE='<svg class="neck-wire" viewBox="0 0 200 260" aria-hidden="true"><path d="M80 41.01L100 33.7L123.5 42.29M80.5 55H119.5" fill="none" stroke="#68747b" stroke-opacity=".94" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 41.01L100 33.7L123.5 42.29M80.5 55H119.5" fill="none" stroke="url(#HG)" stroke-width=".88" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 41.01L100 33.7L123.5 42.29M80.5 55H119.5" transform="translate(-.16 -.16)" fill="none" stroke="#f5f8f9" stroke-opacity=".76" stroke-width=".33" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function nm(t){return t.g+' <i>'+t.s+'</i>'}
   function wrap(k,n){k=((k%n)+n)%n;return k>n/2?k-n:k}
@@ -164,12 +164,13 @@ button{font:inherit;color:inherit}
     var R=document.createElement('div');R.className='r1';R.innerHTML='<div class="rail"></div>';stage.appendChild(R);
     var P=T.concat([{e:1},{e:1}]),N=P.length,pos=0,cur=0;
     var els=P.map(function(p,i){var d=document.createElement('div');d.className='it'+(p.e?'':' has-photo');
-      d.innerHTML='<div class="sw">'+HANGER+(p.e?'':'<img src="'+p.f+'" alt="" draggable="false"/>'+NECK_WIRE)+'<div class="tag"><i></i><div><b>'+(p.e?'Coming soon':p.g+' '+p.s)+'</b><s>'+(p.e?'New season':p.p)+'</s></div></div></div>';
-      d._a=0;d._v=0;d._t=0;d._tv=0;R.appendChild(d);return d});
+      d.innerHTML='<div class="sw">'+HANGER.replace(/HG/g,'HG'+i).replace(/HM/g,'HM'+i)+(p.e?'':'<img src="'+p.f+'" alt="" draggable="false"/>' +NECK_WIRE.replace(/HG/g,'HG'+i))+'<div class="tag"><i></i><div><b>'+(p.e?'Coming soon':p.g+' '+p.s)+'</b><s>'+(p.e?'New season':p.p)+'</s></div></div></div>';
+      d._rodMask=d.querySelector('.wire-rail-occlusion');d._a=0;d._v=0;d._t=0;d._tv=0;R.appendChild(d);return d});
     var L={};
     function lay(){var w=R.clientWidth,h=R.clientHeight;var W=Math.min(w*.64,h*.66,430),H=W*1.3;L={w:w,h:h,W:W,H:H,d:W*(w<600?.8:.92),top:Math.max(8,(h-H)/2-10)};
-      R.querySelector('.rail').style.top=(L.top+H*.073)+'px';els.forEach(function(e){e.style.width=W+'px';e.style.height=H+'px'});draw()}
+      R.querySelector('.rail').style.top=(L.top+H*.077)+'px';els.forEach(function(e){e.style.width=W+'px';e.style.height=H+'px'});draw()}
     function draw(){els.forEach(function(e,i){var k=wrap(i-pos,N),a=Math.abs(k),s=a<1?1-.3*a:.7,x=L.w/2-L.W/2+k*L.d*(a<1?1:1+(a-1)*.12),op=Math.max(0,Math.min(1,2.3-a));
+      if(e._rodMask)e._rodMask.setAttribute('height',(600/(L.W*s)).toFixed(2));
       e.style.transform='translate3d('+x.toFixed(1)+'px,'+L.top.toFixed(1)+'px,0) scale('+s.toFixed(4)+')';e.style.opacity=op;e.style.zIndex=a<.5?3:2;
       e.firstChild.style.transform='rotate('+e._a.toFixed(2)+'deg)';var tg=e.querySelector('.tag');tg.style.opacity=Math.max(0,1-a*2.2);tg.style.transform='rotate('+e._t.toFixed(2)+'deg)'})}
     // 晃動：簡單彈簧，跟著衣架的移動速度
