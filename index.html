@@ -776,8 +776,8 @@ html.scrolled .scroll-cue{opacity:0}
       if(useVideo&&video.videoWidth){
         var cover=Math.max(vw/video.videoWidth,vh/video.videoHeight);
         var sw=vw/cover,sh=vh/cover;
-        var sx=(video.videoWidth-sw)/2,sy=(video.videoHeight-sh)/2;
-        ctx.drawImage(video,sx+x0/cover,sy+y0/cover,(x1-x0)/cover,(y1-y0)/cover,0,0,w,h);
+        var vsx=(video.videoWidth-sw)/2,vsy=(video.videoHeight-sh)/2;
+        ctx.drawImage(video,vsx+x0/cover,vsy+y0/cover,(x1-x0)/cover,(y1-y0)/cover,0,0,w,h);
       }else{
         var src=GL_DIRECT?glc:bg,k=src.width/vw;
         ctx.drawImage(src,x0*k,y0*k,(x1-x0)*k,(y1-y0)*k,0,0,w,h);

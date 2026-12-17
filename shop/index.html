@@ -948,8 +948,8 @@ html.shop-empty .rack__ctrl{display:none}
       if(useVideo&&video.videoWidth){
         var cover=Math.max(vw/video.videoWidth,vh/video.videoHeight);
         var sw=vw/cover,sh=vh/cover;
-        var sx=(video.videoWidth-sw)/2,sy=(video.videoHeight-sh)/2;
-        ctx.drawImage(video,sx,sy,sw,sh,0,0,w,h);
+        var vsx=(video.videoWidth-sw)/2,vsy=(video.videoHeight-sh)/2;
+        ctx.drawImage(video,vsx,vsy,sw,sh,0,0,w,h);
       }else{ctx.drawImage(bg,0,0,bg.width,bg.height,0,0,w,h)}
     }catch(e){}
   }
