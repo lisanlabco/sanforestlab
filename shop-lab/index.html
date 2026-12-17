@@ -128,15 +128,15 @@ button{font:inherit;color:inherit}
   var $=function(i){return document.getElementById(i)};
   var V='?v=lab1';
   var T=[
-    {g:'Sumo',s:'tee',p:'NT$690',f:'../shop/img/tee-front.webp?v=1217d',b:'../shop/img/tee-back.webp?v=1217d'},
-    {g:'Logo',s:'tee',p:'NT$690',f:'../shop/img/tee2-front.webp?v=1217d',b:'../shop/img/tee2-back.webp?v=1217d'},
-    {g:'Tainan',s:'tee',p:'NT$690',f:'../shop/img/tee3-front.webp?v=1217d',b:'../shop/img/tee3-back.webp?v=1217d'}
+    {g:'Sumo',s:'tee',p:'NT$690',f:'../shop/img/tee-front.webp?v=1217e',b:'../shop/img/tee-back.webp?v=1217e'},
+    {g:'Logo',s:'tee',p:'NT$690',f:'../shop/img/tee2-front.webp?v=1217e',b:'../shop/img/tee2-back.webp?v=1217e'},
+    {g:'Tainan',s:'tee',p:'NT$690',f:'../shop/img/tee3-front.webp?v=1217e',b:'../shop/img/tee3-back.webp?v=1217e'}
   ];
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var HOVER=matchMedia('(hover:hover) and (pointer:fine)').matches;
   var stage=$('stage'),lastDrag=0;function justDragged(){return performance.now()-lastDrag<400}
-  var HANGER='<svg class="hg" viewBox="0 0 200 260" aria-hidden="true"><defs><linearGradient id="HG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5cbd0"/><stop offset=".5" stop-color="#89959e"/><stop offset="1" stop-color="#e8edf0"/></linearGradient></defs><path d="M100 38.5V25C100 22 103 21 103 18.5C103 13.2 93 13.2 93 20.5" fill="none" stroke="url(#HG)" stroke-width="1.25" stroke-linecap="round"/><path d="M100 38.5L55 55.6Q52.5 57.1 56 57.1H144Q147.5 57.1 145 55.6Z" fill="none" stroke="url(#HG)" stroke-width="1.25" stroke-linejoin="round"/></svg>';
-  var NECK_WIRE='<svg class="neck-wire" viewBox="0 0 200 260" aria-hidden="true"><path d="M79 46.48L100 38.5L122 46.86M82.8 57.1H117.2" fill="none" stroke="#626d73" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M79 46.32L100 38.34L122 46.7M82.8 56.94H117.2" fill="none" stroke="#d1d5d6" stroke-width=".55" stroke-opacity=".9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var HANGER='<svg class="hg" viewBox="0 0 200 260" aria-hidden="true"><defs><linearGradient id="HG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5cbd0"/><stop offset=".5" stop-color="#89959e"/><stop offset="1" stop-color="#e8edf0"/></linearGradient></defs><path d="M100 35.9V25C100 22 104 20.5 104 18.2C104 12.1 92 12.1 92 20.5" fill="none" stroke="url(#HG)" stroke-width="1.25" stroke-linecap="round"/><path d="M100 35.9L48 54.4Q45.5 55.7 49 55.7H151Q154.5 55.7 152 54.4Z" fill="none" stroke="url(#HG)" stroke-width="1.25" stroke-linejoin="round"/></svg>';
+  var NECK_WIRE='<svg class="neck-wire" viewBox="0 0 200 260" aria-hidden="true"><path d="M76.5 44.26L100 35.9L123.5 44.26M81 55.7H119" fill="none" stroke="#626d73" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M76.5 44.1L100 35.74L123.5 44.1M81 55.54H119" fill="none" stroke="#d1d5d6" stroke-width=".55" stroke-opacity=".9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function nm(t){return t.g+' <i>'+t.s+'</i>'}
   function wrap(k,n){k=((k%n)+n)%n;return k>n/2?k-n:k}
   function eOut(t){return 1-Math.pow(1-t,3)}
