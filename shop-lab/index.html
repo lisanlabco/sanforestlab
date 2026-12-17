@@ -127,14 +127,14 @@ button{font:inherit;color:inherit}
   var $=function(i){return document.getElementById(i)};
   var V='?v=lab1';
   var T=[
-    {g:'Sumo',s:'tee',p:'NT$690',f:'../shop/img/tee-front.webp?v=1216h',b:'../shop/img/tee-back.webp?v=1216h'},
-    {g:'Logo',s:'tee',p:'NT$690',f:'../shop/img/tee2-front.webp?v=1216h',b:'../shop/img/tee2-back.webp?v=1216h'},
-    {g:'Tainan',s:'tee',p:'NT$690',f:'../shop/img/tee3-front.webp?v=1216h',b:'../shop/img/tee3-back.webp?v=1216h'}
+    {g:'Sumo',s:'tee',p:'NT$690',f:'../shop/img/tee-front.webp?v=1217a',b:'../shop/img/tee-back.webp?v=1217a'},
+    {g:'Logo',s:'tee',p:'NT$690',f:'../shop/img/tee2-front.webp?v=1217a',b:'../shop/img/tee2-back.webp?v=1217a'},
+    {g:'Tainan',s:'tee',p:'NT$690',f:'../shop/img/tee3-front.webp?v=1217a',b:'../shop/img/tee3-back.webp?v=1217a'}
   ];
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var HOVER=matchMedia('(hover:hover) and (pointer:fine)').matches;
   var stage=$('stage'),lastDrag=0;function justDragged(){return performance.now()-lastDrag<400}
-  var HANGER='<svg class="hg" viewBox="0 0 200 260" aria-hidden="true"><defs><linearGradient id="HG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5cbd0"/><stop offset=".5" stop-color="#89959e"/><stop offset="1" stop-color="#e8edf0"/></linearGradient></defs><path d="M100 32V25C100 22 103 21 103 18.5C103 13.2 93 13.2 93 20.5" fill="none" stroke="url(#HG)" stroke-width="1.25" stroke-linecap="round"/><path d="M100 32L45 57.8Q42 60.5 46 60.5H154Q158 60.5 155 57.8Z" fill="none" stroke="url(#HG)" stroke-width="1.25" stroke-linejoin="round"/></svg>';
+  var HANGER='<svg class="hg" viewBox="0 0 200 260" aria-hidden="true"><defs><linearGradient id="HG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5cbd0"/><stop offset=".5" stop-color="#89959e"/><stop offset="1" stop-color="#e8edf0"/></linearGradient></defs><path d="M100 36V25C100 22 103 21 103 18.5C103 13.2 93 13.2 93 20.5" fill="none" stroke="url(#HG)" stroke-width="1.25" stroke-linecap="round"/><path d="M100 36L45 57.8Q42 60.5 46 60.5H154Q158 60.5 155 57.8Z" fill="none" stroke="url(#HG)" stroke-width="1.25" stroke-linejoin="round"/></svg>';
   var NECK_BAR='<svg class="neck-bar" viewBox="0 0 200 260" aria-hidden="true"><path d="M88.5 60.5H111.5" fill="none" stroke="#6d777e" stroke-width="1.25"/><path d="M88.5 60.3H111.5" fill="none" stroke="#bfc8cd" stroke-width=".65"/></svg>';
   function nm(t){return t.g+' <i>'+t.s+'</i>'}
   function wrap(k,n){k=((k%n)+n)%n;return k>n/2?k-n:k}
@@ -162,7 +162,7 @@ button{font:inherit;color:inherit}
     var R=document.createElement('div');R.className='r1';R.innerHTML='<div class="rail"></div>';stage.appendChild(R);
     var P=T.concat([{e:1},{e:1}]),N=P.length,pos=0,cur=0;
     var els=P.map(function(p,i){var d=document.createElement('div');d.className='it';
-      d.innerHTML='<div class="sw">'+(p.e?HANGER:HANGER.replace('M100 32L45 57.8Q42 60.5 46 60.5H154Q158 60.5 155 57.8Z','M77.4 42.3L100 32L122.6 42.3'))+(p.e?'':'<img src="'+p.f+'" alt="" draggable="false"/>'+NECK_BAR)+'<div class="tag"><i></i><div><b>'+(p.e?'Coming soon':p.g+' '+p.s)+'</b><s>'+(p.e?'New season':p.p)+'</s></div></div></div>';
+      d.innerHTML='<div class="sw">'+(p.e?HANGER:HANGER.replace('M100 36L45 57.8Q42 60.5 46 60.5H154Q158 60.5 155 57.8Z','M77.4 44.8L100 36L122.6 44.8'))+(p.e?'':'<img src="'+p.f+'" alt="" draggable="false"/>'+NECK_BAR)+'<div class="tag"><i></i><div><b>'+(p.e?'Coming soon':p.g+' '+p.s)+'</b><s>'+(p.e?'New season':p.p)+'</s></div></div></div>';
       d._a=0;d._v=0;d._t=0;d._tv=0;R.appendChild(d);return d});
     var L={};
     function lay(){var w=R.clientWidth,h=R.clientHeight;var W=Math.min(w*.64,h*.66,430),H=W*1.3;L={w:w,h:h,W:W,H:H,d:W*(w<600?.8:.92),top:Math.max(8,(h-H)/2-10)};
