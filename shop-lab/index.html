@@ -37,10 +37,10 @@ button{font:inherit;color:inherit}
 
 /* 1 吊牌晃動 */
 .r1{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.r1 .rail{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#fff 12%,#c9d3da 50%,#fff 88%,transparent);box-shadow:0 1px 0 rgba(60,80,95,.12)}
+.r1 .rail{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#c6cdd1 12%,#aeb9c0 50%,#c6cdd1 88%,transparent);box-shadow:0 -1px 0 rgba(255,255,255,.8),0 1px 0 rgba(60,80,95,.18)}
 .r1 .it{position:absolute;left:0;top:0;transform-origin:50% 7.3%;will-change:transform,opacity;cursor:pointer}
 .r1 .sw{position:absolute;inset:0;transform-origin:50% 7.3%}
-.r1 .it.has-photo .hg{clip-path:inset(0 40% 0 40%)}
+.r1 .it.has-photo .hg{clip-path:inset(0 38.25% 0 40%)}
 .hg{position:absolute;inset:0;width:100%;height:100%}
 .neck-bar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .r1 .neck-wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -129,15 +129,15 @@ button{font:inherit;color:inherit}
   var $=function(i){return document.getElementById(i)};
   var V='?v=lab1';
   var T=[
-    {g:'Sumo',s:'tee',p:'NT$690',f:'../shop/img/tee-front.webp?v=1217g',b:'../shop/img/tee-back.webp?v=1217g'},
-    {g:'Logo',s:'tee',p:'NT$690',f:'../shop/img/tee2-front.webp?v=1217g',b:'../shop/img/tee2-back.webp?v=1217g'},
-    {g:'Tainan',s:'tee',p:'NT$690',f:'../shop/img/tee3-front.webp?v=1217g',b:'../shop/img/tee3-back.webp?v=1217g'}
+    {g:'Sumo',s:'tee',p:'NT$690',f:'../shop/img/tee-front.webp?v=1217h',b:'../shop/img/tee-back.webp?v=1217h'},
+    {g:'Logo',s:'tee',p:'NT$690',f:'../shop/img/tee2-front.webp?v=1217h',b:'../shop/img/tee2-back.webp?v=1217h'},
+    {g:'Tainan',s:'tee',p:'NT$690',f:'../shop/img/tee3-front.webp?v=1217h',b:'../shop/img/tee3-back.webp?v=1217h'}
   ];
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var HOVER=matchMedia('(hover:hover) and (pointer:fine)').matches;
   var stage=$('stage'),lastDrag=0;function justDragged(){return performance.now()-lastDrag<400}
-  var HANGER='<svg class="hg" viewBox="0 0 200 260" aria-hidden="true"><defs><linearGradient id="HG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5cbd0"/><stop offset=".5" stop-color="#89959e"/><stop offset="1" stop-color="#e8edf0"/></linearGradient></defs><path d="M100 33.7V25C100 22 104 20.5 104 18.2C104 12.1 92 12.1 92 20.5" fill="none" stroke="url(#HG)" stroke-width="1.25" stroke-linecap="round"/><path d="M100 33.7L45 53.8Q42.5 55 46 55H154Q157.5 55 155 53.8Z" fill="none" stroke="url(#HG)" stroke-width="1.25" stroke-linejoin="round"/></svg>';
-  var NECK_WIRE='<svg class="neck-wire" viewBox="0 0 200 260" aria-hidden="true"><path d="M80 41.01L100 33.7L120 41.01M80.5 55H119.5" fill="none" stroke="#626d73" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 40.85L100 33.54L120 40.85M80.5 54.84H119.5" fill="none" stroke="#d1d5d6" stroke-width=".55" stroke-opacity=".9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var HANGER='<svg class="hg" viewBox="0 0 200 260" aria-hidden="true"><defs><linearGradient id="HG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7ecef"/><stop offset=".24" stop-color="#87959e"/><stop offset=".43" stop-color="#f8fafb"/><stop offset=".62" stop-color="#9da9b0"/><stop offset=".83" stop-color="#e8eef0"/><stop offset="1" stop-color="#8b979e"/></linearGradient></defs><path d="M100 33.7V27.5C100 25.1 101.2 23.5 103.1 21.4C106.2 17.8 104.5 13.2 100.6 12.2C96.1 11.1 91.9 14.4 92 18.2L92.3 22.8" fill="none" stroke="#68747b" stroke-opacity=".94" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7V27.5C100 25.1 101.2 23.5 103.1 21.4C106.2 17.8 104.5 13.2 100.6 12.2C96.1 11.1 91.9 14.4 92 18.2L92.3 22.8" fill="none" stroke="url(#HG)" stroke-width=".88" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7V27.5C100 25.1 101.2 23.5 103.1 21.4C106.2 17.8 104.5 13.2 100.6 12.2C96.1 11.1 91.9 14.4 92 18.2L92.3 22.8" transform="translate(-.16 -.16)" fill="none" stroke="#f5f8f9" stroke-opacity=".76" stroke-width=".33" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7L45 53.8Q42.5 55 46 55H154Q157.5 55 155 53.8Z" fill="none" stroke="#68747b" stroke-opacity=".94" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7L45 53.8Q42.5 55 46 55H154Q157.5 55 155 53.8Z" fill="none" stroke="url(#HG)" stroke-width=".88" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7L45 53.8Q42.5 55 46 55H154Q157.5 55 155 53.8Z" transform="translate(-.16 -.16)" fill="none" stroke="#f5f8f9" stroke-opacity=".76" stroke-width=".33" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var NECK_WIRE='<svg class="neck-wire" viewBox="0 0 200 260" aria-hidden="true"><path d="M80 41.01L100 33.7L123.5 42.29M80.5 55H119.5" fill="none" stroke="#68747b" stroke-opacity=".94" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 41.01L100 33.7L123.5 42.29M80.5 55H119.5" fill="none" stroke="url(#HG)" stroke-width=".88" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 41.01L100 33.7L123.5 42.29M80.5 55H119.5" transform="translate(-.16 -.16)" fill="none" stroke="#f5f8f9" stroke-opacity=".76" stroke-width=".33" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function nm(t){return t.g+' <i>'+t.s+'</i>'}
   function wrap(k,n){k=((k%n)+n)%n;return k>n/2?k-n:k}
   function eOut(t){return 1-Math.pow(1-t,3)}
