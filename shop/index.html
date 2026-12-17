@@ -379,20 +379,24 @@ html.shop-empty .rack__ctrl{display:none}
 .rack.is-open .garment.has-photo .gw>img{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 #oZoom{background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .zsheet[hidden]{display:none}
-.zsheet{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:clamp(10px,2.5vw,30px);box-sizing:border-box;background:rgba(223,231,237,.28);backdrop-filter:blur(18px) saturate(1.16);-webkit-backdrop-filter:blur(18px) saturate(1.16);animation:osfade .22s ease both}
+.zsheet{position:fixed;inset:0;z-index:80;pointer-events:auto;display:grid;place-items:center;padding:clamp(10px,2.5vw,30px);box-sizing:border-box;background:rgba(223,231,237,.28);backdrop-filter:blur(18px) saturate(1.16);-webkit-backdrop-filter:blur(18px) saturate(1.16);animation:osfade .22s ease both}
 .zsheet__panel{position:relative;width:min(100%,1120px);height:min(100%,820px);display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;border:1px solid rgba(255,255,255,.85);border-radius:32px;background:linear-gradient(160deg,rgba(255,255,255,.63),rgba(240,245,248,.37));box-shadow:0 0 0 .5px rgba(40,55,70,.14),0 24px 64px rgba(30,50,70,.16),inset 0 1px 0 #fff}
 .zsheet__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px 8px;flex:none}
 .zsheet__title{font-size:clamp(.95rem,2vw,1.25rem);font-weight:400;letter-spacing:-.025em}
-.zsheet__stage{position:relative;min-height:0;flex:1;overflow:hidden;cursor:grab;touch-action:none;outline:none;display:grid;place-items:center}
-.zsheet__stage.is-dragging{cursor:grabbing}
-.zsheet__stage img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none;transform-origin:center;will-change:transform}
+.zsheet__stage{position:relative;min-height:0;flex:1;overflow:hidden;touch-action:none;outline:none}
+.zsheet__stage img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.zsheet__stage.has-lens{cursor:none}
+.zlens{position:absolute;left:0;top:0;width:var(--ls,190px);height:var(--ls,190px);margin:calc(var(--ls,190px)/-2) 0 0 calc(var(--ls,190px)/-2);border-radius:50%;background-color:#fff;background-repeat:no-repeat;border:2px solid rgba(255,255,255,.95);box-shadow:0 0 0 .5px rgba(40,55,70,.22),0 14px 34px rgba(30,50,70,.22),inset 0 0 0 1px rgba(40,55,70,.06);pointer-events:none;opacity:0;transform:scale(.9);transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1);will-change:left,top,background-position}
+.zlens.on{opacity:1;transform:none}
+.zhint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.72);box-shadow:0 0 0 .5px rgba(40,55,70,.14);font-size:.78rem;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.zhint.off{opacity:0}
 .zsheet__foot{display:flex;justify-content:center;align-items:center;gap:10px;padding:12px 16px 16px;flex:none}
 .zsheet__btn{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.24);color:#000;cursor:pointer;box-shadow:0 0 0 .5px rgba(40,55,70,.15),inset 0 1px 0 rgba(255,255,255,.7);transition:background .2s}
 .zsheet__btn:hover{background:rgba(255,255,255,.55)}.zsheet__btn:disabled{opacity:.35;cursor:default}
 .zsheet__btn svg{width:19px;height:19px}
 .zsheet__pct{min-width:56px;text-align:center;font-size:.82rem;font-variant-numeric:tabular-nums}
 @media (max-width:819px){.zsheet{padding:8px;background:rgba(238,242,245,.85);backdrop-filter:none;-webkit-backdrop-filter:none}.zsheet__panel{height:100%;border-radius:24px}.zsheet__head{padding:12px 15px 6px}.zsheet__foot{padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
-@media (prefers-reduced-motion:reduce){.zsheet{animation:none}}
+@media (prefers-reduced-motion:reduce){.zsheet{animation:none}.zlens{transition:opacity .18s ease;transform:none}}
 .garment.has-photo .gw>svg{transition:opacity .2s}
 .garment.has-photo .gw>svg:not(.neck-wire){clip-path:inset(0 38.25% 0 40%)}
 .garment .gw>svg.neck-wire{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0}
@@ -528,8 +532,8 @@ html.shop-empty .rack__ctrl{display:none}
   <div class="zsheet" id="zsheet" role="dialog" aria-modal="true" aria-labelledby="zTitle" hidden>
     <div class="zsheet__panel">
       <div class="zsheet__head"><div class="zsheet__title" id="zTitle"></div><button class="zsheet__btn" id="zClose" type="button" aria-label="Close zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-      <div class="zsheet__stage" id="zStage" tabindex="0" aria-label="Product detail; drag or use arrow keys to pan, scroll or pinch to zoom"><img id="zImage" alt="" draggable="false"></div>
-      <div class="zsheet__foot"><button class="zsheet__btn" id="zMinus" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><div class="zsheet__pct" id="zPct" aria-live="polite">100%</div><button class="zsheet__btn" id="zPlus" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><button class="zsheet__btn" id="zReset" type="button" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6M21 15v6h-6M3 3l6 6M21 21l-6-6"/></svg></button></div>
+      <div class="zsheet__stage" id="zStage" tabindex="0" aria-label="Product detail magnifier; move the pointer, drag, or use arrow keys to move the magnifier"><img id="zImage" alt="" draggable="false"><div class="zlens" id="zLens" aria-hidden="true"></div><div class="zhint" id="zHint"></div></div>
+      <div class="zsheet__foot"><button class="zsheet__btn" id="zMinus" type="button" aria-label="Less magnification"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><div class="zsheet__pct" id="zPct" aria-live="polite">2.5×</div><button class="zsheet__btn" id="zPlus" type="button" aria-label="More magnification"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>
     </div>
   </div>
 
@@ -1168,23 +1172,33 @@ html.shop-empty .rack__ctrl{display:none}
   function views(){var p=P[cur],row=$('vwRow');row.innerHTML='';$('vwLab').hidden=row.hidden=!p.img;if(!p.img)return;$('vwLab').innerHTML='View<small>'+(HOV?'Hover the shirt for the back':'Press and hold the shirt for the back')+'</small>';
     ['Front','Back'].forEach(function(t,k){var b=document.createElement('button');b.type='button';b.className='sz'+(k===sd[cur]?' sel':'');b.textContent=t;b.addEventListener('click',function(){chosenSide[cur]=k;side(cur,k)});row.appendChild(b)})}
 
-  // Full-resolution photo viewer: preserve the real print and fabric, with drag, wheel and pinch.
-  var zs=$('zsheet'),zst=$('zStage'),zi=$('zImage'),z=1,zx=0,zy=0,zLast=null,zPts=new Map();
-  function zClamp(){var w=zst.clientWidth,h=zst.clientHeight,iw=zi.naturalWidth||1100,ih=zi.naturalHeight||1008,f=Math.min(w/iw,h/ih);var mx=Math.max(0,(iw*f*z-w)/2),my=Math.max(0,(ih*f*z-h)/2);zx=Math.max(-mx,Math.min(mx,zx));zy=Math.max(-my,Math.min(my,zy))}
-  function zDraw(){zClamp();zi.style.transform='translate3d('+zx.toFixed(1)+'px,'+zy.toFixed(1)+'px,0) scale('+z.toFixed(3)+')';$('zPct').textContent=Math.round(z*100)+'%';$('zMinus').disabled=z<=1.001;$('zPlus').disabled=z>=2.999}
-  function zSet(v,cx,cy){var q=Math.max(1,Math.min(3,v)),r=zst.getBoundingClientRect(),x=(cx===undefined?r.left+r.width/2:cx)-r.left-r.width/2,y=(cy===undefined?r.top+r.height/2:cy)-r.top-r.height/2;zx=x-(x-zx)*q/z;zy=y-(y-zy)*q/z;z=q;zDraw()}
-  function openZoom(){if(!isOpen||!P[cur].img)return;zLast=document.activeElement;zPts.clear();z=1;zx=zy=0;var p=P[cur],k=sd[cur];$('zTitle').textContent=p.g+' '+p.s+' · '+(k?'Back':'Front');zi.alt=p.g+' '+p.s+' '+(k?'back':'front');zi.src=p.img[k];zs.hidden=false;zDraw();$('zClose').focus({preventScroll:true})}
-  function closeZoom(){if(zs.hidden)return;zs.hidden=true;zPts.clear();zst.classList.remove('is-dragging');if(zLast&&zLast.focus)zLast.focus({preventScroll:true})}
-  $('oZoom').addEventListener('click',openZoom);$('zClose').addEventListener('click',closeZoom);
-  $('zMinus').addEventListener('click',function(){zSet(z-.25)});$('zPlus').addEventListener('click',function(){zSet(z+.25)});$('zReset').addEventListener('click',function(){z=1;zx=zy=0;zDraw()});
+  // Magnifier: the photo stays whole, a round lens follows the pointer (or finger) and shows that spot enlarged.
+  var zs=$('zsheet'),zst=$('zStage'),zi=$('zImage'),zl=$('zLens'),zh=$('zHint'),zm=2.5,zLast=null,zp={x:.5,y:.5},zTouch=false,zOn=false;
+  function zBox(){var w=zst.clientWidth,h=zst.clientHeight,iw=zi.naturalWidth||1100,ih=zi.naturalHeight||1008,f=Math.min(w/iw,h/ih),dw=iw*f,dh=ih*f;return{x:(w-dw)/2,y:(h-dh)/2,w:dw,h:dh}}
+  function zLensSize(){return Math.round(Math.max(130,Math.min(230,Math.min(zst.clientWidth,zst.clientHeight)*.34)))}
+  function zDraw(){var b=zBox(),ls=zLensSize(),px=b.x+zp.x*b.w,py=b.y+zp.y*b.h,cx=px,cy=py;
+    if(zTouch){cy=py-ls*.5-28;if(cy<ls*.5+4)cy=py+ls*.5+28}
+    zst.style.setProperty('--ls',ls+'px');
+    zl.style.left=cx.toFixed(1)+'px';zl.style.top=cy.toFixed(1)+'px';
+    zl.style.backgroundSize=(b.w*zm).toFixed(1)+'px '+(b.h*zm).toFixed(1)+'px';
+    zl.style.backgroundPosition=(ls/2-zp.x*b.w*zm).toFixed(1)+'px '+(ls/2-zp.y*b.h*zm).toFixed(1)+'px';
+    $('zPct').textContent=zm.toFixed(1).replace('.0','')+'×';$('zMinus').disabled=zm<=1.501;$('zPlus').disabled=zm>=3.999}
+  function zShow(v){zOn=v;zl.classList.toggle('on',v);zst.classList.toggle('has-lens',v&&!zTouch)}
+  function zAt(cx,cy){var r=zst.getBoundingClientRect(),b=zBox();zp.x=Math.max(0,Math.min(1,(cx-r.left-b.x)/b.w));zp.y=Math.max(0,Math.min(1,(cy-r.top-b.y)/b.h));zDraw()}
+  function zIn(cx,cy){var r=zst.getBoundingClientRect(),b=zBox(),x=cx-r.left,y=cy-r.top;return x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h}
+  function zMag(v){zm=Math.max(1.5,Math.min(4,Math.round(v*2)/2));zDraw()}
+  function openZoom(){if(!isOpen||!P[cur].img)return;zLast=document.activeElement;var p=P[cur],k=sd[cur];$('zTitle').textContent=p.g+' '+p.s+' · '+(k?'Back':'Front');zi.alt=p.g+' '+p.s+' '+(k?'back':'front');zi.src=p.img[k];zl.style.backgroundImage='url("'+p.img[k]+'")';
+    zTouch=!HOV;zp.x=.5;zp.y=.42;zh.textContent=HOV?'Move over the shirt to magnify':'Drag on the shirt to magnify';zh.classList.remove('off');zs.hidden=false;zDraw();zShow(true);$('zClose').focus({preventScroll:true})}
+  function closeZoom(){if(zs.hidden)return;zs.hidden=true;zShow(false);if(zLast&&zLast.focus)zLast.focus({preventScroll:true})}
+  $('oZoom').addEventListener('click',function(e){e.stopPropagation();openZoom()});$('zClose').addEventListener('click',closeZoom);
+  $('zMinus').addEventListener('click',function(){zMag(zm-.5)});$('zPlus').addEventListener('click',function(){zMag(zm+.5)});
   zi.addEventListener('load',function(){if(!zs.hidden)zDraw()});window.addEventListener('resize',function(){if(!zs.hidden)zDraw()});
   zs.addEventListener('click',function(e){if(e.target===zs)closeZoom()});
-  zst.addEventListener('wheel',function(e){e.preventDefault();zSet(z*Math.exp(-e.deltaY*.0018),e.clientX,e.clientY)},{passive:false});
-  zst.addEventListener('pointerdown',function(e){if(e.button!==0)return;zPts.set(e.pointerId,{x:e.clientX,y:e.clientY});zst.setPointerCapture(e.pointerId);zst.classList.add('is-dragging')});
-  zst.addEventListener('pointermove',function(e){var prev=zPts.get(e.pointerId);if(!prev)return;var a=Array.from(zPts.values());zPts.set(e.pointerId,{x:e.clientX,y:e.clientY});var b=Array.from(zPts.values());if(a.length===2&&b.length===2){var da=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),db=Math.hypot(b[0].x-b[1].x,b[0].y-b[1].y);if(da>0){zSet(z*db/da,(a[0].x+a[1].x)/2,(a[0].y+a[1].y)/2);zx+=(b[0].x+b[1].x-a[0].x-a[1].x)/2;zy+=(b[0].y+b[1].y-a[0].y-a[1].y)/2;zDraw()}}else if(b.length===1){zx+=e.clientX-prev.x;zy+=e.clientY-prev.y;zDraw()}});
-  function zEnd(e){zPts.delete(e.pointerId);if(!zPts.size)zst.classList.remove('is-dragging')}
-  ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){zst.addEventListener(t,zEnd)});
-  zst.addEventListener('keydown',function(e){var d={ArrowLeft:[35,0],ArrowRight:[-35,0],ArrowUp:[0,35],ArrowDown:[0,-35]}[e.key];if(d){e.preventDefault();zx+=d[0];zy+=d[1];zDraw()}else if(e.key==='+'||e.key==='='){e.preventDefault();zSet(z+.25)}else if(e.key==='-'){e.preventDefault();zSet(z-.25)}});
+  zst.addEventListener('wheel',function(e){e.preventDefault();zMag(zm+(e.deltaY<0?.5:-.5))},{passive:false});
+  zst.addEventListener('pointerdown',function(e){zTouch=e.pointerType!=='mouse';if(zTouch){zst.setPointerCapture(e.pointerId)}zh.classList.add('off');zAt(e.clientX,e.clientY);zShow(true)});
+  zst.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){zTouch=false;if(!zIn(e.clientX,e.clientY)){zShow(false);return}zh.classList.add('off');zAt(e.clientX,e.clientY);zShow(true)}else if(zst.hasPointerCapture(e.pointerId)){zAt(e.clientX,e.clientY)}});
+  zst.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')zShow(false)});
+  zst.addEventListener('keydown',function(e){var d={ArrowLeft:[-.03,0],ArrowRight:[.03,0],ArrowUp:[0,-.03],ArrowDown:[0,.03]}[e.key];if(d){e.preventDefault();zh.classList.add('off');zp.x=Math.max(0,Math.min(1,zp.x+d[0]));zp.y=Math.max(0,Math.min(1,zp.y+d[1]));zShow(true);zDraw()}else if(e.key==='+'||e.key==='='){e.preventDefault();zMag(zm+.5)}else if(e.key==='-'){e.preventDefault();zMag(zm-.5)}});
   document.addEventListener('keydown',function(e){if(zs.hidden)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeZoom()}else if(e.key==='Tab'){var f=Array.from(zs.querySelectorAll('button:not(:disabled),[tabindex="0"]'));if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}},true);
   // 顏色和尺寸
   function swatches(){var row=$('swRow');row.innerHTML='';P[cur].c.forEach(function(c,j){var b=document.createElement('button');b.type='button';b.className='sw'+(j===selC[cur]?' sel':'');b.setAttribute('aria-label','Colour '+c[0]);b.innerHTML='<i style="background:linear-gradient(160deg,'+c[1]+','+c[2]+')"></i>';
