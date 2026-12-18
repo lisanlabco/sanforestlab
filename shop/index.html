@@ -410,6 +410,22 @@ html.shop-empty .rack__ctrl{display:none}
 @keyframes sway{0%{transform:rotate(0)}18%{transform:rotate(5deg)}42%{transform:rotate(-3.2deg)}64%{transform:rotate(1.6deg)}82%{transform:rotate(-.6deg)}100%{transform:rotate(0)}}
 @media (pointer:coarse){.rplus:hover,.sw:hover{transform:none}.addbtn:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.rack *{transition-duration:0ms!important;animation:none!important}}
+
+.rack__hint{display:none}
+.rack.is-mob .rack__hint{display:inline-block;flex:1;min-width:0;font-size:11px;color:#45494b;line-height:1.2;text-align:center}
+.rack.is-mob .rack__ctrl{gap:8px}
+.rack.is-mob .rack__count{flex:none;font-size:13px;margin-right:0!important}
+.rack.is-mob .rarrow{flex:none}
+.rack.is-mob .pill__name{font-size:clamp(12px,calc(var(--pw)*.072),16px)}
+.rack.is-mob:not(.cur-e) .pill__price{font-size:clamp(13px,calc(var(--pw)*.077),18px);left:calc(var(--pw)*.13)!important}
+.rack.is-mob .cfg{gap:12px!important}
+.rack.is-mob .cfg .rback{min-height:44px}
+.rack.is-mob #vwRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px}
+.rack.is-mob #szRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:7px}
+.rack.is-mob #szRow .sz,.rack.is-mob #vwRow .sz{min-width:0;min-height:44px;padding:0 .3rem}
+.rack.is-mob .cfg__label small{font-size:.75rem}
+.rack.is-mob .cfg__label{font-size:.9rem}
+.rack.is-mob .addbtn{min-height:52px}
 </style>
 </head>
 <body>
@@ -504,7 +520,7 @@ html.shop-empty .rack__ctrl{display:none}
     <div id="ritems"></div>
     <h1 class="rack__title" id="rtitle" aria-live="polite"><span class="in"><span class="g"></span> <span class="s"></span></span></h1>
     <div class="rack__ctrl" id="rctrl">
-      <div class="rack__count" id="rcount"></div>
+      <div class="rack__count" id="rcount"></div><span class="rack__hint">Swipe to browse</span>
       <button class="rarrow" id="rprev" type="button" aria-label="Previous item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
       <button class="rarrow" id="rnext" type="button" aria-label="Next item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
@@ -1046,17 +1062,17 @@ html.shop-empty .rack__ctrl{display:none}
     var r=R.getBoundingClientRect(),vw=r.width,vh=r.height,mob=vw<820||vw/vh<.9;
     var navH=mob?70:92,railY,w0;
     if(!mob){w0=Math.max(150,Math.min(360,vw*.24,(vh-navH-24-230)/1.84));railY=navH+24+w0*.22}
-    else{w0=Math.max(130,Math.min(vw*.58,(vh-navH-12-215)/1.82));railY=navH+12+w0*.22}
-    var h0=w0*1.3,w1=w0*(mob?.56:.64),gap=w0*(mob?.08:.14);
+    else{w0=Math.max(118,Math.min(vw*.67,(vh-navH-12-190)/1.82));railY=navH+12+w0*.22}
+    var h0=w0*1.3,w1=w0*(mob?.48:.64),gap=w0*(mob?.045:.14);
     R.classList.toggle('is-mob',mob);
     L={vw:vw,vh:vh,mob:mob,navH:navH,railY:railY,w0:w0,h0:h0,w1:w1,d1:w0/2+gap+w1/2};L.d2=L.d1+w1+gap;
-    var pw=w0*.78,pt=railY-w0*.22,pb=ALLE?railY+w0*.85:railY+h0+w0*.3;
+    var pw=mob?Math.max(148,w0*.84):w0*.78,pt=railY-w0*.22,pb=ALLE?railY+w0*.85:railY+h0+w0*.3;
     L.pill={x:vw/2-pw/2,y:pt,w:pw,h:pb-pt,r:[pw/2,pw/2,pw/2,pw/2]};
     if(!mob){L.pw=Math.round(vw*.46);L.open={x:0,y:0,w:L.pw,h:vh,r:[0,48,48,0]};var tw=Math.min(L.pw*.62,(vh-220)/1.3);L.ot={cx:L.pw/2,y:(vh-tw*1.3)/2-10,s:tw/w0}}
-    else{var cE=$('cfg');cE.style.width=(vw-40)+'px';cE.style.gap='.75rem';var need=cE.scrollHeight;cE.style.removeProperty('width');var ph=Math.round(Math.max(vh*.34,Math.min(vh*.5,vh-need-34)));L.open={x:0,y:0,w:vw,h:ph,r:[0,0,36,36]};var tw2=Math.min(vw*.5,(ph-navH-94)/1.3);L.ot={cx:vw/2,y:navH+8,s:tw2/w0}}
+    else{var ph=Math.round(Math.max(vh*.42,Math.min(vh*.60,vh-220)));L.open={x:0,y:0,w:vw,h:ph,r:[0,0,36,36]};var tw2=Math.max(40,Math.min(vw*.78,(ph-navH-72)/1.3));L.ot={cx:vw/2,y:navH+8,s:tw2/w0}}
     els.forEach(function(e){e.style.width=w0+'px';e.style.height=h0+'px'});
     rail.style.top=railY+'px';
-    var tb=pb+(mob?20:30),fs=mob?Math.min(vw*.15,64):Math.min(vw*.075,(vh-tb-40)*.9,118);
+    var tb=pb+(mob?20:30),fs=mob?Math.min(vw*.135,58):Math.min(vw*.075,(vh-tb-40)*.9,118);
     title.style.fontSize=fs+'px';title.style.top=tb+'px';title.style.left=(mob?20:48)+'px';
     if(!mob){ctrl.style.left='auto';ctrl.style.right='48px';ctrl.style.top=(tb+fs*.45)+'px'}
     else{ctrl.style.right='20px';ctrl.style.left='20px';ctrl.style.top=(tb+fs*1.12+14)+'px';$('rcount').style.marginRight='auto'}
@@ -1065,7 +1081,7 @@ html.shop-empty .rack__ctrl{display:none}
     L.pn={e:pwv*(ALLE?.62:.95),f:pwv*.11};$('pName').style.top=(P[cur].e?L.pn.e:L.pn.f)+'px';
     var pad=pwv*.14;R.querySelector('.pill__plab').style.cssText='left:'+pad+'px;bottom:'+(pwv*.33)+'px';
     $('pPrice').style.cssText='left:'+pad+'px;bottom:'+(pwv*.16)+'px';
-    var ps=pwv*.2;$('pIg').style.cssText=$('pPlus').style.cssText='width:'+ps+'px;height:'+ps+'px;right:'+(pad*.8)+'px;bottom:'+(pwv*.15)+'px';
+    var ps=mob?Math.max(44,pwv*.2):pwv*.2;$('pIg').style.cssText=$('pPlus').style.cssText='width:'+ps+'px;height:'+ps+'px;right:'+(pad*.8)+'px;bottom:'+(pwv*.15)+'px';
     // 展開後的版面
     var o=L.open,st=function(id,css){var el=$(id);['left','right','top','bottom','width','height','font-size','text-align','gap'].forEach(function(k){el.style.removeProperty(k)});css.split(';').forEach(function(d){var m=d.indexOf(':');if(m>0)el.style.setProperty(d.slice(0,m).trim(),d.slice(m+1).trim())})};
     if(!mob){
@@ -1179,7 +1195,7 @@ html.shop-empty .rack__ctrl{display:none}
   var sd=P.map(function(){return 0}),chosenSide=P.map(function(){return 0});
   function side(i,k){if(sd[i]===k)return;sd[i]=k;var el=els[i];var im=el.querySelectorAll('.gw img');im.forEach(function(x,j){if(j===k&&x.loading==='lazy')x.loading='eager';x.classList.toggle('on',j===k)});
     if(i===cur)$('vwRow').querySelectorAll('.sz').forEach(function(x,j){x.classList.toggle('sel',j===k)})}
-  function views(){var p=P[cur],row=$('vwRow');row.innerHTML='';$('vwLab').hidden=row.hidden=!p.img;if(!p.img)return;$('vwLab').innerHTML='View<small>'+(HOV?'Hover the shirt for the back':'Press and hold the shirt for the back')+'</small>';
+  function views(){var p=P[cur],row=$('vwRow');row.innerHTML='';$('vwLab').hidden=row.hidden=!p.img;if(!p.img)return;$('vwLab').innerHTML='View<small>'+(HOV?'Hover the shirt for the back':'Tap Front or Back')+'</small>';
     ['Front','Back'].forEach(function(t,k){var b=document.createElement('button');b.type='button';b.className='sz'+(k===sd[cur]?' sel':'');b.textContent=t;b.addEventListener('click',function(){chosenSide[cur]=k;side(cur,k)});row.appendChild(b)})}
 
   // Magnifier: the photo stays whole, a round lens follows the pointer (or finger) and shows that spot enlarged.
