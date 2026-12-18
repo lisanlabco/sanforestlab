@@ -9,3 +9,5 @@ For all new and existing brand portfolio / works pages:
 - These portfolio rules do not change Shop; separately preserve its hanger browsing, front/back views and magnifier.
 
 - If a future detail view is explicitly requested, use separate original-resolution assets, preserve aspect ratio and never fabricate detail with generative AI.
+
+- On desktop, give small merchandise (keyrings, tags, stickers, charms and ID cards) sufficient visible display size, keep balanced visual spacing, and inspect transparent edges against the glass background; preserve genuine soft shadows and original artwork. Do not use click-to-zoom as a substitute for readable overview art.
