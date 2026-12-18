@@ -7,3 +7,5 @@ For all new and existing brand portfolio / works pages:
 - Preserve high-resolution original glass-background artwork (at least 1920×1080 when available); avoid low-resolution background exports and retain the original composition.
 - Keep existing image-detail / zoom interactions and check both mobile and desktop layouts before deployment.
 - These portfolio rules do not change Shop; separately preserve its hanger browsing, front/back views and magnifier.
+
+- Product detail must load a separate, original-resolution asset on demand rather than enlarging a thumbnail. Preserve original pixels and aspect ratio; constrain enlargement of lower-resolution originals to avoid visible pixelation. Do not fabricate detail with generative AI. Retain lightweight overview thumbnails.
