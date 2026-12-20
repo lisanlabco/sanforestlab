@@ -9,7 +9,7 @@ html,body{margin:0;padding:0;background:#f3f6f7}
   --gutter:clamp(20px,5vw,64px);
   font-family:var(--font);color:var(--ink);background:var(--paper);
   -webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh}
-#island img{display:block;max-width:100%}
+#island img{display:block;max-width:100%;height:auto}
 #island figure{margin:0}
 #island button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;padding:0}
 #island a{color:inherit}
