@@ -9,7 +9,7 @@ html,body{margin:0;padding:0;background:#f3f6f7}
   --gutter:clamp(20px,5vw,64px);
   font-family:var(--font);color:var(--ink);background:var(--paper);
   -webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh}
-#island img{display:block;max-width:100%;height:auto}
+:where(#island) img{display:block;max-width:100%;height:auto}
 #island figure{margin:0}
 #island button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;padding:0}
 #island a{color:inherit}
@@ -172,14 +172,14 @@ html,body{margin:0;padding:0;background:#f3f6f7}
 @media (max-width:767px){
   .ji-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:32px}
   .ji-hero-top{grid-template-columns:1fr;gap:16px}
-  .ji-stage{min-height:auto;padding:46px 0 120px;margin-top:20px}
+  .ji-stage{min-height:auto;padding:30px 0 70px;margin-top:12px}
   .ji-hero-phone{width:min(62vw,250px)}
   .ji-bigword{font-size:30vw;top:42%}
   .ji-hero .f-job{width:44vw;right:-2vw;top:auto;bottom:10%;padding:5px}
-  .ji-hero .f-match{left:0;top:9%;padding:5px}
+  .ji-hero .f-match{left:0;top:52%;padding:5px}
   .ji-hero .f-match img{width:24vw}
   .ji-hero .f-line{left:2vw;bottom:5%}
-  .ji-hero .f-line img{width:30vw}
+  .ji-hero .f-line img{width:24vw}
   .ji-side{display:none}
   .ji-steps .ji-intro{margin-left:0}
   .ji-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -194,7 +194,7 @@ html,body{margin:0;padding:0;background:#f3f6f7}
   .ji-float-phone{width:min(58vw,240px)}
   .ji-float .f-stats{width:58vw;left:-2vw;top:2%;padding:5px}
   .ji-float .f-header{width:70vw;right:-4vw;top:auto;bottom:2%;padding:5px}
-  .ji-float .f-kevin{width:30vw;left:-1vw;top:46%;padding:5px}
-  .ji-float .f-line2{right:-1vw;top:34%}
-  .ji-float .f-line2 img{width:30vw}
+  .ji-float .f-kevin{width:28vw;left:-2vw;top:24%;padding:5px}
+  .ji-float .f-line2{right:-2vw;top:52%}
+  .ji-float .f-line2 img{width:24vw}
   .ji-detail{grid-template-columns:1fr}}
