@@ -36,35 +36,59 @@ html,body{margin:0;padding:0;background:#f3f6f7}
   .glass{background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}}
 .shot{border-radius:12px;overflow:hidden}
 
-/* iPhone (15 Pro proportions: 71.6 x 146.6 mm body, 393 x 852 pt screen) */
-.iphone{position:relative;padding:2.9%;border-radius:15.6% / 7.6%;
-  background:linear-gradient(135deg,#8d8f93 0%,#3b3d41 9%,#1c1d20 40%,#26282c 72%,#6f7176 100%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 0 0 3px #0b0c0e,0 34px 60px rgba(13,37,70,.26),0 8px 18px rgba(13,37,70,.16)}
-.iphone::before,.iphone::after{content:"";position:absolute;width:.9%;border-radius:2px;background:linear-gradient(90deg,#4a4c50,#9a9ca0)}
-.iphone::before{left:-.7%;top:20%;height:11%}
-.iphone::after{right:-.7%;top:26%;height:10%;background:linear-gradient(270deg,#4a4c50,#9a9ca0)}
-.iphone .scr{position:relative;overflow:hidden;border-radius:13.4% / 6.3%;background:#f4f6fa;isolation:isolate}
-.iphone .scr img,.iphone .scr video{display:block;width:100%;height:auto;border-radius:0}
-.iphone .sb{display:flex;align-items:center;justify-content:space-between;aspect-ratio:393/54;padding:0 7.6% 0 10.5%;background:#1b5196;color:#fff;
-  font:600 clamp(7px,1.05vw,15px)/1 -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+/* Device geometry: iPhone 15 Pro (70.6 × 146.6 mm; 1179 × 2556 @ 460 ppi).
+   The physical aperture is 65.10 × 141.14 mm. Never derive bezel width from the parent. */
+.iphone{position:relative;aspect-ratio:70.6/146.6;padding:0;isolation:isolate;
+  border-radius:15.4% / 7.42%;
+  background:linear-gradient(155deg,#65666a 0%,#b5b6b8 5%,#4e5053 13%,#252729 39%,#161719 70%,#85878a 94%,#303235 100%);
+  box-shadow:inset 0 0 0 1px rgba(7,8,9,.85),inset 0 0 0 2px rgba(224,225,228,.32),0 2px 3px rgba(0,0,0,.22),0 25px 52px rgba(13,37,70,.25),0 7px 16px rgba(13,37,70,.14)}
+.iphone::before,.iphone::after{content:"";position:absolute;width:.95%;border-radius:2px;z-index:-1;background:linear-gradient(90deg,#636568,#242629)}
+.iphone::before{left:-.8%;top:17.2%;height:23.8%;background:linear-gradient(to bottom,#55575a 0 15%,transparent 15% 28%,#3c3e40 28% 56%,transparent 56% 65%,#3c3e40 65% 93%,transparent 93%)}
+.iphone::after{right:-.8%;top:27%;height:12%;background:linear-gradient(270deg,#56585b,#242629)}
+.iphone .scr{position:absolute;left:3.89%;right:3.89%;top:1.86%;bottom:1.86%;overflow:hidden;
+  border-radius:13.6% / 6.27%;background:#f3f4f7;isolation:isolate;container-type:inline-size;
+  display:grid;grid-template-rows:54fr 768fr 30fr;box-shadow:0 0 0 1px #090a0b}
+.iphone .scr img,.iphone .scr video{display:block;width:100%;height:100%;min-height:0;max-width:none;max-height:none;
+  object-fit:cover;object-position:top center;border-radius:0}
+.iphone .sb{min-height:0;display:flex;align-items:center;justify-content:space-between;padding:0 7.6% 0 10.5%;
+  background:#1b5196;color:#fff;font:600 3.8cqw/1 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.025em}
 .iphone .sb svg{width:17%;height:auto}
-.iphone .hb{position:relative;aspect-ratio:393/30;background:#f4f6fa}
+.iphone .hb{position:relative;min-height:0;background:#f3f4f7}
 .iphone .hb::after{content:"";position:absolute;left:50%;bottom:24%;width:34%;height:15%;transform:translateX(-50%);border-radius:99px;background:#111}
-.iphone .di{position:absolute;left:50%;top:0;margin-top:5.6%;width:29%;aspect-ratio:126/37;transform:translateX(-50%);border-radius:99px;background:#050506;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
-.iphone .di::after{content:"";position:absolute;right:13%;top:50%;width:14%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 40% 40%,#2a3a5a,#07090c 60%)}
+.iphone .di{position:absolute;left:50%;top:3.12%;width:29.57%;aspect-ratio:126/37;transform:translateX(-50%);
+  border-radius:99px;background:#050506;z-index:2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.055)}
+.iphone .di::after{content:"";position:absolute;right:13%;top:50%;width:14%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;
+  background:radial-gradient(circle at 40% 36%,#334b67 0%,#122139 23%,#08090c 65%)}
+/* The original 540 × 854 island movie stays undistorted, as a full-width web
+   viewport inside understated mobile browser chrome (not stretched or cropped). */
+.ji-hero-phone .scr{grid-template-rows:54fr 72fr 621.5222fr 74.4778fr 30fr}
+.ji-hero-phone .sb{background:#f3f4f7;color:#18191b}
+.ji-hero-phone .scr video{object-fit:contain;background:#f3f4f7}
+.ji-browser-top{display:grid;place-items:center;background:#f3f4f7;padding:0 4%;min-height:0}
+.ji-browser-address{width:100%;height:60%;display:flex;align-items:center;justify-content:center;background:#e6e8eb;border-radius:7cqw;
+  color:#30343a;font:500 3.2cqw/1 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.025em;white-space:nowrap}
+.ji-browser-bottom{display:grid;min-height:0;align-items:center;background:#f3f4f7;border-top:1px solid rgba(30,50,70,.09);color:#384554}
+.ji-browser-actions{display:flex;align-items:center;justify-content:space-between;padding:0 9%;font:500 6cqw/1 -apple-system,"Helvetica Neue",Arial,sans-serif}
+.ji-browser-actions span:nth-child(2){color:#a7acb2}
+.ji-browser-actions span:nth-child(3){font-size:4.6cqw}
 
-/* MacBook (13-inch, 16:10 display, notch, aluminium base) */
-.mac{position:relative;width:100%}
-.mac .lid{position:relative;padding:1.15% 1.15% 1.9%;border-radius:2.6% / 4.1%;background:#0c0d0f;
-  box-shadow:0 0 0 1.5px #c3c6cb,0 0 0 2.5px #8e9197,0 30px 70px rgba(13,37,70,.22)}
-.mac .bezel{position:relative;overflow:hidden;border-radius:1.1% / 1.8%;background:#000}
-.mac .bezel img{display:block;width:100%;height:auto}
-.mac .notch{position:absolute;left:50%;top:0;width:9.5%;aspect-ratio:180/32;transform:translateX(-50%);background:#0c0d0f;border-radius:0 0 18% 18% / 0 0 38% 38%}
-.mac .base{position:relative;width:114%;margin-left:-7%;aspect-ratio:100/3.2;border-radius:0 0 46% 46% / 0 0 100% 100%;
-  background:linear-gradient(180deg,#f1f2f4 0%,#d3d6da 34%,#a9acb2 78%,#7e8187 100%);box-shadow:0 22px 30px rgba(13,37,70,.18)}
-.mac .base::before{content:"";position:absolute;left:50%;top:0;width:13%;height:44%;transform:translateX(-50%);border-radius:0 0 14px 14px;
-  background:linear-gradient(180deg,#a3a6ab,#c7cace)}
+/* MacBook Pro 13-inch (M2): 2560 × 1600 active display, no notch.
+   The original 2000 × 1250 screenshot is the exact same 16:10 shape. */
+.mac{position:relative;width:100%;isolation:isolate}
+.mac .lid{position:relative;width:100%;aspect-ratio:1/.665;padding:0;border-radius:2.35% / 3.5%;
+  background:linear-gradient(150deg,#262729,#0b0c0e 18%,#08090b 84%,#292a2d);
+  box-shadow:0 0 0 1px #696d74,0 0 0 2px #bfc3c7,inset 0 0 0 1px rgba(255,255,255,.12),0 25px 55px rgba(13,37,70,.24)}
+.mac .lid::before{content:"";position:absolute;z-index:2;left:50%;top:2.05%;width:.64%;aspect-ratio:1;transform:translateX(-50%);
+  border-radius:50%;background:radial-gradient(circle at 36% 30%,#5c6d7d 0%,#25303b 20%,#15181d 58%,#070809 75%)}
+.mac .lid::after{content:"MacBook Pro";position:absolute;left:0;right:0;bottom:2.3%;text-align:center;pointer-events:none;
+  color:#777b80;font:500 clamp(4px,.65vw,9px)/1 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em}
+.mac .bezel{position:absolute;left:2.9%;right:2.9%;top:4.1%;aspect-ratio:16/10;overflow:hidden;border-radius:0;background:#000}
+.mac .bezel img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.mac .base{position:relative;width:101%;margin-left:-.5%;aspect-ratio:100/2.6;border-radius:0 0 2.4% 2.4% / 0 0 76% 76%;
+  background:linear-gradient(180deg,#d8dadd 0%,#e6e8eb 7%,#d7d9dd 18%,#b5b8bd 70%,#777a81 97%,#686a70 100%);
+  box-shadow:0 2px 2px rgba(0,0,0,.16),0 18px 24px rgba(13,37,70,.17)}
+.mac .base::before{content:"";position:absolute;left:50%;top:0;width:15%;height:58%;transform:translateX(-50%);
+  border-radius:0 0 6px 6px;background:linear-gradient(180deg,#85888c,#bec1c6)}
 
 /* hero */
 .ji-hero{max-width:1360px;margin:auto;padding:clamp(8px,2vw,24px) var(--gutter) clamp(12px,2vw,30px);position:relative}
@@ -131,7 +155,7 @@ html,body{margin:0;padding:0;background:#f3f6f7}
 .ji-fan .p1{left:6%;top:2%;transform:rotate(-7deg);z-index:3}
 .ji-fan .p2{left:34%;top:12%;transform:rotate(4deg);z-index:2}
 .ji-fan .p3{left:60%;top:17%;transform:rotate(14deg);z-index:1}
-.ji-fan .iphone{box-shadow:inset 0 0 0 1px rgba(255,255,255,.32),inset 0 0 0 3px #0b0c0e,0 40px 70px rgba(0,0,0,.45)}
+.ji-fan .iphone{box-shadow:inset 0 0 0 1px rgba(7,8,9,.85),inset 0 0 0 2px rgba(224,225,228,.32),0 2px 4px rgba(0,0,0,.25),0 28px 52px rgba(0,0,0,.43)}
 
 
 /* desk section */
@@ -140,6 +164,8 @@ html,body{margin:0;padding:0;background:#f3f6f7}
 .ji-desk-stage::before{content:"";position:absolute;inset:-6% -4% -10%;z-index:-1;
   background:radial-gradient(ellipse 46% 40% at 55% 45%,rgba(27,81,150,.16),transparent 72%),radial-gradient(ellipse 26% 26% at 18% 78%,rgba(222,117,66,.16),transparent 70%)}
 .ji-desk .d-phone{position:absolute;left:0;bottom:-2%;width:clamp(120px,17vw,230px);transform:rotate(-6deg);z-index:2}
+.ji-desk .d-phone.reveal.is-in{transform:rotate(-6deg)}
+.ji-float-phone.reveal.is-in{transform:rotate(3deg)}
 
 /* floating ui around a held phone */
 .ji-float{text-align:center}
@@ -215,9 +241,9 @@ html,body{margin:0;padding:0;background:#f3f6f7}
   .ji-card .cap strong{font-size:.9rem}
   .ji-card .cap small{font-size:.74rem}
   .ji-mobile{grid-template-columns:1fr}
-  .ji-fan{height:118vw;margin:0 -2vw}
-  .ji-fan .iphone{width:44vw}
-  .ji-fan .p1{left:2%;top:0}.ji-fan .p2{left:28%;top:9%}.ji-fan .p3{left:52%;top:20%}
+  .ji-fan{height:119vw;margin:0 -2vw}
+  .ji-fan .iphone{width:39vw}
+  .ji-fan .p1{left:2%;top:0}.ji-fan .p2{left:28%;top:9%}.ji-fan .p3{left:50%;top:20%}
   .ji-float-stage{min-height:auto;padding:70px 0 90px}
   .ji-float-phone{width:min(58vw,240px)}
   .ji-float .f-stats{width:58vw;left:-2vw;top:2%;padding:5px}
