@@ -26,7 +26,7 @@ html,body{margin:0;padding:0;background:#f3f6f7}
 .ji-back:focus-visible,.ji-live:focus-visible{outline:2px solid #4c8678;outline-offset:3px;border-radius:6px}
 
 /* shared */
-.ji-section{position:relative;max-width:1360px;margin:auto;padding:clamp(64px,9vw,128px) var(--gutter)}
+.ji-section{position:relative;max-width:1360px;margin:auto;padding:clamp(56px,7vw,100px) var(--gutter)}
 .ji-intro{max-width:620px}
 .ji-intro h2{font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.02;font-weight:500;letter-spacing:-.045em;margin:0 0 16px}
 .ji-intro p{font-size:clamp(.92rem,1.2vw,1rem);line-height:1.75;color:var(--sub)}
@@ -47,7 +47,7 @@ html,body{margin:0;padding:0;background:#f3f6f7}
   border-radius:999px;background:#07090c}
 
 /* hero */
-.ji-hero{max-width:1360px;margin:auto;padding:clamp(8px,2vw,24px) var(--gutter) clamp(40px,6vw,90px);position:relative}
+.ji-hero{max-width:1360px;margin:auto;padding:clamp(8px,2vw,24px) var(--gutter) clamp(12px,2vw,30px);position:relative}
 .ji-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none;margin:0 0 clamp(36px,6vw,70px);padding:0}
 .ji-meta li{font-size:.78rem;line-height:1.5;color:var(--ink);border-top:1px solid var(--line);padding-top:12px}
 .ji-meta span{display:block;color:var(--sub)}
@@ -115,7 +115,7 @@ html,body{margin:0;padding:0;background:#f3f6f7}
 
 /* floating ui around a held phone */
 .ji-float{text-align:center}
-.ji-float-stage{position:relative;max-width:1100px;margin:0 auto;min-height:clamp(560px,60vw,760px);display:grid;place-items:center;isolation:isolate}
+.ji-float-stage{position:relative;max-width:1100px;margin:0 auto;min-height:clamp(560px,54vw,720px);display:grid;place-items:center;isolation:isolate}
 .ji-float-stage::before{content:"";position:absolute;inset:8% 0 10%;z-index:-1;
   background:radial-gradient(ellipse 50% 22% at 50% 46%,rgba(222,117,66,.32),transparent 72%),
              radial-gradient(ellipse 44% 30% at 50% 50%,rgba(27,81,150,.18),transparent 74%)}
