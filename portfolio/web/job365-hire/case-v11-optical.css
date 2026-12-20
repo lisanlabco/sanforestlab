@@ -1,0 +1,105 @@
+*{box-sizing:border-box}html{background:#f8f8f6;scroll-behavior:smooth}body{margin:0;color:#1e2a35;font:400 16px/1.55 "Helvetica Neue",Arial,"Noto Sans TC","PingFang TC",sans-serif;-webkit-font-smoothing:antialiased}img{display:block;max-width:100%;height:auto}figure,h1,h2,p{margin:0}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid #e16b25;outline-offset:5px}a:hover{text-decoration:underline;text-underline-offset:4px}.case{width:min(100% - 24px,1000px);margin-inline:auto}.bar,.end{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0}.bar img,.end img{width:clamp(102px,15vw,150px);height:auto}.navlink{display:inline-flex;align-items:center;min-height:44px;font-size:13px}.end{padding-block:24px 48px}.end-links{display:flex;flex-wrap:wrap;gap:4px 24px}.label{font-size:13px;font-weight:500;letter-spacing:.015em}.block{padding:clamp(28px,5.6vw,72px) clamp(18px,6vw,80px)}.photo{position:relative;isolation:isolate}.photo img{width:100%}.mobile-figure{min-width:0;width:100%;text-align:center;margin:0}.mobile-figure a{display:block;width:100%;color:inherit}.mobile-figure figcaption{font-size:13px;line-height:1.4;margin-top:12px}.phones{display:grid;align-items:center;justify-items:center;gap:24px 16px}.iphone{max-width:100%;width:100%;box-shadow:inset 0 0 0 1px #111,inset 0 0 0 2px #b8bbba66,0 14px 30px #0b172b30}.swatch{min-width:0}.swatch div{height:clamp(50px,9vw,104px);background:var(--swatch)}.swatch small{display:block;font:12px/1.4 Arial,sans-serif;margin-top:7px;white-space:nowrap}.swatch img{width:100%;aspect-ratio:2/1;object-fit:cover}.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.caption{color:inherit;font-size:13px;margin-top:12px}.brand-name{font-size:clamp(27px,4.4vw,56px);letter-spacing:-.045em;font-weight:700;line-height:1.05}.brand-sub{font-size:clamp(13px,1.45vw,17px);margin-top:7px}.motion{transition:transform .32s ease}.motion:hover{transform:translateY(-3px)}@media(min-width:768px){.case{width:min(100% - 100px,1000px)}.bar{padding-block:22px}.end{padding-block:32px 56px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion{transition:none}.motion:hover{transform:none}}body{color:#16294a}.job-cover{background:#25292c;color:#fff}.job-cover .brand{padding:24px 22px 3px;display:flex;align-items:center;gap:12px}.job-cover .brand>img{width:44px;height:44px;flex:none}.job-cover .photo{width:100%}.job-phones{color:#fff;background:linear-gradient(145deg,#16294a,#0a1829)}.job-phones .label{margin-bottom:28px}.job-phones .phones{grid-template-columns:repeat(2,minmax(0,1fr));max-width:324px;margin:auto}.job-phones .main-phone{grid-row:1;grid-column:1/-1;width:min(62%,200px)}.job-phones .secondary{width:min(100%,140px)}.job-type{background:#f7f6f2}.type-head{margin-bottom:clamp(24px,4vw,44px)}.type-sample{font-family:"Noto Serif TC","Songti TC","Noto Serif CJK TC",serif;font-weight:800;font-size:clamp(32px,7vw,86px);letter-spacing:-.055em;line-height:1.18}.type-line{height:4px;background:#ff6a2a;width:72px;margin:16px 0 12px}.type-secondary{font-weight:700;font-size:clamp(22px,3.4vw,40px);margin-top:24px}.type-latin{font:700 clamp(32px,5vw,68px)/1 Georgia,serif;margin-top:24px}.type-latin small{font:13px/2 Arial,sans-serif;display:block;letter-spacing:.07em}.job-palette{background:white}.job-palette .label{margin-bottom:22px}.job-palette .swatch:last-child div{border:1px solid #eae9e5}.job-close{background:#dcdedc}.job-close .label{padding:20px 22px 0}.job-close h2{font-family:"Noto Serif TC","Songti TC","Noto Serif CJK TC",serif;font-size:clamp(22px,3.5vw,42px);line-height:1.2;padding:8px 22px 10px}@media(min-width:660px){.job-cover .brand{position:absolute;top:0;left:0;z-index:1;padding:5.5%;gap:14px}.job-cover .brand>img{width:64px;height:64px}.job-cover .photo{aspect-ratio:4/3}.job-phones .phones{grid-template-columns:1fr 1.23fr 1fr;max-width:650px;gap:clamp(18px,4vw,48px)}.job-phones .main-phone{grid-column:2;grid-row:1;width:min(100%,210px)}.job-phones .secondary{width:min(100%,166px);grid-row:1}.job-phones .last-phone{grid-column:3}.job-phones .first-phone{grid-column:1}.job-type .type-grid{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px}.type-latin{text-align:right}.job-close .caption-wrap{position:absolute;left:6%;top:8%;z-index:1}.job-close .label,.job-close h2{padding:0}.job-close h2{margin-top:10px}}
+/* V8: compact editorial scale, intact screenshots and accessible detail links. */
+.case{width:min(calc(100% - max(28px,env(safe-area-inset-left) + env(safe-area-inset-right))),960px)}
+.bar{padding-block:12px;gap:8px}.end{padding-block:18px 34px}
+.bar img,.end img{width:clamp(108px,13vw,144px)}
+.label{font-size:13px;line-height:1.5;letter-spacing:.045em}
+.block{padding:clamp(34px,6.4vw,68px) clamp(16px,5.5vw,64px)}
+.brand-name{letter-spacing:-.038em}.brand-sub{line-height:1.55;letter-spacing:.01em}
+.mobile-figure figcaption{font-size:13px;line-height:1.5;margin-top:14px;letter-spacing:.015em}
+.iphone{box-shadow:inset 0 0 0 1px #141515,inset 0 0 0 2px #c1c4c54d,0 3px 7px #10192120,0 15px 24px #10192125}
+.iphone .scr .screen-content>img{width:96%;object-fit:contain;object-position:center top}
+a:focus-visible{outline-offset:4px;outline-width:2px}
+.mobile-figure a:focus-visible{border-radius:18px}
+.motion:hover{transform:none}
+@media (hover:hover) and (pointer:fine){.motion:hover{transform:translateY(-2px)}.photo>a:hover img{filter:brightness(1.025)}.photo>a img{transition:filter .24s ease}}
+@media(min-width:768px){.case{width:min(calc(100% - 100px),960px)}.bar{padding-block:18px}.end{padding-block:24px 40px}}
+@media(prefers-reduced-motion:reduce){.motion:hover{transform:none}.photo>a img{transition:none}}
+/* Native scroll animation, supported browsers only. Never hide content. */
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  @keyframes case-detail-enter{from{opacity:.93;translate:0 5px}to{opacity:1;translate:0 0}}
+  main>section:not(:first-child)>.label, main>section:not(:first-child)>.type-grid{animation:case-detail-enter linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+ }
+}
+
+/* JOB365: ordered, high-contrast editorial rhythm; the main phone anchors the grid. */
+.job-cover .brand{padding:20px 18px 14px;gap:10px}.job-cover .brand>img{width:42px;height:42px}
+.job-phones{background:linear-gradient(155deg,#16294a,#101f34)}
+.job-phones .phones{max-width:340px;gap:22px 12px}
+.job-phones .label{margin-bottom:22px}
+.job-phones .main-phone{width:min(68%,196px)}
+.job-phones .secondary{width:min(100%,146px)}
+.job-type{padding-block:clamp(44px,9vw,94px)}
+.type-sample{font-size:clamp(32px,6vw,66px);line-height:1.28;letter-spacing:-.035em}
+.type-secondary{font-size:clamp(21px,3.2vw,33px);line-height:1.4;margin:24px 0 4px}
+.type-line{width:54px;height:3px;margin:14px 0 10px}
+.type-latin{font-size:clamp(44px,6vw,66px);letter-spacing:-.04em}
+.job-palette{padding-block:clamp(30px,5vw,52px)}
+.job-palette .label{margin-bottom:18px}.job-palette .swatches{gap:8px}
+.job-palette .swatch div{height:clamp(44px,7vw,74px)}
+.job-palette .swatch small{font-size:11px;letter-spacing:.025em}
+.job-close .caption-wrap{padding:4px 0 6px}
+@media(min-width:660px){
+ .job-cover .brand{padding:5%;gap:12px}.job-cover .brand>img{width:56px;height:56px}
+ .job-phones .phones{max-width:600px;gap:clamp(20px,3.5vw,42px)}
+ .job-phones .main-phone{width:min(100%,204px)}
+ .job-phones .secondary{width:min(100%,160px)}
+ .job-palette .swatches{gap:14px}
+ .job-close .caption-wrap{padding:0}
+}
+
+/* V9: photographic hierarchy; preserve image aspect ratios and phone scale. */
+.job-cover{width:min(100%,850px);margin-inline:auto}
+.job-phones{margin-top:clamp(12px,2.5vw,28px)}
+.job-palette .swatches{width:min(100%,690px);margin-inline:auto}
+.job-close{width:min(100%,720px);margin:clamp(12px,3vw,36px) 0 0 auto}
+@media(min-width:660px){
+ .job-close h2{font-size:clamp(22px,3vw,36px)}
+ .job-cover .brand-name{font-size:clamp(27px,4vw,50px)}
+}
+
+/* V10: original JOB365 editorial identity. A title-led cover, not a small logo over photography. */
+.job-cover{width:min(100%,850px);background:transparent;color:#16294a}
+.job-editorial{background:#f7f6f2;border-top:1px solid #16294a;border-bottom:1px solid #16294a;padding:clamp(16px,3vw,30px) clamp(16px,4vw,42px) clamp(20px,3vw,32px)}
+.job-brandline{display:flex;align-items:center;gap:10px;font-size:clamp(18px,2vw,25px);font-weight:700;letter-spacing:-.04em}
+.job-brandline img{width:clamp(32px,3.8vw,45px);height:auto}
+.job-headline{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-top:clamp(16px,2.5vw,24px)}
+.job-headline h1{font-family:"Noto Serif TC","Songti TC","Noto Serif CJK TC",serif;font-size:clamp(34px,6.4vw,77px);font-weight:900;line-height:1.2;letter-spacing:-.065em}
+.job-headline h1 span{background:linear-gradient(transparent 68%,#ff6a2a 68%,#ff6a2a 94%,transparent 94%);padding-inline:2px}
+.job-headline p{font-size:clamp(13px,1.3vw,16px);line-height:1.6;letter-spacing:.04em;padding-bottom:3px}
+.job-cover .photo{margin-top:10px;aspect-ratio:4/3}
+.job-cover .photo>a{display:block;width:100%;height:100%}
+.job-cover .photo img{width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.job-phones{margin-top:clamp(22px,4vw,44px);width:min(100%,850px);margin-inline:auto}
+.job-type,.job-palette{width:min(100%,850px);margin-inline:auto}
+.job-close{margin-right:max(0px,calc((100% - 850px)/2))}
+@media(min-width:660px){.job-cover .photo{aspect-ratio:16/10}.job-headline{flex-wrap:nowrap}.job-headline p{flex-shrink:0;text-align:right}}
+
+/* V11 — editorial feature spread: genuine price detail, then paired device journey. */
+.job-feature{width:min(100%,850px);margin:clamp(22px,5vw,58px) auto 0;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;background:#f7f6f2;border-top:1px solid #16294a;border-bottom:1px solid #16294a;padding:clamp(22px,5vw,52px)}
+.job-feature-copy{min-width:0}
+.job-feature h2{font:900 clamp(37px,7.3vw,82px)/1.15 "Noto Serif TC","Songti TC","Noto Serif CJK TC",serif;letter-spacing:-.055em;margin-top:14px}
+.job-feature h2 span{background:linear-gradient(transparent 70%,#ff6a2a 70%,#ff6a2a 93%,transparent 93%)}
+.job-feature-note{font-size:14px;line-height:1.8;max-width:31em;margin:18px 0 20px;color:#42526b}
+.job-rate-detail{display:block;width:min(100%,350px);border:1px solid #d6d5d0;background:white;padding:4px}
+.job-rate-detail img{width:100%;height:auto;display:block}
+.job-feature .fee-phone{width:min(62%,194px);justify-self:center;align-self:center}
+.job-phones{padding:clamp(30px,5vw,54px) clamp(20px,5vw,54px);background:#142641}
+.job-mobile-title h2{font-family:"Noto Serif TC","Songti TC","Noto Serif CJK TC",serif;font-size:clamp(23px,3.7vw,43px);line-height:1.35;letter-spacing:-.03em}
+.job-mobile-title .label{color:#cdd7e5;margin-top:9px;margin-bottom:24px}
+.job-phones .phones{grid-template-columns:repeat(2,minmax(0,1fr));max-width:460px;gap:clamp(16px,5vw,58px);align-items:start}
+.job-phones .main-phone{grid-row:1;grid-column:1;width:min(100%,204px)}
+.job-phones .first-phone{grid-row:1;grid-column:2;width:min(100%,172px);margin-top:clamp(25px,6vw,70px)}
+.job-type{margin-top:clamp(20px,4vw,40px);border-top:1px solid #16294a;padding-block:clamp(36px,5vw,60px)}
+.job-type .type-sample{font-size:clamp(32px,6vw,62px)}
+.job-palette{background:#f7f6f2;border-bottom:1px solid #16294a;padding-top:0}
+.job-palette .swatches{width:100%;grid-template-columns:1.25fr .85fr 1fr;gap:6px}
+.job-palette .swatch div{height:clamp(40px,8vw,82px)}
+.job-close{background:transparent}
+@media(min-width:660px){.job-feature{grid-template-columns:minmax(0,1fr) minmax(0,230px);gap:clamp(20px,4vw,48px)}.job-feature .fee-phone{width:min(100%,194px)}.job-phones .phones{max-width:510px}.job-mobile-title{display:flex;align-items:baseline;justify-content:space-between;gap:18px}.job-mobile-title .label{margin:0}}
+@media(min-width:900px){.job-phones{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:28px;align-items:center}.job-mobile-title{display:block}.job-mobile-title .label{margin-top:12px}.job-phones .phones{width:100%;gap:28px}}
+
+/* Optical alignment: compensate for the inset of 中 in the display serif. */
+.job-headline h1{text-indent:-.055em}
+.job-type .type-sample{text-indent:-.065em}
