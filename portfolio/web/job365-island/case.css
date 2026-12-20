@@ -140,7 +140,6 @@ html,body{margin:0;padding:0;background:#f3f6f7}
 .ji-desk-stage::before{content:"";position:absolute;inset:-6% -4% -10%;z-index:-1;
   background:radial-gradient(ellipse 46% 40% at 55% 45%,rgba(27,81,150,.16),transparent 72%),radial-gradient(ellipse 26% 26% at 18% 78%,rgba(222,117,66,.16),transparent 70%)}
 .ji-desk .d-phone{position:absolute;left:0;bottom:-2%;width:clamp(120px,17vw,230px);transform:rotate(-6deg);z-index:2}
-.ji-desk .f-panel{right:-1%;top:-8%;width:clamp(150px,19vw,250px);z-index:2}
 
 /* floating ui around a held phone */
 .ji-float{text-align:center}
@@ -227,6 +226,5 @@ html,body{margin:0;padding:0;background:#f3f6f7}
   .ji-float .f-line2{right:-2vw;top:52%}
   .ji-float .f-line2 img{width:24vw}
   .ji-detail{grid-template-columns:1fr}
-  .ji-desk-stage{padding:0 0 0 12%}
-  .ji-desk .d-phone{width:30vw;left:-2vw;bottom:-8%}
-  .ji-desk .f-panel{width:34vw;right:-3vw;top:-16%;padding:5px}}
+  .ji-desk-stage{padding:0 0 0 9%;margin-bottom:14vw}
+  .ji-desk .d-phone{width:22vw;left:-1vw;bottom:-22%}}
