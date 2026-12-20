@@ -972,10 +972,10 @@ main.hero .digital-project .project-caption{width:100%}
     "love-home-2021": { dir: "./love-home-2021/display/", bb: [0.252, 0.23, 0.748, 0.77], delay: 2300, scenes: ["product-1.webp","product-2.webp","product-3.webp","product-4.webp"] },
     "yayu": { dir: "./yayu/display/", bb: [0.153, 0.431, 0.847, 0.569], delay: 3700, scenes: ["product-1.webp","product-2.webp","product-3.webp","product-4.webp"] },
     "anne-lucy": { dir: "./anne-lucy/display/", bb: [0.319, 0.21, 0.681, 0.79], delay: 5100, scenes: ["product-1.webp","product-2.webp","product-3.webp","product-4.webp"] },
-    okuno: { dir: './okuno/detail/', bb: [.018, .018, .98, .984], delay: 900, scenes: ['okuno-4.webp', 'okuno-1.webp', 'okuno-0.webp', 'okuno-7.webp'] },
-    identity: { dir: './identity/detail/', bb: [.003, .021, .998, .958], delay: 2300, scenes: ['identity-1.webp', 'identity-4.webp', 'identity-12.webp', 'identity-7.webp'] },
-    youli: { dir: './youli/display/', bb: [.052, .139, .948, .847], delay: 3700, scenes: ['pork.webp', 'hot.webp', 'mild.webp', 'gift.webp'] },
-    curry: { dir: './curry/display/', bb: [.147, .15, .843, .802], delay: 5100, scenes: ['bag.webp', 'bowl-v2.webp', 'box-v2.webp', 'apron-v2.webp'] }
+    okuno: { dir: './okuno/cover/', bb: [.018, .018, .98, .984], delay: 900, scenes: ['okuno-4.webp', 'okuno-1.webp', 'okuno-0.webp', 'okuno-7.webp'] },
+    identity: { dir: './identity/cover/', bb: [.003, .021, .998, .958], delay: 2300, scenes: ['identity-1.webp', 'identity-4.webp', 'identity-12.webp', 'identity-7.webp'] },
+    youli: { dir: './youli/cover/', bb: [.052, .139, .948, .847], delay: 3700, scenes: ['pork.webp', 'hot.webp', 'mild.webp', 'gift.webp'] },
+    curry: { dir: './curry/cover/', bb: [.147, .15, .843, .802], delay: 5100, scenes: ['bag.webp', 'bowl-v2.webp', 'box-v2.webp', 'apron-v2.webp'] }
   };
   const T = { rest: 2400, move: 1200, show: 2000 };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1052,6 +1052,9 @@ main.hero .digital-project .project-caption{width:100%}
     }
 
     new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; visible ? start() : stop(); }), { threshold: 0.35 }).observe(vis);
+    // load the four product images before the card scrolls into view, so the first slide is ready when it starts
+    const pre = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { pre.disconnect(); if (!built && !reduce.matches) built = build(vis, cfg); } }, { rootMargin: '600px 0px' });
+    pre.observe(vis);
     document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
     reduce.addEventListener?.('change', () => reduce.matches ? stop() : start());
     new ResizeObserver(() => { if (vis.classList.contains('mc-top')) place(vis, img, cfg); }).observe(vis);
