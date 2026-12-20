@@ -1,0 +1,51 @@
+/* Web Design category entry on the portfolio page (preview 2026-12-20).
+   Only touches #digital-works; brand works and Shop are untouched. */
+main.hero #digital-works{display:none!important;padding:0!important;justify-items:stretch!important}
+#digital:target ~ main.hero #digital-works{display:grid!important}
+main.hero #digital-works .digital-project{
+  width:100%!important;display:grid!important;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);
+  align-items:stretch;gap:clamp(14px,2vw,24px);padding:.75rem!important;border-radius:22px;
+  background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.66);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 30px rgba(52,82,75,.06);
+  transition:background .3s ease,transform .3s ease,box-shadow .3s ease}
+main.hero #digital-works .digital-visual{
+  aspect-ratio:16/10!important;width:100%!important;height:auto;border-radius:15px;overflow:hidden;
+  background:rgba(255,255,255,.34);box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)}
+main.hero #digital-works .mobile-cover-scene{aspect-ratio:auto!important;height:100%;
+  background:radial-gradient(ellipse at 64% 30%,rgba(183,229,217,.42),transparent 60%),radial-gradient(ellipse at 26% 62%,rgba(218,207,240,.4),transparent 62%)}
+main.hero #digital-works .mobile-cover-photo{height:134%;top:-9%;transform-origin:60% 80%;animation:wd-hold 7s ease-in-out infinite}
+main.hero #digital-works .mobile-cover-screen::before{animation:wd-glass 9s ease-in-out infinite}
+@keyframes wd-hold{0%,100%{transform:translateX(-56%) translateY(0) rotate(7deg)}50%{transform:translateX(-56%) translateY(-2.2%) rotate(5.6deg)}}
+@keyframes wd-glass{0%,100%{transform:rotate(-20deg) translate(0,0)}50%{transform:rotate(-12deg) translate(4%,6%)}}
+
+main.hero #digital-works .project-caption{
+  display:flex!important;flex-direction:column;justify-content:space-between;align-items:stretch;
+  gap:14px;padding:clamp(6px,1.2vw,14px) clamp(4px,1vw,10px) 4px 0!important;width:auto}
+.wd-top{display:flex;flex-direction:column;gap:8px}
+.wd-kind{font-size:.7rem;line-height:1.4;color:#5d6c69}
+main.hero #digital-works .project-name{font-size:clamp(1.35rem,2.1vw,1.75rem);font-weight:500;letter-spacing:-.02em;line-height:1.15;color:#141a19}
+.wd-desc{font-size:.8rem;line-height:1.6;color:#46534f;max-width:30ch;margin:0}
+.wd-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.wd-tags li{font-size:.68rem;line-height:1;padding:7px 10px;border-radius:999px;color:#34433f;
+  background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.85)}
+.wd-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid rgba(40,59,53,.1)}
+.wd-meta{font-size:.68rem;color:#5d6c69}
+main.hero #digital-works .project-arrow{
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1rem;color:#1c2a26;
+  background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);box-shadow:0 3px 10px rgba(53,79,72,.08);
+  transition:background .3s ease,color .3s ease,transform .3s ease}
+@media(hover:hover){
+  main.hero #digital-works .digital-project:hover{background:rgba(255,255,255,.4);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 16px 36px rgba(52,82,75,.09)}
+  main.hero #digital-works .digital-project:hover .project-arrow{background:#283b35;color:#fff;transform:translate(2px,-2px)}}
+main.hero #digital-works .digital-project:focus-visible{outline:2px solid #4b897c;outline-offset:3px}
+
+@media(max-width:899px){
+  main.hero #digital-works .digital-project{grid-template-columns:minmax(0,1fr);gap:12px;padding:.6rem!important;border-radius:20px}
+  main.hero #digital-works .digital-visual{aspect-ratio:4/3!important}
+  main.hero #digital-works .mobile-cover-photo{height:128%;top:-6%}
+  main.hero #digital-works .project-caption{padding:2px 6px 6px!important;gap:12px}
+  .wd-desc{max-width:none}}
+@media(prefers-reduced-motion:reduce){
+  main.hero #digital-works .mobile-cover-photo,main.hero #digital-works .mobile-cover-screen::before{animation:none}
+  main.hero #digital-works .digital-project,main.hero #digital-works .project-arrow{transition:none}
+  main.hero #digital-works .digital-project:hover{transform:none}}
