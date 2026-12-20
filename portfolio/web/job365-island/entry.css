@@ -1,16 +1,22 @@
 /* JOB365 Job Island entry card in the Web Design category (preview 2026-12-20).
    Only adds the second card; the sanforestlab card and brand works are untouched. */
 main.hero #digital-works{gap:clamp(12px,1.6vw,18px)!important}
-main.hero #digital-works .ji-cover{position:relative;display:block;isolation:isolate;
+main.hero #digital-works .ji-cover{position:relative;display:block;isolation:isolate;overflow:hidden;
   background:radial-gradient(ellipse at 30% 30%,rgba(191,227,218,.55),transparent 60%),radial-gradient(ellipse at 76% 78%,rgba(222,117,66,.32),transparent 58%),linear-gradient(150deg,#dfe9f4,#c9dbee)}
-main.hero #digital-works .ji-cover img{position:absolute;display:block;max-width:none;max-height:none;height:auto;
-  border-radius:9% / 4.2%;padding:2.4% 2.4% 0;background:linear-gradient(145deg,#3a4049,#11151b 42%,#2a3038);
-  box-shadow:0 18px 34px rgba(13,37,70,.26)}
-main.hero #digital-works .ji-cover .ji-c1{width:30%;left:22%;top:12%;transform:rotate(-6deg);z-index:2;animation:ji-hold 7s ease-in-out infinite}
-main.hero #digital-works .ji-cover .ji-c2{width:28%;left:50%;top:22%;transform:rotate(7deg);z-index:1;animation:ji-hold2 8.5s ease-in-out infinite}
+/* CSS-drawn iPhone frame: titanium band, side buttons, Dynamic Island */
+main.hero #digital-works .ji-cover .jif{position:absolute;display:block;padding:2.9%;border-radius:15.6% / 7.6%;
+  background:linear-gradient(135deg,#8d8f93 0%,#3b3d41 9%,#1c1d20 40%,#26282c 72%,#6f7176 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 0 0 2px #0b0c0e,0 20px 36px rgba(13,37,70,.26)}
+main.hero #digital-works .ji-cover .jif::before,main.hero #digital-works .ji-cover .jif::after{content:"";position:absolute;width:1.2%;border-radius:2px;background:#6a6c70}
+main.hero #digital-works .ji-cover .jif::before{left:-.9%;top:20%;height:11%}
+main.hero #digital-works .ji-cover .jif::after{right:-.9%;top:26%;height:10%}
+main.hero #digital-works .ji-cover .jif img{display:block;width:100%;height:auto;max-width:none;max-height:none;aspect-ratio:393/852;object-fit:cover;object-position:top;border-radius:13.4% / 6.3%;background:#f4f6fa}
+main.hero #digital-works .ji-cover .jif i{position:absolute;left:50%;top:0;margin-top:5.6%;width:29%;aspect-ratio:126/37;transform:translateX(-50%);border-radius:99px;background:#050506}
+main.hero #digital-works .ji-cover .ji-c1{width:30%;left:22%;top:10%;transform:rotate(-6deg);z-index:2;animation:ji-hold 7s ease-in-out infinite}
+main.hero #digital-works .ji-cover .ji-c2{width:28%;left:50%;top:20%;transform:rotate(7deg);z-index:1;animation:ji-hold2 8.5s ease-in-out infinite}
 @keyframes ji-hold{0%,100%{translate:0 0}50%{translate:0 -2.5%}}
 @keyframes ji-hold2{0%,100%{translate:0 0}50%{translate:0 2%}}
 @media(max-width:899px){
-  main.hero #digital-works .ji-cover .ji-c1{width:34%;left:16%;top:10%}
-  main.hero #digital-works .ji-cover .ji-c2{width:32%;left:50%;top:20%}}
-@media(prefers-reduced-motion:reduce){main.hero #digital-works .ji-cover img{animation:none}}
+  main.hero #digital-works .ji-cover .ji-c1{width:34%;left:16%;top:8%}
+  main.hero #digital-works .ji-cover .ji-c2{width:32%;left:50%;top:18%}}
+@media(prefers-reduced-motion:reduce){main.hero #digital-works .ji-cover .jif{animation:none}}
