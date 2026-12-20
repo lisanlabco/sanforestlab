@@ -49,3 +49,8 @@ main.hero #digital-works .digital-project:focus-visible{outline:2px solid #4b897
   main.hero #digital-works .mobile-cover-photo,main.hero #digital-works .mobile-cover-screen::before{animation:none}
   main.hero #digital-works .digital-project,main.hero #digital-works .project-arrow{transition:none}
   main.hero #digital-works .digital-project:hover{transform:none}}
+
+/* Category pill follows html[data-cat] (set by category.js). */
+html[data-cat] main.hero .category-nav .category-link{color:#536360!important;font-weight:400!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+html[data-cat=brand] main.hero .category-nav .brand-tab,html[data-cat=digital] main.hero .category-nav .digital-tab{color:#283b35!important;font-weight:500!important;background:rgba(255,255,255,.67)!important;border-color:rgba(255,255,255,.92)!important;box-shadow:0 2px 8px rgba(53,79,72,.095),inset 0 1px 0 rgba(255,255,255,.9)!important}
+@media(hover:hover){html[data-cat] main.hero .category-nav .category-link:not([aria-current=page]):hover{color:#182d25!important;background:rgba(255,255,255,.47)!important}}
