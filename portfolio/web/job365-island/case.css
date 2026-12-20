@@ -48,8 +48,16 @@ html,body{margin:0;padding:0;background:#f3f6f7}
 .iphone .scr{position:absolute;left:3.89%;right:3.89%;top:1.86%;bottom:1.86%;overflow:hidden;
   border-radius:13.6% / 6.27%;background:#f3f4f7;isolation:isolate;container-type:inline-size;
   display:grid;grid-template-rows:54fr 768fr 30fr;box-shadow:0 0 0 1px #090a0b}
-.iphone .scr img,.iphone .scr video{display:block;width:100%;height:100%;min-height:0;max-width:none;max-height:none;
-  object-fit:cover;object-position:top center;border-radius:0}
+/* Keep the original screenshot whole. A 4% reduction adds a 2% breathing area
+   on each side; only the narrow background gutters borrow the source's edge
+   colours. The actual image/video is never stretched or cropped. */
+.iphone .ji-screen-content{position:relative;align-self:start;width:100%;min-height:0;line-height:0;overflow:hidden;background:#f3f4f7}
+.iphone .scr .ji-screen-content>img,.iphone .scr .ji-screen-content>video{
+  display:block;width:96%;height:auto;max-width:none;max-height:none;margin:0 auto;object-fit:contain;object-position:top center;border-radius:0}
+.iphone .ji-screen-content::before,.iphone .ji-screen-content::after{content:"";position:absolute;inset-block:0;width:2%;pointer-events:none;
+  background-image:var(--screen-image);background-size:16000% 100%;background-repeat:no-repeat}
+.iphone .ji-screen-content::before{left:0;background-position:left top}
+.iphone .ji-screen-content::after{right:0;background-position:right top}
 .iphone .sb{min-height:0;display:flex;align-items:center;justify-content:space-between;padding:0 7.6% 0 10.5%;
   background:#1b5196;color:#fff;font:600 3.8cqw/1 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.025em}
 .iphone .sb svg{width:17%;height:auto}
@@ -59,8 +67,8 @@ html,body{margin:0;padding:0;background:#f3f6f7}
   border-radius:99px;background:#050506;z-index:2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.055)}
 .iphone .di::after{content:"";position:absolute;right:13%;top:50%;width:14%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;
   background:radial-gradient(circle at 40% 36%,#334b67 0%,#122139 23%,#08090c 65%)}
-/* The original 540 × 854 island movie stays undistorted, as a full-width web
-   viewport inside understated mobile browser chrome (not stretched or cropped). */
+/* The original 540 × 854 island movie stays undistorted, with the same
+   4% content breathing room inside the mobile browser chrome. */
 .ji-hero-phone .scr{grid-template-rows:54fr 72fr 621.5222fr 74.4778fr 30fr}
 .ji-hero-phone .sb{background:#f3f4f7;color:#18191b}
 .ji-hero-phone .scr video{object-fit:contain;background:#f3f4f7}
