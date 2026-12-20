@@ -51,3 +51,45 @@ html,body{margin:0;padding:0;background:#f4f3ef}
 @media(min-width:800px){.s-hero-in{grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(36px,6vw,90px)}.s-mob-head,.s-desk-head{grid-template-columns:minmax(0,1fr) minmax(0,.55fr)}.s-mob-head p,.s-desk-head p{justify-self:end}}
 .reveal{opacity:1;translate:none}.motion-ready .reveal:not(.is-in){opacity:0;translate:0 18px}.motion-ready .reveal{transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1)}
 @media(prefers-reduced-motion:reduce){.motion-ready .reveal{opacity:1!important;translate:none!important;transition:none}}
+
+/* CareerSun: a cinematic photographic campaign, not a product grid.
+   Keep the hand and complete phone in the original portrait; only the
+   empty surround becomes the extended sunset field. */
+html,body,#staff{background:#f9f5ee}
+#staff{--ink:#252a30;--sub:#5b6265}
+.s-bar{max-width:none;padding-inline:max(var(--gutter),env(safe-area-inset-left)) max(var(--gutter),env(safe-area-inset-right))}
+.s-hero{max-width:none;padding:0;background:#dfad99}
+.s-hero-in{max-width:1600px;margin:auto;position:relative;border-top:0;padding:0;display:flex;flex-direction:column;gap:0;overflow:hidden;background:linear-gradient(150deg,#d7b3b0 0%,#fbc591 58%,#df9a6c 100%)}
+.s-photo{order:-1;width:100%;max-width:650px;border-radius:0;overflow:hidden;background:none;isolation:isolate;align-self:center}
+.s-photo img{width:100%;height:auto;max-height:unset;object-fit:contain}
+.s-top{padding:clamp(28px,5vw,64px) var(--gutter) clamp(42px,6vw,82px);position:relative;z-index:1;width:100%}
+.s-kicker{color:#492f2a!important;font-size:.8rem;font-weight:600;margin-bottom:16px!important}
+.s-top h1{font-family:var(--font);font-size:clamp(3rem,6.8vw,7.1rem);font-weight:700;line-height:.91;letter-spacing:-.072em;color:#2c2525}
+#staff .s-top p:not(.s-kicker):not(.s-stat){color:#473b37}
+.s-stats{margin-top:32px}
+.s-stat{border-color:#9a6d5b}
+.s-stat b{color:#2c2525}
+.s-stat span{color:#493b37}
+.s-stat span::before{background:#b44900}
+.s-mob{background:#f9f5ee;color:var(--ink);padding-block:clamp(60px,8vw,118px)}
+.s-mob-head{margin-bottom:clamp(30px,5vw,66px)}
+.s-mob h2,.s-desk h2{font-family:var(--font);font-weight:700;line-height:.91;font-size:clamp(2.8rem,6vw,5.8rem);letter-spacing:-.065em}
+.s-mob-head p{color:var(--sub)}
+.s-fan{background:#e8d5c3;border-radius:0;padding:clamp(28px,5vw,72px);gap:clamp(38px,4vw,56px)}
+.s-phone figcaption{color:#493b37;font-weight:500}
+.s-phone .iphone{box-shadow:inset 0 0 0 1px #080808,inset 0 0 0 2px rgba(255,255,255,.15),0 24px 52px rgba(74,43,25,.28)}
+.s-desk{max-width:none;background:#1c2932;color:#fff;padding-block:clamp(62px,9vw,132px)}
+.s-desk-head,.s-desk-in{max-width:1216px;margin-inline:auto}
+.s-desk-head p{color:#cdd5db}
+.s-desk-in{padding:clamp(20px,4vw,62px) 0 0;background:none;border-radius:0}
+.s-desk figcaption{color:#d0d7dc}
+.s-desk .mac{filter:drop-shadow(0 35px 34px rgba(0,0,0,.25))}
+@media(min-width:800px){
+ .s-hero-in{min-height:clamp(610px,62vw,900px);display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center}
+ .s-photo{order:initial;position:absolute;right:0;top:0;bottom:0;max-width:none;width:57%;display:grid;place-items:center;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%)}
+ .s-photo img{width:100%;height:100%;object-fit:contain}
+ .s-top{grid-column:1;max-width:780px;padding-inline:var(--gutter) 0}
+ .s-top h1{font-size:clamp(3.6rem,6.9vw,7.1rem)}
+ .s-mob-head,.s-desk-head{grid-template-columns:minmax(0,1fr) minmax(0,.56fr)}
+}
+@media(min-width:600px){.s-fan{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,44px)}.s-phone:nth-child(2){margin-top:clamp(26px,5vw,66px)!important}.s-phone:nth-child(3){margin-top:clamp(52px,9vw,112px)!important}}
