@@ -21,7 +21,7 @@ html,body{margin:0;padding:0;background:#f6ecdf}
 .s-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:.78rem;color:rgba(42,22,8,.7)}
 .s-top{max-width:520px;margin-top:clamp(60px,10vw,150px)}
 .s-top h1{font-size:clamp(2.6rem,5.4vw,4.9rem);line-height:.96;font-weight:700;letter-spacing:-.055em}
-.s-top p{margin-top:22px;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.45;color:rgba(42,22,8,.72);max-width:400px}
+#staff .s-top p{margin-top:22px;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.45;color:rgba(42,22,8,.72);max-width:400px}
 .s-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:clamp(30px,4vw,52px)}
 .s-stat{padding:14px 20px 14px 16px;border-radius:20px;min-width:170px;
   background:linear-gradient(140deg,rgba(255,255,255,.62),rgba(255,255,255,.28));border:1px solid rgba(255,255,255,.75);
@@ -34,7 +34,7 @@ html,body{margin:0;padding:0;background:#f6ecdf}
 .s-mob-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,.34fr) minmax(0,.66fr);gap:clamp(20px,4vw,60px);align-items:start}
 .s-star{width:clamp(30px,3vw,42px);height:auto;color:var(--orange);margin-bottom:18px}
 .s-mob h2{font-size:clamp(2.2rem,4.8vw,4.2rem);line-height:.95;font-weight:700;letter-spacing:-.05em}
-.s-mob-head p{margin-top:20px;font-size:.92rem;line-height:1.6;color:var(--sub);max-width:280px}
+#staff .s-mob-head p{margin-top:20px;font-size:.92rem;line-height:1.6;color:var(--sub);max-width:280px}
 .s-fan{position:relative;height:clamp(480px,62vw,860px);perspective:1600px}
 .s-fan .iphone{position:absolute;width:clamp(160px,22vw,300px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 2px 2px rgba(0,0,0,.35),0 40px 70px rgba(90,40,10,.35)}
 .s-fan .p1{left:2%;top:0;z-index:3;transform:rotateZ(-3deg)}
@@ -60,8 +60,8 @@ html,body{margin:0;padding:0;background:#f6ecdf}
   .s-hero{min-height:0}
   .s-photo{position:relative;z-index:auto;width:100%;height:auto;aspect-ratio:1795/2243;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
   .s-photo img{height:100%}
-  .s-hero-in{position:relative;padding-top:0}
-  .s-bar{position:absolute;left:var(--gutter);right:var(--gutter);top:12px}
+  .s-hero-in{position:static;padding-top:0}
+  .s-bar{position:absolute;z-index:2;left:var(--gutter);right:var(--gutter);top:6px}
   .s-top{margin-top:-14%}
   .s-mob-in{grid-template-columns:1fr}
   .s-fan{height:clamp(440px,120vw,640px)}
