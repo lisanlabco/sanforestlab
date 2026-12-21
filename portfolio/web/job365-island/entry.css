@@ -19,9 +19,6 @@ main.hero #digital-works .ji-cover .jif .ji-screen-content::before,main.hero #di
 main.hero #digital-works .ji-cover .jif .ji-screen-content::before{left:0;background-position:left top}
 main.hero #digital-works .ji-cover .jif .ji-screen-content::after{right:0;background-position:right top}
 main.hero #digital-works .ji-cover .jif .s::after{content:"";min-height:0;display:block;background:#f3f4f7}
-main.hero #digital-works .ji-cover .ji-c1 .s{grid-template-rows:126fr 621.5222fr 104.4778fr}
-main.hero #digital-works .ji-cover .ji-c1 .s b{background:#f3f4f7}
-main.hero #digital-works .ji-cover .ji-c1 .s img{object-fit:contain}
 main.hero #digital-works .ji-cover .jif i{position:absolute;left:50%;top:3.12%;width:29.57%;aspect-ratio:126/37;transform:translateX(-50%);border-radius:99px;background:#050506}
 main.hero #digital-works .ji-cover .ji-c1{width:30%;left:22%;top:10%;transform:rotate(-6deg);z-index:2;animation:ji-hold 7s ease-in-out infinite}
 main.hero #digital-works .ji-cover .ji-c2{width:28%;left:50%;top:20%;transform:rotate(7deg);z-index:1;animation:ji-hold2 8.5s ease-in-out infinite}
