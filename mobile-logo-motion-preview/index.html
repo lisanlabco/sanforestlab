@@ -330,6 +330,14 @@ html.scrolled .scroll-cue{opacity:0}
 
 @media(max-width:767px),(pointer:coarse){.logo3d{transform-origin:50% 55%;transition:none;will-change:transform}}
 @media(prefers-reduced-motion:reduce){.logo3d{transform:none!important;will-change:auto}}
+
+/* Crystal-clear logo material — keep existing shape, motion and refraction. */
+.lg-shadow{opacity:.11;filter:blur(8px)}
+.lg-shadow .lg{background:#a1a6ab}
+.lg-depth{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(105,112,119,.045));filter:blur(.25px)}
+.lg-glass{background:linear-gradient(180deg,rgba(255,255,255,.56),rgba(255,255,255,.08) 52%,rgba(255,255,255,.27));backdrop-filter:blur(3px) saturate(.84) contrast(1.03);-webkit-backdrop-filter:blur(3px) saturate(.84) contrast(1.03)}
+.lg-hi{filter:drop-shadow(0 1px .6px rgba(75,82,87,.16));opacity:1}
+@media(max-width:767px){.lg-glass{background:linear-gradient(180deg,rgba(255,255,255,.64),rgba(255,255,255,.12) 52%,rgba(255,255,255,.31))}}
 </style>
 </head>
 <body>
@@ -366,7 +374,7 @@ html.scrolled .scroll-cue{opacity:0}
       <feComposite in="SourceAlpha" in2="sb" operator="out" result="edge"/>
       <feGaussianBlur in="edge" stdDeviation="1.5" result="edgeb"/>
       <feComposite in="edgeb" in2="SourceAlpha" operator="in" result="edgei"/>
-      <feFlood flood-color="#a9b8c6" flood-opacity=".7"/>
+      <feFlood flood-color="#b9c0c4" flood-opacity=".42"/>
       <feComposite in2="edgei" operator="in" result="coolEdge"/>
       <feOffset in="SourceAlpha" dy="10" result="down"/>
       <feComposite in="SourceAlpha" in2="down" operator="out" result="top"/>
