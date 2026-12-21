@@ -284,6 +284,48 @@ html.scrolled .scroll-cue{opacity:0}
 .tile:active{transform:scale(.97)}
 .tile:focus-visible{outline:2px solid rgba(0,0,0,.5);outline-offset:3px}
 @media (pointer:coarse){.tile{min-height:100px}.tile:hover{transform:none;background:transparent;box-shadow:0 0 0 .5px rgba(40,55,70,.1),inset 0 1px 0 rgba(255,255,255,.4)}.tile:hover .tile__arrow{opacity:.45;transform:none}.tile:active{background:rgba(255,255,255,.16);transform:scale(.97)}}
+/* GLASS REFINEMENT: preserve original WebGL, optics, navigation and interaction. */
+.logo3d{margin-bottom:clamp(1rem,2.4vh,1.65rem)}
+.lg-shadow{opacity:.16;filter:blur(8px);transform:translate(0,8%) scale(1.005)}
+.lg-shadow .lg{background:#779891}
+.lg-depth{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(72,109,110,.095));filter:blur(.35px)}
+.lg-glass{background:linear-gradient(180deg,rgba(255,255,255,.37) 0%,rgba(255,255,255,.07) 49%,rgba(222,241,240,.26) 100%);backdrop-filter:blur(4px) saturate(1.07) contrast(1.075);-webkit-backdrop-filter:blur(4px) saturate(1.07) contrast(1.075)}
+.lg-hi{opacity:1;filter:drop-shadow(0 1px .7px #526d7240)}
+.lede__title{font-weight:300;letter-spacing:-.048em;line-height:1.08}
+.card{box-shadow:0 22px 62px -39px rgba(72,114,119,.28)}
+.card__rim{opacity:.32}
+.card__head{border-bottom-color:rgba(48,70,68,.095);padding-bottom:.85rem}
+.card__index{display:none}
+.tiles{gap:.65rem;margin-top:1rem}
+.tile{border-radius:19px;box-shadow:inset 0 1px 1px #fff8,0 0 0 .5px #54777218;background:linear-gradient(145deg,#ffffff24,#ffffff08)}
+.tile__no{color:#465b5b85}
+.tile__sub{color:#405453c7;font-weight:400}
+.tile:first-child{background:linear-gradient(140deg,#ffffff65,#d0eae61a);border-color:#fff}
+.menu__panel{background:linear-gradient(145deg,#f6fbfacf,#edf6f3e8);backdrop-filter:blur(28px) saturate(1.1);-webkit-backdrop-filter:blur(28px) saturate(1.1)}
+@media(min-width:768px){.hero-bottom{padding-bottom:clamp(2rem,6vh,4rem);gap:clamp(2.5rem,5vw,5rem)}.lede__title{font-size:clamp(2rem,3.1vw,3.25rem);max-width:13ch}.card{width:clamp(316px,29vw,390px);height:auto;min-height:370px;padding:1.7rem 1.65rem}}
+@media(max-width:767px){
+.nav{padding-inline:clamp(1.15rem,5vw,1.5rem)}
+.hero-bottom{padding-inline:clamp(1.15rem,5vw,1.5rem);gap:1.5rem}
+.lede{min-height:calc(100svh - 56px - env(safe-area-inset-top) - 10.2rem);padding-bottom:1.7rem}
+.logo3d{width:100%;margin:0 0 1.05rem}
+.lg-glass{background:linear-gradient(180deg,rgba(255,255,255,.47) 0%,rgba(255,255,255,.16) 53%,rgba(215,238,234,.28) 100%)}
+.lede__title{font-size:clamp(1.75rem,7.75vw,2.2rem);line-height:1.09;max-width:14em}
+.scroll-cue{position:absolute;top:calc(100svh - 9rem);bottom:auto;height:17px}
+.card{padding:1.15rem;border-radius:27px}
+.card__frost,.card__rim{border-radius:27px}.card::after{border-radius:26px}
+.tile{min-height:94px;padding:.8rem .9rem}
+}
+@media(max-width:350px){.tile__sub{font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+
+
+
+/* Optical alignment: the original logo raster starts at x=1 of 2222 px. */
+.lede{min-width:0}
+.lede__title{display:block;text-align:left;align-self:flex-start;margin-inline-start:-.045em;max-width:100%;width:fit-content;text-wrap:wrap}
+@media(min-width:768px){.lede__title{max-width:min(100%,24ch)}}
+@media(max-width:767px){.lede__title{max-width:100%}}
+
 </style>
 </head>
 <body>
@@ -376,10 +418,7 @@ html.scrolled .scroll-cue{opacity:0}
         <svg class="lg-hi" viewBox="0 0 2222 263" preserveAspectRatio="none" aria-hidden="true"><image href="assets/inline/2d8c65c7b933.png" width="2222" height="263" filter="url(#logo-bevel)"/></svg>
       </div>
       <h1 class="lede__title">Design, Photography, Branding</h1>
-      <a class="gbtn" href="shop/?v=1216e">
-        <span class="gbtn__label">Shop now</span>
-        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-      </a>
+      
     </div>
 
     <aside class="card group" data-glass-card>
@@ -387,7 +426,7 @@ html.scrolled .scroll-cue{opacity:0}
       <div class="card__frost" aria-hidden="true"></div>
       <div class="card__rim" aria-hidden="true"></div><div class="card__glare" aria-hidden="true"></div>
       <div class="card__head"><h2 class="card__title">Explore</h2><span class="card__index">//01</span></div>
-      <nav class="tiles" aria-label="Sections"><a class="tile" href="shop/?v=1216e"><span class="tile__no">01</span><svg class="tile__arrow icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="tile__name">Shop</span><span class="tile__sub">New season</span></a><a class="tile" href="portfolio/?v=1216e"><span class="tile__no">02</span><svg class="tile__arrow icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="tile__name">Portfolio</span><span class="tile__sub">Selected work</span></a><a class="tile" href="about/?v=1216e"><span class="tile__no">03</span><svg class="tile__arrow icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="tile__name">About</span><span class="tile__sub">The studio</span></a><a class="tile" href="contact/?v=1216e"><span class="tile__no">04</span><svg class="tile__arrow icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="tile__name">Contact</span><span class="tile__sub">Say hello</span></a></nav>
+      <nav class="tiles" aria-label="Sections"><a class="tile" href="portfolio/?v=1216e"><span class="tile__no">01</span><svg class="tile__arrow icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="tile__name">Portfolio</span><span class="tile__sub">Selected work</span></a><a class="tile" href="shop/?v=1216e"><span class="tile__no">02</span><svg class="tile__arrow icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="tile__name">Shop</span><span class="tile__sub">New season</span></a><a class="tile" href="about/?v=1216e"><span class="tile__no">03</span><svg class="tile__arrow icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="tile__name">About</span><span class="tile__sub">The studio</span></a><a class="tile" href="contact/?v=1216e"><span class="tile__no">04</span><svg class="tile__arrow icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="tile__name">Contact</span><span class="tile__sub">Say hello</span></a></nav>
       <svg class="card__wave" viewBox="0 0 220 50" fill="none" aria-hidden="true"><path d="M0 30 C10 30 12 45 18 45 C24 45 26 10 34 10 C42 10 44 40 52 40 C60 40 62 5 70 5 C78 5 80 42 88 42 C96 42 98 15 106 15 C114 15 116 38 124 38 C132 38 134 20 142 20 C150 20 152 35 160 35 C168 35 170 22 178 22 C186 22 188 32 196 32 C204 32 210 28 220 28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" /></svg>
     </aside>
   </div>
