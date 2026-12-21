@@ -326,6 +326,17 @@ html.scrolled .scroll-cue{opacity:0}
 @media(min-width:768px){.lede__title{max-width:min(100%,24ch)}}
 @media(max-width:767px){.lede__title{max-width:100%}}
 
+
+@media(max-width:767px),(pointer:coarse){.logo3d{transform-origin:50% 55%;transition:none;will-change:transform}}
+@media(prefers-reduced-motion:reduce){.logo3d{transform:none!important;will-change:auto}}
+
+/* Crystal-clear logo material — keep existing shape, motion and refraction. */
+.lg-shadow{opacity:.11;filter:blur(8px)}
+.lg-shadow .lg{background:#a1a6ab}
+.lg-depth{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(105,112,119,.045));filter:blur(.25px)}
+.lg-glass{background:linear-gradient(180deg,rgba(255,255,255,.56),rgba(255,255,255,.08) 52%,rgba(255,255,255,.27));backdrop-filter:blur(3px) saturate(.84) contrast(1.03);-webkit-backdrop-filter:blur(3px) saturate(.84) contrast(1.03)}
+.lg-hi{filter:drop-shadow(0 1px .6px rgba(75,82,87,.16));opacity:1}
+@media(max-width:767px){.lg-glass{background:linear-gradient(180deg,rgba(255,255,255,.64),rgba(255,255,255,.12) 52%,rgba(255,255,255,.31))}}
 </style>
 </head>
 <body>
@@ -362,7 +373,7 @@ html.scrolled .scroll-cue{opacity:0}
       <feComposite in="SourceAlpha" in2="sb" operator="out" result="edge"/>
       <feGaussianBlur in="edge" stdDeviation="1.5" result="edgeb"/>
       <feComposite in="edgeb" in2="SourceAlpha" operator="in" result="edgei"/>
-      <feFlood flood-color="#a9b8c6" flood-opacity=".7"/>
+      <feFlood flood-color="#b9c0c4" flood-opacity=".42"/>
       <feComposite in2="edgei" operator="in" result="coolEdge"/>
       <feOffset in="SourceAlpha" dy="10" result="down"/>
       <feComposite in="SourceAlpha" in2="down" operator="out" result="top"/>
@@ -476,6 +487,7 @@ html.scrolled .scroll-cue{opacity:0}
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var useVideo=false,videoReady=false;
   var logo=document.querySelector('.logo3d');
+  var logoRX=0,logoRY=0,logoY=0,smallLogo=window.matchMedia('(max-width:767px)');
   // 影片載入前先放影片第一格，不再畫舊的綠色霧
   var poster=new Image();poster.onload=function(){if(still)paint(0)};poster.src='assets/inline/50f90541e88b.jpg';
   var px=null,py=null,ang=0;
@@ -785,7 +797,13 @@ html.scrolled .scroll-cue{opacity:0}
     var r=card.getBoundingClientRect();
     if(!r.width||!r.height)return;
     if(!still){
-      if(!coarse)logo.style.transform='perspective(900px) rotateX('+(-sy*7).toFixed(2)+'deg) rotateY('+(sx*9).toFixed(2)+'deg)';
+      if(coarse||smallLogo.matches){
+        var lt=(ms||0)/1000,active=!!drag&&px!==null&&py!==null,lw=Math.max(1,document.documentElement.clientWidth),lh=Math.max(1,document.documentElement.clientHeight);
+        var nx=active?Math.max(-1,Math.min(1,px/lw*2-1)):0,ny=active?Math.max(-1,Math.min(1,py/lh*2-1)):0;
+        var aimX=active?-ny*6:Math.sin(lt*1.18)*4,aimY=active?nx*8:Math.cos(lt*1.03)*6,aimZ=active?-3:Math.sin(lt*1.2)*4;
+        logoRX+=(aimX-logoRX)*.15;logoRY+=(aimY-logoRY)*.15;logoY+=(aimZ-logoY)*.15;
+        logo.style.transform='perspective(750px) translateY('+logoY.toFixed(2)+'px) rotateX('+logoRX.toFixed(2)+'deg) rotateY('+logoRY.toFixed(2)+'deg)';
+      }else logo.style.transform='perspective(900px) rotateX('+(-sy*7).toFixed(2)+'deg) rotateY('+(sx*9).toFixed(2)+'deg)';
       if(px!==null){card.style.setProperty('--gx',((px-r.left)/r.width*100).toFixed(1)+'%');card.style.setProperty('--gy',((py-r.top)/r.height*100).toFixed(1)+'%')}
     }
     var target=px===null?((ms||0)/1000*18)%360:Math.atan2(py-(r.top+r.height/2),px-(r.left+r.width/2))*57.2958+90;
