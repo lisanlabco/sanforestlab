@@ -14,10 +14,7 @@ main.hero #digital-works .ji-cover .jif .s{position:absolute;left:3.89%;right:3.
   grid-template-rows:54fr 768fr 30fr;overflow:hidden;border-radius:13.6% / 6.27%;background:#f3f4f7;box-shadow:0 0 0 1px #090a0b}
 main.hero #digital-works .ji-cover .jif b{min-height:0;display:block;background:#1b5196}
 main.hero #digital-works .ji-cover .jif .ji-screen-content{position:relative;align-self:start;width:100%;min-height:0;overflow:hidden;background:#f3f4f7;line-height:0}
-main.hero #digital-works .ji-cover .jif .ji-screen-content>img{display:block;width:96%;height:auto;min-height:0;max-width:none;max-height:none;margin:0 auto;border-radius:0;object-fit:contain;object-position:top center}
-main.hero #digital-works .ji-cover .jif .ji-screen-content::before,main.hero #digital-works .ji-cover .jif .ji-screen-content::after{content:"";position:absolute;inset-block:0;width:2%;pointer-events:none;background-image:var(--screen-image);background-size:16000% 100%;background-repeat:no-repeat}
-main.hero #digital-works .ji-cover .jif .ji-screen-content::before{left:0;background-position:left top}
-main.hero #digital-works .ji-cover .jif .ji-screen-content::after{right:0;background-position:right top}
+main.hero #digital-works .ji-cover .jif .ji-screen-content>img{display:block;width:100%;height:auto;min-height:0;max-width:none;max-height:none;margin:0;border-radius:0;object-fit:contain;object-position:top center}
 main.hero #digital-works .ji-cover .jif .s::after{content:"";min-height:0;display:block;background:#f3f4f7}
 main.hero #digital-works .ji-cover .jif i{position:absolute;left:50%;top:3.12%;width:29.57%;aspect-ratio:126/37;transform:translateX(-50%);border-radius:99px;background:#050506}
 main.hero #digital-works .ji-cover .ji-c1{width:30%;left:22%;top:10%;transform:rotate(-6deg);z-index:2;animation:ji-hold 7s ease-in-out infinite}
