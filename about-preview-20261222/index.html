@@ -461,10 +461,14 @@ html[data-page=about] main.hero .about-single .lede{width:100%;max-width:none;mi
 .san-stage{position:relative;display:block;isolation:isolate;width:min(880px,100%);aspect-ratio:880/271;container-type:inline-size;margin:0 0 54px}
 .san-art{position:absolute;display:block;left:-.52%;top:-2%;width:101.063%;height:103.65%;pointer-events:none}
 .san-art img,.san-art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.san-art img{opacity:.82;filter:brightness(0) saturate(100%) invert(80%) sepia(8%) saturate(260%) hue-rotate(115deg) brightness(96%) contrast(90%)}
+.san-art canvas{transition:opacity .6s ease}
+/* Flat lettering is only a safety net: it appears if the glass has not started after 2.5s. */
+@keyframes san-static{to{opacity:.82}}
+.san-art img{opacity:0;animation:san-static .4s ease 2.5s forwards;filter:brightness(0) saturate(100%) invert(80%) sepia(8%) saturate(260%) hue-rotate(115deg) brightness(96%) contrast(90%)}
 .san-art canvas{opacity:0}
 /* Once the glass is live, the same silhouette becomes its soft shadow. */
-.san-art.is-rendered img{opacity:.3;transform:translateY(1.9cqw);filter:brightness(0) invert(38%) sepia(14%) saturate(700%) hue-rotate(145deg) blur(1.5cqw)}
+.san-art.is-static img{opacity:.82;animation:none}
+.san-art.is-rendered img{opacity:.3;animation:none;transition:opacity .6s ease;transform:translateY(1.9cqw);filter:brightness(0) invert(38%) sepia(14%) saturate(700%) hue-rotate(145deg) blur(1.5cqw)}
 .san-art.is-rendered canvas{opacity:1}
 .san-copy{font-size:.9375rem;line-height:1.8;font-weight:400;color:#33413f;max-width:100%}
 .san-copy p{margin:0;font-weight:400}
@@ -724,12 +728,12 @@ html[data-page=about] main.hero .san-actions .gbtn{margin:0;min-width:0;height:4
       gl.uniform2f(U.uP,1/b.width,1/b.height);gl.uniform2f(U.uL,lx/l,ly/l);
       gl.drawArrays(gl.TRIANGLES,0,3);
       art.classList.add('is-rendered');
-    }catch(e){failed=true;art.classList.remove('is-rendered');console.info('About glass: static lettering shown.',e.message)}
+    }catch(e){failed=true;art.classList.remove('is-rendered');art.classList.add('is-static');console.info('About glass: static lettering shown.',e.message)}
   }
   window.renderAboutGlass=render;
   function retry(){if(lastSource)render(lastSource,lastStill)}
   image.addEventListener('load',retry,{once:true});
-  canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();failed=true;ready=false;art.classList.remove('is-rendered')});
+  canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();failed=true;ready=false;art.classList.remove('is-rendered');art.classList.add('is-static')});
   canvas.addEventListener('webglcontextrestored',function(){failed=false;retry()});
   window.addEventListener('pointermove',function(e){if(!fine.matches)return;tx=clamp(e.clientX/innerWidth*2-1,-1,1);ty=clamp(e.clientY/innerHeight*2-1,-1,1)},{passive:true});
   document.documentElement.addEventListener('pointerleave',function(){tx=ty=0},{passive:true});
