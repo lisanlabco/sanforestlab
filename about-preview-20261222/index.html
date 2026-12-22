@@ -459,11 +459,12 @@ html[data-page=about] main.hero .about-single .lede{width:100%;max-width:none;mi
 .san-heading{font-weight:400;color:#53615e;margin:0;line-height:1.35}
 .san-label{display:block;font-size:.9375rem;line-height:20px;margin-bottom:26px}
 .san-stage{position:relative;display:block;isolation:isolate;width:min(880px,100%);aspect-ratio:880/271;container-type:inline-size;margin:0 0 54px}
-.san-art{position:absolute;display:block;left:-.563%;top:-2%;width:101.063%;height:103.65%;pointer-events:none;filter:drop-shadow(0 1.6cqw 1.7cqw rgba(53,83,86,.22))}
+.san-art{position:absolute;display:block;left:-.52%;top:-2%;width:101.063%;height:103.65%;pointer-events:none}
 .san-art img,.san-art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .san-art img{opacity:.82;filter:brightness(0) saturate(100%) invert(80%) sepia(8%) saturate(260%) hue-rotate(115deg) brightness(96%) contrast(90%)}
 .san-art canvas{opacity:0}
-.san-art.is-rendered img{opacity:0}
+/* Once the glass is live, the same silhouette becomes its soft shadow. */
+.san-art.is-rendered img{opacity:.3;transform:translateY(1.9cqw);filter:brightness(0) invert(38%) sepia(14%) saturate(700%) hue-rotate(145deg) blur(1.5cqw)}
 .san-art.is-rendered canvas{opacity:1}
 .san-copy{font-size:.9375rem;line-height:1.8;font-weight:400;color:#33413f;max-width:100%}
 .san-copy p{margin:0;font-weight:400}
@@ -479,9 +480,17 @@ html[data-page=about] main.hero .san-actions .gbtn{margin:0;min-width:0;height:4
  .san-actions{gap:.5rem;margin-top:1.2rem}
  html[data-page=about] main.hero .san-actions .gbtn{padding:0 .9rem}
 }
-@media(max-height:570px) and (min-width:768px){.san-stage{max-width:min(590px,100%);margin-bottom:20px}.san-label{margin-bottom:14px}}
 @media(max-width:350px){.san-copy{font-size:.875rem}.san-actions{gap:.4rem}}
 @media(max-height:680px) and (min-width:768px){ .san-stage{max-width:min(740px,100%);margin-bottom:32px}.san-label{margin-bottom:20px}html[data-page=about] main.hero .about-single{padding-top:1.25rem;padding-bottom:1.8rem}}
+@media(max-height:570px) and (min-width:768px){.san-stage{max-width:min(590px,100%);margin-bottom:20px}.san-label{margin-bottom:14px}}
+/* Phones held sideways: keep the lettering, copy and buttons in one screen. */
+@media(max-height:480px) and (orientation:landscape){
+ .san-label{margin-bottom:8px}
+ .san-stage{max-width:min(330px,100%);margin-bottom:16px}
+ .san-copy{line-height:1.6}
+ .san-actions{margin-top:.8rem}
+ html[data-page=about] main.hero .about-single{padding-top:0;padding-bottom:.75rem}
+}
 
 </style>
 <link rel="stylesheet" href="../assets/scale.css">
@@ -619,86 +628,112 @@ html[data-page=about] main.hero .san-actions .gbtn{margin:0;min-width:0;height:4
 </div>
 
 <script>
-/* Live glass material. The original san.svg is the only shape source. */
+/* Live glass lettering, drawn on the GPU. san.svg is the only shape source.
+   shape() bakes edge direction and depth once; the shader bends the live
+   background along the rim, then adds a thin edge shade and highlights. */
 (function(){
   'use strict';
   var art=document.getElementById('san-art'),canvas=document.getElementById('san-glass-canvas'),image=document.getElementById('san-source');
   if(!art||!canvas||!image)return;
   var motion=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(pointer:fine)');
-  var ctx=canvas.getContext('2d'),sample=document.createElement('canvas'),sc=sample.getContext('2d',{willReadFrequently:true}),raster=document.createElement('canvas'),rc=raster.getContext('2d',{willReadFrequently:true});
-  var field=null,W=0,H=0,data=null,lastSource=null,lastStill=false,rendered=false,failed=false,tx=0,ty=0,mx=0,my=0,lastMX=Infinity,lastMY=Infinity;
-  art.dataset.glassState='initializing';
+  var gl=null,U={},T=[],W=0,H=0,ready=false,failed=false,lastSource=null,lastStill=false,tx=0,ty=0,mx=0,my=0;
+  var MAP_W=880,MAP_H=Math.round(640*191/607);
   function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
-  function smooth(a,b,x){var t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)}
-  function shape(w,h){
-    raster.width=w;raster.height=h;rc.drawImage(image,0,0,w,h);
-    var alpha=rc.getImageData(0,0,w,h).data,n=Math.max(w,h),f=new Float32Array(n),d=new Float32Array(n),v=new Int32Array(n),z=new Float64Array(n+1),tmp=new Float32Array(w*h),dist=new Float32Array(w*h);
+  function draw(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d',{willReadFrequently:w===MAP_W});x.drawImage(image,0,0,w,h);return {c:c,x:x}}
+  function blur(a,w,h,r){
+    var b=new Float32Array(w*h),n=2*r+1,x,y,k,s;
+    for(y=0;y<h;y++){s=0;for(k=-r;k<=r;k++)s+=a[y*w+clamp(k,0,w-1)];
+      for(x=0;x<w;x++){b[y*w+x]=s/n;s+=a[y*w+Math.min(w-1,x+r+1)]-a[y*w+Math.max(0,x-r)]}}
+    for(x=0;x<w;x++){s=0;for(k=-r;k<=r;k++)s+=b[clamp(k,0,h-1)*w+x];
+      for(y=0;y<h;y++){a[y*w+x]=s/n;s+=b[Math.min(h-1,y+r+1)*w+x]-b[Math.max(0,y-r)*w+x]}}
+  }
+  function shape(){
+    var w=MAP_W,h=MAP_H,px=draw(w,h).x.getImageData(0,0,w,h).data,n=Math.max(w,h),f=new Float32Array(n),d=new Float32Array(n),v=new Int32Array(n),z=new Float64Array(n+1),dist=new Float32Array(w*h),x,y,q,i;
     function edt(len){
-      var k=0;v[0]=0;z[0]=-Infinity;z[1]=Infinity;
-      for(var q=1;q<len;q++){var s;do{var p=v[k];s=((f[q]+q*q)-(f[p]+p*p))/(2*(q-p));if(s<=z[k])k--;else break}while(k>=0);
-        if(k<0){k=0;v[0]=q;z[0]=-Infinity;z[1]=Infinity}else{k++;v[k]=q;z[k]=s;z[k+1]=Infinity}}
-      k=0;for(var q=0;q<len;q++){while(z[k+1]<q)k++;var p=v[k];d[q]=(q-p)*(q-p)+f[p]}}
-    for(var y=0;y<h;y++){for(var x=0;x<w;x++)f[x]=alpha[(y*w+x)*4+3]<128?0:1e8;edt(w);tmp.set(d.subarray(0,w),y*w)}
-    for(var x=0;x<w;x++){for(var y=0;y<h;y++)f[y]=tmp[y*w+x];edt(h);for(var y=0;y<h;y++)dist[y*w+x]=Math.sqrt(d[y])}
-    var indices=[],normX=new Float32Array(w*h),normY=new Float32Array(w*h),depth=new Float32Array(w*h),offsetX=new Int16Array(w*h),offsetY=new Int16Array(w*h),rim=new Float32Array(w*h);
-    var radius=w*.044,step=Math.max(2,Math.round(w*.009));
-    for(var y=0;y<h;y++)for(var x=0;x<w;x++){
-      var i=y*w+x;if(alpha[i*4+3]<1)continue;
-      indices.push(i);var dep=clamp((dist[i]-.5)/radius,0,1),gx=dist[y*w+Math.min(w-1,x+step)]-dist[y*w+Math.max(0,x-step)],gy=dist[Math.min(h-1,y+step)*w+x]-dist[Math.max(0,y-step)*w+x],len=Math.hypot(gx,gy)||1;
-      normX[i]=-gx/len;normY[i]=-gy/len;depth[i]=dep;
-      var edge=Math.pow(1-smooth(.02,1,dep),.72);rim[i]=edge;
-      offsetX[i]=Math.round(-normX[i]*edge*w*.038);offsetY[i]=Math.round(-normY[i]*edge*w*.038);
+      var k=0,s,p;v[0]=0;z[0]=-Infinity;z[1]=Infinity;
+      for(q=1;q<len;q++){do{p=v[k];s=((f[q]+q*q)-(f[p]+p*p))/(2*(q-p));if(s<=z[k])k--;else break}while(k>=0);
+        k++;v[k]=q;z[k]=k?s:-Infinity;z[k+1]=Infinity}
+      k=0;for(q=0;q<len;q++){while(z[k+1]<q)k++;p=v[k];d[q]=(q-p)*(q-p)+f[p]}}
+    for(y=0;y<h;y++){for(x=0;x<w;x++)f[x]=px[(y*w+x)*4+3]<128?0:1e8;edt(w);dist.set(d.subarray(0,w),y*w)}
+    for(x=0;x<w;x++){for(y=0;y<h;y++)f[y]=dist[y*w+x];edt(h);for(y=0;y<h;y++)dist[y*w+x]=Math.sqrt(d[y])}
+    var soft=new Float32Array(dist);blur(soft,w,h,3);blur(soft,w,h,2);
+    var out=new Uint8Array(w*h*4);
+    for(y=0;y<h;y++)for(x=0;x<w;x++){
+      i=y*w+x;
+      var gx=soft[y*w+Math.min(w-1,x+2)]-soft[y*w+Math.max(0,x-2)],gy=soft[Math.min(h-1,y+2)*w+x]-soft[Math.max(0,y-2)*w+x],l=Math.max(Math.hypot(gx,gy),1.2);
+      out[i*4]=127.5-gx/l*127.5;out[i*4+1]=127.5-gy/l*127.5;out[i*4+2]=clamp((soft[i]*.6+dist[i]*.4-.5)/(w*.05),0,1)*255;out[i*4+3]=255;
     }
-    return {alpha:alpha,indices:indices,nx:normX,ny:normY,d:depth,dx:offsetX,dy:offsetY,rim:rim};
+    return out;
+  }
+  var VS='attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
+  var FS=[
+    'precision highp float;varying vec2 v;uniform sampler2D uB,uM,uA;uniform vec4 uR;uniform vec2 uL,uP;',
+    // uR: lettering box inside the background (0-1); uP: one CSS pixel in the same units
+    'vec3 bg(vec2 o){return texture2D(uB,uR.xy+v*uR.zw+o*uP).rgb;}',
+    'void main(){',
+    ' float al=texture2D(uA,v).a;if(al<.004){gl_FragColor=vec4(0.);return;}',
+    ' vec4 m=texture2D(uM,v);vec2 n=(m.rg-.5)*2.;float d=m.b*.05;',   // d: depth from the edge / lettering width
+    ' float unit=uR.z/uP.x;',                                          // lettering width in CSS px
+    ' float rim=exp(-pow(d/.0165,1.9));',
+    ' float lens=1.-smoothstep(0.,.034,d);',
+    ' vec2 o=-n*lens*lens*unit*.05;',
+    ' vec3 c=bg(o)*.1;',
+    ' for(int i=0;i<8;i++){float t=float(i)*.7854;vec2 q=vec2(cos(t),sin(t))*unit;c+=bg(o+q*.0055)*.0625+bg(o+q.yx*.0115)*.05;}',
+    ' float g=dot(c,vec3(.3,.59,.11));c=mix(vec3(g),c,1.22);',
+    ' float away=max(0.,dot(n,vec2(.62,.78)));',
+    ' c*=mix(vec3(1.),vec3(.72,.775,.79),rim*(.68+.32*away));',
+    ' float lit=max(0.,dot(n,uL));',
+    ' float hi=pow(lit,15.)*exp(-pow((d-.0105)/.0062,2.))+pow(lit,4.)*exp(-pow((d-.012)/.010,2.))*.22;',
+    ' hi+=exp(-pow(d/.0016,2.))*.3;',
+    ' c=mix(c,vec3(1.),clamp(hi,0.,1.));',
+    ' gl_FragColor=vec4(c*al,al);}'
+  ].join('\n');
+  function tex(unit){var t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t}
+  function init(){
+    gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:false});
+    if(!gl)throw new Error('WebGL unavailable');
+    var pr=gl.createProgram();
+    [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]].forEach(function(s){var o=gl.createShader(s[0]);gl.shaderSource(o,s[1]);gl.compileShader(o);gl.attachShader(pr,o)});
+    gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('Glass shader failed');
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    var a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+    ['uB','uM','uA','uR','uL','uP'].forEach(function(n,i){U[n]=gl.getUniformLocation(pr,n);if(i<3)gl.uniform1i(U[n],i)});
+    T=[tex(0),tex(1),tex(2)];
+    gl.activeTexture(gl.TEXTURE1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,MAP_W,MAP_H,0,gl.RGBA,gl.UNSIGNED_BYTE,shape());
+    W=H=0;ready=true;
   }
   function render(source,still){
     lastSource=source;lastStill=still;
-    if(failed||!ctx||!sc||!rc||!image.complete||!image.naturalWidth||!source||!source.width||!source.height)return;
-    if(motion.matches&&rendered&&!still)return;
+    if(failed||!image.complete||!image.naturalWidth||!source||!source.width||!source.height)return;
     try{
-      var r=canvas.getBoundingClientRect(),b=source.getBoundingClientRect();if(!r.width||!r.height||!b.width||!b.height)return;
-      var w=Math.min(960,Math.round(r.width*1.8)),h=Math.round(w*r.height/r.width);
-      if(W!==w||H!==h||!field){
-        W=w;H=h;canvas.width=w;canvas.height=h;sample.width=w;sample.height=h;
-        field=shape(w,h);data=ctx.createImageData(w,h);lastMX=lastMY=Infinity;art.dataset.glassState='material-ready';
+      if(!ready)init();
+      var r=canvas.getBoundingClientRect(),b=source.getBoundingClientRect();
+      if(!r.width||!b.width||r.bottom<0||r.top>innerHeight)return;
+      var k=Math.min(2,Math.max(1,window.devicePixelRatio||1)),w=Math.round(r.width*k),h=Math.round(r.height*k);
+      if(W!==w||H!==h){
+        W=w;H=h;canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);
+        gl.activeTexture(gl.TEXTURE2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,draw(w,h).c);
       }
       if(still||motion.matches){mx=my=0}else{mx+=(tx-mx)*.09;my+=(ty-my)*.09}
-      var sw=source.width/b.width,sh=source.height/b.height;
-      // Draw the live source without reading its pixels: this also works when the
-      // original background poster is delivered by a separate CDN.
-      ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,w,h);
-      var zoom=1.045,cw=r.width/zoom,ch=r.height/zoom;
-      ctx.drawImage(source,(r.left-b.left+(r.width-cw)/2)*sw,(r.top-b.top+(r.height-ch)/2)*sh,cw*sw,ch*sh,0,0,w,h);
-      ctx.fillStyle='rgba(249,253,252,.19)';ctx.fillRect(0,0,w,h);
-      var out=data.data,F=field;
-      var lx=-.73+mx*.12,ly=-.68+my*.12,l=Math.hypot(lx,ly);lx/=l;ly/=l;
-      if(Math.abs(mx-lastMX)+Math.abs(my-lastMY)>.006){
-      lastMX=mx;lastMY=my;
-      for(var j=0;j<F.indices.length;j++){
-        var i=F.indices[j],x=i%w,y=(i/w)|0,dep=F.d[i],edge=F.rim[i],nx=F.nx[i],ny=F.ny[i];
-        var p=i*4;
-        var shade=Math.max(0,nx*.63+ny*.78),mix=edge*(.34+.19*shade),lit=Math.max(0,nx*lx+ny*ly);
-        var broad=Math.pow(lit,2.8)*Math.exp(-Math.pow((dep-.32)/.32,2));
-        var spark=Math.pow(lit,18)*Math.exp(-Math.pow((dep-.18)/.15,2));
-        var hi=clamp(broad*.30+spark*.87,0,.96);
-        var aa=mix*(1-hi)+hi;
-        out[p]=aa?(142*mix*(1-hi)+255*hi)/aa:0;
-        out[p+1]=aa?(166*mix*(1-hi)+255*hi)/aa:0;
-        out[p+2]=aa?(170*mix*(1-hi)+255*hi)/aa:0;
-        out[p+3]=aa*255;
-      }
-      sc.putImageData(data,0,0);}
-      ctx.drawImage(sample,0,0);ctx.globalCompositeOperation='destination-in';ctx.drawImage(raster,0,0);ctx.globalCompositeOperation='source-over';art.classList.add('is-rendered');art.dataset.glassState='live';rendered=true;
-    }catch(e){art.dataset.glassState='fallback: '+e.name+' at '+art.dataset.glassState;art.classList.remove('is-rendered');failed=true;console.warn('About glass fallback:',e)}
+      var lx=-.73+mx*.12,ly=-.68+my*.12,l=Math.hypot(lx,ly);
+      gl.activeTexture(gl.TEXTURE0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,source);
+      gl.uniform4f(U.uR,(r.left-b.left)/b.width,(r.top-b.top)/b.height,r.width/b.width,r.height/b.height);
+      gl.uniform2f(U.uP,1/b.width,1/b.height);gl.uniform2f(U.uL,lx/l,ly/l);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+      art.classList.add('is-rendered');
+    }catch(e){failed=true;art.classList.remove('is-rendered');console.info('About glass: static lettering shown.',e.message)}
   }
   window.renderAboutGlass=render;
   function retry(){if(lastSource)render(lastSource,lastStill)}
   image.addEventListener('load',retry,{once:true});
-  window.addEventListener('pointermove',function(e){if(!fine.matches||motion.matches)return;tx=clamp(e.clientX/innerWidth*2-1,-1,1);ty=clamp(e.clientY/innerHeight*2-1,-1,1)},{passive:true});
-  document.addEventListener('pointerleave',function(){tx=ty=0},{passive:true});
-  window.addEventListener('resize',function(){rendered=false;retry()},{passive:true});
-  function motionChange(){tx=ty=mx=my=0;rendered=false;retry()}
-  if(motion.addEventListener)motion.addEventListener('change',motionChange);else if(motion.addListener)motion.addListener(motionChange);
+  canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();failed=true;ready=false;art.classList.remove('is-rendered')});
+  canvas.addEventListener('webglcontextrestored',function(){failed=false;retry()});
+  window.addEventListener('pointermove',function(e){if(!fine.matches)return;tx=clamp(e.clientX/innerWidth*2-1,-1,1);ty=clamp(e.clientY/innerHeight*2-1,-1,1)},{passive:true});
+  document.documentElement.addEventListener('pointerleave',function(){tx=ty=0},{passive:true});
+  window.addEventListener('resize',retry,{passive:true});
 })();
 </script>
 <script>
