@@ -670,3 +670,6 @@
 }
 
 #website.svc-case{display:block!important}
+
+/* Optical centring: both lines end in light full-width punctuation, so shift them right until the visual weight sits on the page axis. */
+#website.svc-case .svc-hero-typeblock .svc-subtitle{transform:translateX(.35em)}

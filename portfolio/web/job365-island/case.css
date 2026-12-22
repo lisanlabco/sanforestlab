@@ -258,3 +258,14 @@ html,body{margin:0;padding:0;background:#f3f6f7}
   .ji-detail{grid-template-columns:1fr}
   .ji-desk-stage{padding:0 0 0 9%;margin-bottom:14vw}
   .ji-desk .d-phone{width:22vw;left:-1vw;bottom:-22%}}
+
+/* Optical alignment: first glyphs share a centre axis within each group.
+   Headline: c is centred on A. Meta: each label is centred on its value (C/W, C/J, L/H; Y/2 already match). */
+.ji-hero h1>span{display:block}
+.ji-hero h1>span:nth-child(2){transform:translateX(.057em)}
+.ji-meta li:nth-child(1) span{transform:translateX(.124em)}
+.ji-meta li:nth-child(2) span{transform:translateX(-.102em)}
+.ji-meta li:nth-child(4) span{transform:translateX(.069em)}
+/* Phones keep their own line break: "explore." alone on line 2, its e centred on A. */
+@media (min-width:376px) and (max-width:767px){.ji-hero h1>span{display:inline}}
+@media (min-width:376px) and (max-width:499px){.ji-hero h1 em{position:relative;left:.167em}}
