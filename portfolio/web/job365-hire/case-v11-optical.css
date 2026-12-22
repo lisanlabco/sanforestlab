@@ -100,8 +100,8 @@ a:focus-visible{outline-offset:4px;outline-width:2px}
 @media(min-width:660px){.job-feature{grid-template-columns:minmax(0,1fr) minmax(0,230px);gap:clamp(20px,4vw,48px)}.job-feature .fee-phone{width:min(100%,194px)}.job-phones .phones{max-width:510px}.job-mobile-title{display:flex;align-items:baseline;justify-content:space-between;gap:18px}.job-mobile-title .label{margin:0}}
 @media(min-width:900px){.job-phones{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:28px;align-items:center}.job-mobile-title{display:block}.job-mobile-title .label{margin-top:12px}.job-phones .phones{width:100%;gap:28px}}
 
-/* Optical alignment: the ink of 中 starts on the left edge of the JOB365 tile; the highlighter may hang outside. */
-.job-headline h1{text-indent:-.083em;margin-left:-2px}
+/* Optical alignment: 中 is centred on the vertical axis of the blue JOB365 tile; the highlighter may hang outside. */
+.job-headline h1{margin-left:calc(clamp(32px,3.8vw,45px)/2 - .503em - 2px)}
 .job-type .type-sample{text-indent:-.065em}
 
 /* Images are view-only: no links, no hover lift that suggests a click. */

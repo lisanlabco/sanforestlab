@@ -266,6 +266,5 @@ html,body{margin:0;padding:0;background:#f3f6f7}
 .ji-meta li:nth-child(1) span{transform:translateX(.124em)}
 .ji-meta li:nth-child(2) span{transform:translateX(-.102em)}
 .ji-meta li:nth-child(4) span{transform:translateX(.069em)}
-/* Phones keep their own line break: "explore." alone on line 2, its e centred on A. */
+/* Phones keep their own line break: "explore." alone on line 2, flush left as approved by Li san. */
 @media (min-width:376px) and (max-width:767px){.ji-hero h1>span{display:inline}}
-@media (min-width:376px) and (max-width:499px){.ji-hero h1 em{position:relative;left:.167em}}
