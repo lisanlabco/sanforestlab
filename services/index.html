@@ -9,7 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" />
-<link rel="preload" as="image" href="../assets/inline/2d8c65c7b933.png" fetchpriority="high" />
+<link rel="preload" as="image" href="../portfolio/okuno/detail/okuno-1.webp" fetchpriority="high" />
+<link rel="preload" as="image" href="../portfolio/okuno/detail/okuno-6.webp" fetchpriority="high" />
+<link rel="preload" as="image" href="../assets/inline/2d8c65c7b933.png" />
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#e6e8e3;color:#000;overflow-x:hidden;font-family:'Helvetica Neue',Inter,Helvetica,Arial,'Noto Sans TC','PingFang TC',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -441,6 +443,13 @@ html[data-page] .hero-bottom .card{width:100%;border-radius:24px;padding:1.1rem 
 /* 大標字母左邊的空隙補回來，和 logo、按鈕同一條線 */
 html[data-page] .lede__title{margin-left:-.055em}
 </style>
+<style>
+/* First-paint scheduling: preserve the exact existing poster, then hand over to live glass. */
+#bg-canvas{background:#fafbfd url("../assets/inline/50f90541e88b.jpg") center / cover no-repeat}
+@media(orientation:portrait){#bg-canvas{background-size:125% auto;background-position:center calc(30svh - 35.15625vw)}}
+/* First-screen content is never hidden for an entrance transition. */
+.lede__title,.gbtn,.card,.logo3d{animation:none}
+</style>
 </head>
 <body>
 <!-- Background video: replace bg-glass.mp4 with another file to change it -->
@@ -562,7 +571,7 @@ html[data-page] .lede__title{margin-left:-.055em}
     <div class="brand-top">
       <div><h2 id="h-brand">開店要用的設計</h2><p>新店可以整套一起做，老店想先換一樣也行。</p>
         <div class="works"><a href="../portfolio/okuno/"><span>屋野燒肉</span><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a href="../portfolio/youli/"><span>有利脆皮豬</span><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a href="../portfolio/curry/"><span>咖哩譬飾</span><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div></div>
-      <div class="still" role="img" aria-label="屋野燒肉的菜單、提袋、餐盒和筷套"><img class="menu-img" src="../portfolio/okuno/detail/okuno-6.webp" width="362" height="414" alt=""><img class="bag" src="../portfolio/okuno/detail/okuno-1.webp" width="474" height="508" alt=""><img class="box" src="../portfolio/okuno/detail/okuno-0.webp" width="1424" height="718" alt=""><img class="chop" src="../portfolio/okuno/detail/okuno-2.webp" width="469" height="92" alt=""></div>
+      <div class="still" role="img" aria-label="屋野燒肉的菜單、提袋、餐盒和筷套"><img class="menu-img" src="../portfolio/okuno/detail/okuno-6.webp" width="362" height="414" alt=""><img class="bag" src="../portfolio/okuno/detail/okuno-1.webp" width="474" height="508" alt=""><img class="box" src="../portfolio/okuno/detail/okuno-0.webp" fetchpriority="low" width="1424" height="718" alt=""><img class="chop" src="../portfolio/okuno/detail/okuno-2.webp" width="469" height="92" alt=""></div>
     </div>
     <table class="plan"><colgroup><col><col><col></colgroup><thead><tr><td><span class="vh">項目</span></td><th scope="col"><b>開店組合</b><span>準備要開店</span></th><th scope="col"><b>全套組合</b><span>有做外帶，也常發文</span></th></tr></thead><tbody><tr><th scope="row">Logo</th><td><i></i><span class="vh">有</span></td><td><i></i><span class="vh">有</span></td></tr><tr><th scope="row">菜單</th><td><i></i><span class="vh">有</span></td><td><i></i><span class="vh">有</span></td></tr><tr><th scope="row">招牌或名片</th><td><i></i><span class="vh">有</span></td><td><i></i><span class="vh">有</span></td></tr><tr><th scope="row">外帶包裝</th><td><i class="no"></i><span class="vh">沒有</span></td><td><i></i><span class="vh">有</span></td></tr><tr><th scope="row">食物照片修圖</th><td><i class="no"></i><span class="vh">沒有</span></td><td><i></i><span class="vh">有</span></td></tr><tr><th scope="row">社群貼文版型</th><td><i class="no"></i><span class="vh">沒有</span></td><td><i></i><span class="vh">有</span></td></tr></tbody></table>
   </section>
@@ -623,6 +632,8 @@ html[data-page] .lede__title{margin-left:-.055em}
   var bg=document.getElementById('bg-canvas');
   var bctx=bg.getContext('2d');
   var cont=document.getElementById('dup-video-container');
+  var dupCanvasEnabled=getComputedStyle(cont).display!=='none';
+  window.addEventListener('resize',function(){dupCanvasEnabled=getComputedStyle(cont).display!=='none'},{passive:true});
   var cv=document.getElementById('dup-image');
   var ctx=cv.getContext('2d');
   // 手機用較小的影片；畫布跟著螢幕解析度（最多2倍），手機上才不會糊
@@ -639,7 +650,7 @@ html[data-page] .lede__title{margin-left:-.055em}
   var useVideo=false,videoReady=false;
   var logo=document.querySelector('.logo3d');
   // 影片載入前先放影片第一格，不再畫舊的綠色霧
-  var poster=new Image();poster.onload=function(){if(still)paint(0)};poster.src='../assets/inline/50f90541e88b.jpg';
+  var poster=new Image();poster.fetchPriority='low';poster.onload=function(){if(still)paint(0)};poster.src='../assets/inline/50f90541e88b.jpg';
   var px=null,py=null,ang=0;
   window.addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;
     var vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
@@ -712,7 +723,7 @@ html[data-page] .lede__title{margin-left:-.055em}
   }
   // 程式畫的雙層彩虹玻璃（不靠影片，依螢幕解析度即時算，所以不會糊）
   var glc=document.createElement('canvas'),gl=null,glU={};
-  (function(){try{
+  function initGL(){try{
     try{gl=glc.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true,premultipliedAlpha:false})}catch(e){gl=null}
     if(!gl)return;
     var vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
@@ -796,9 +807,10 @@ html[data-page] .lede__title{margin-left:-.055em}
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     var loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
     ['uRes','uT','uC','uU','uP','uM','uR','uD','uG'].forEach(function(n){glU[n]=gl.getUniformLocation(pr,n)});
-  }catch(e){gl=null}})();
+  }catch(e){gl=null}
   // WebGL 畫布直接顯示（手機和電腦都是），不再每格複製到另一張畫布
   if(gl){glc.style.cssText='position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block';bg.parentNode.insertBefore(glc,bg);bg.style.display='none';GL_DIRECT=true}
+  }
   var lensT=0,lensS=0,lmx=0,lmy=0;
   function drawGL(t,w,h){
     if(glc.width!==w||glc.height!==h){glc.width=w;glc.height=h;gl.viewport(0,0,w,h)}
@@ -953,6 +965,7 @@ html[data-page] .lede__title{margin-left:-.055em}
     var target=px===null?((ms||0)/1000*18)%360:Math.atan2(py-(r.top+r.height/2),px-(r.left+r.width/2))*57.2958+90;
     var d=((target-ang+540)%360)-180;ang+=d*.08;
     card.style.setProperty('--a',ang.toFixed(1)+'deg');
+    if(!dupCanvasEnabled)return; // no duplicate drawing for hidden refraction canvas
     var vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
     if(coarse){
       cont.style.left=(-r.left-card.clientLeft)+'px';
@@ -993,7 +1006,8 @@ html[data-page] .lede__title{margin-left:-.055em}
       }
     }catch(e){}
   }
-  requestAnimationFrame(frame);
+  // Let content and the existing poster paint before compiling the WebGL shader.
+  requestAnimationFrame(function(){requestAnimationFrame(function(ms){initGL();frame(ms)})});
 
   document.querySelectorAll('.gbtn').forEach(function(b){b.addEventListener('pointermove',function(e){var q=b.getBoundingClientRect();b.style.setProperty('--bx',(e.clientX-q.left)+'px');b.style.setProperty('--by',(e.clientY-q.top)+'px')})});
   var menu=document.getElementById('menu'),openBtn=document.getElementById('menu-open'),closeBtn=document.getElementById('menu-close');
