@@ -1,0 +1,38 @@
+/* Device frames drawn in CSS (no Apple artwork). Screens are real screenshots of the live sites.
+   iPhone 15 Pro: 70.6 × 146.6 mm body, 65.1 × 141.14 mm display.
+   MacBook Pro 13": 16:10 display. */
+.iphone{position:relative;display:block;aspect-ratio:70.6/146.6;isolation:isolate;border-radius:15.4% / 7.42%;
+  background:linear-gradient(155deg,#65666a 0%,#b5b6b8 5%,#4e5053 13%,#252729 39%,#161719 70%,#85878a 94%,#303235 100%);
+  box-shadow:inset 0 0 0 1px rgba(7,8,9,.85),inset 0 0 0 2px rgba(224,225,228,.32),0 2px 3px rgba(0,0,0,.22),0 28px 56px rgba(8,18,34,.3)}
+.iphone::before,.iphone::after{content:"";position:absolute;width:.95%;border-radius:2px;z-index:-1}
+.iphone::before{left:-.8%;top:17.2%;height:23.8%;background:linear-gradient(to bottom,#55575a 0 15%,transparent 15% 28%,#3c3e40 28% 56%,transparent 56% 65%,#3c3e40 65% 93%,transparent 93%)}
+.iphone::after{right:-.8%;top:27%;height:12%;background:linear-gradient(270deg,#56585b,#242629)}
+.iphone .scr{position:absolute;left:3.89%;right:3.89%;top:1.86%;bottom:1.86%;overflow:hidden;border-radius:13.6% / 6.27%;
+  background:var(--sb,#f6f6f4);container-type:inline-size;display:grid;grid-template-rows:6.34% 90.14% 3.52%;box-shadow:0 0 0 1px #090a0b}
+/* Original viewport image remains intact — 2% breathing room each side,
+   status bar and home gesture are separate from website content. */
+.iphone .screen-content{min-width:0;min-height:0;width:100%;height:100%;display:grid;place-items:center;overflow:hidden;background:var(--sb,#f6f6f4)}
+.iphone .scr .screen-content>img{display:block;width:96%;height:100%;max-width:none;max-height:100%;object-fit:contain;object-position:center top}
+.iphone .sb{min-height:0;z-index:1;display:flex;align-items:center;justify-content:space-between;
+  padding:0 7.6% 0 10.5%;background:var(--sb,#f6f6f4);color:var(--sbt,#141516);font:700 4cqw/1 -apple-system,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em}
+.iphone .sb svg{width:17%;height:auto}
+.iphone .hb{position:relative;min-height:0;background:var(--sb,#f6f6f4)}
+.iphone .hb::after{content:"";position:absolute;z-index:2;left:50%;bottom:28%;width:34%;height:15%;transform:translateX(-50%);border-radius:99px;background:var(--hb,rgba(17,17,17,.82))}
+.iphone .di{position:absolute;left:50%;top:3.12%;width:29.57%;aspect-ratio:126/37;transform:translateX(-50%);border-radius:99px;background:#050506;z-index:3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.055)}
+.iphone .di::after{content:"";position:absolute;right:13%;top:50%;width:14%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 40% 36%,#334b67 0%,#122139 23%,#08090c 65%)}
+.iphone.dark{--sbt:#fff;--hb:rgba(255,255,255,.75)}
+.iphone.black{background:linear-gradient(155deg,#2a2b2e 0%,#5a5b5f 5%,#1b1c1e 14%,#0e0f10 45%,#08090a 78%,#3b3c40 96%,#151618 100%)}
+
+.mac{position:relative;display:block;width:100%;isolation:isolate}
+.mac .lid{position:relative;display:block;width:100%;aspect-ratio:1/.665;border-radius:2.35% / 3.5%;
+  background:linear-gradient(150deg,#262729,#0b0c0e 18%,#08090b 84%,#292a2d);
+  box-shadow:0 0 0 1px #696d74,0 0 0 2px #bfc3c7,inset 0 0 0 1px rgba(255,255,255,.12)}
+.mac .lid::before{content:"";position:absolute;z-index:2;left:50%;top:2.05%;width:.64%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle at 36% 30%,#5c6d7d 0%,#25303b 20%,#15181d 58%,#070809 75%)}
+.mac .lid::after{content:"MacBook Pro";position:absolute;left:0;right:0;bottom:2.3%;text-align:center;color:#777b80;font:500 clamp(4px,.62vw,9px)/1 -apple-system,"Helvetica Neue",Arial,sans-serif}
+.mac .bezel{display:block;position:absolute;left:2.9%;right:2.9%;top:4.1%;aspect-ratio:16/10;overflow:hidden;background:#000}
+.mac .bezel img{display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:center}
+.mac .base{display:block;position:relative;width:101%;margin-left:-.5%;aspect-ratio:100/2.6;border-radius:0 0 2.4% 2.4% / 0 0 76% 76%;
+  background:linear-gradient(180deg,#d8dadd 0%,#e6e8eb 7%,#d7d9dd 18%,#b5b8bd 70%,#777a81 97%,#686a70 100%);box-shadow:0 2px 2px rgba(0,0,0,.16)}
+.mac .base::before{content:"";position:absolute;left:50%;top:0;width:14%;height:55%;transform:translateX(-50%);border-radius:0 0 6px 6px;background:linear-gradient(180deg,#85888c,#bec1c6)}
+

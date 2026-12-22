@@ -1,0 +1,1 @@
+document.querySelectorAll('.ripple-trigger').forEach(button=>{let timer;button.addEventListener('click',()=>{clearTimeout(timer);button.classList.remove('is-rippling');void button.offsetWidth;button.classList.add('is-rippling');timer=setTimeout(()=>button.classList.remove('is-rippling'),1400);});});

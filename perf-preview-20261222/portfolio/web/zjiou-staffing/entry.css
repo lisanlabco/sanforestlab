@@ -1,0 +1,9 @@
+/* CareerSun Staffing entry card in the Web Design category (2026-12-20). Adds one card only. */
+main.hero #digital-works .zs-cover{position:relative;display:block;isolation:isolate;overflow:hidden;background:#f0b48a}
+main.hero #digital-works .zs-cover>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:50% 40%;border-radius:0;animation:zs-drift 12s ease-in-out infinite alternate}
+main.hero #digital-works .zs-cover .zs-n{position:absolute;z-index:2;left:6%;bottom:9%;margin:0;padding:8px 12px;border-radius:12px;color:#2a1608;
+  font:700 clamp(.85rem,1.6vw,1.1rem)/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em;
+  background:linear-gradient(140deg,rgba(255,255,255,.66),rgba(255,255,255,.3));border:1px solid rgba(255,255,255,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+main.hero #digital-works .zs-cover .zs-n span{display:block;font-weight:400;font-size:.62em;opacity:.7;margin-top:3px}
+@keyframes zs-drift{from{transform:scale(1.02)}to{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){main.hero #digital-works .zs-cover>img{animation:none}}
