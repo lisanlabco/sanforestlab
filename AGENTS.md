@@ -17,6 +17,7 @@ Claude 和 ChatGPT 都會改這個網站。動手前先讀這份；作品集另�
 
 ## 設計
 - 全站比例和文案口吻以 Services 頁為準。共用比例在 `assets/scale.css`，要放在頁面其他樣式之後。
+- 首頁例外：維持原本位置（logo 和標題在左上、Explore 卡片在右下），不套用 `assets/scale.css`。
 - 玻璃背景、玻璃 logo、導覽列維持原樣。
 - logo 的 T 和 L 是刻意連在一起的，不是錯字。
 - About 改版要先給 Li san 看過才能上線。
