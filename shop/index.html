@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" />
-<link rel="preload" as="image" href="../assets/inline/2d8c65c7b933.png" fetchpriority="high" />
+<link rel="preload" as="image" href="img/tee-front.webp?v=1217l" fetchpriority="high" />
+<link rel="preload" as="image" href="../assets/inline/2d8c65c7b933.png" />
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#e6e8e3;color:#000;overflow-x:hidden;font-family:'Helvetica Neue',Inter,Helvetica,Arial,'Noto Sans TC','PingFang TC',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -1074,7 +1075,11 @@ html.shop-empty .rack__ctrl{display:none}
       (p.e||p.img?'':SHAPE[p.t]).replace(/class="h"/g,'class="h" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.2"').replace(/class="d"/g,'class="d" fill="rgba(255,255,255,.8)" stroke="none"')+
       '</g></svg>';
   }
-  var els=P.map(function(p,i){var b=document.createElement('button');b.type='button';b.className='garment'+(p.img?' has-photo':'');b.setAttribute('aria-label',p.g+' '+p.s);b.innerHTML='<span class="gw">'+svg(i)+(p.img?p.img.map(function(u,k){return '<img src="'+u+'" alt="" draggable="false" decoding="async" fetchpriority="'+(k?'low':i===0?'high':'auto')+'"'+(k?'':' class="on"')+'>'}).join('')+neckWire(i).replace(/url\(#hg\)/g,'url(#hg'+i+')'):'')+'</span>';if(p.e)b.setAttribute('aria-label','Empty hanger');itemsEl.appendChild(b);b._rodMask=b.querySelector('.wire-rail-occlusion');b._k=0;return b});
+  var els=P.map(function(p,i){var b=document.createElement('button');b.type='button';b.className='garment'+(p.img?' has-photo':'');b.setAttribute('aria-label',p.g+' '+p.s);b.innerHTML='<span class="gw">'+svg(i)+(p.img?p.img.map(function(u,k){return '<img '+(i===0&&!k?'src':'data-src')+'="'+u+'" alt="" draggable="false" decoding="async" fetchpriority="'+(k?'low':i===0?'high':'auto')+'"'+(k?'':' class="on"')+'>'}).join('')+neckWire(i).replace(/url\(#hg\)/g,'url(#hg'+i+')'):'')+'</span>';if(p.e)b.setAttribute('aria-label','Empty hanger');itemsEl.appendChild(b);b._rodMask=b.querySelector('.wire-rail-occlusion');b._k=0;return b});
+  // 第一件正面先載入，其他正面、背面接著載入
+  (function(){var first=document.querySelector('.garment img[src]'),done=false;
+    function rest(){if(done)return;done=true;document.querySelectorAll('.garment img[data-src]').forEach(function(m){m.src=m.getAttribute('data-src');m.removeAttribute('data-src')})}
+    if(!first||first.complete)rest();else{first.addEventListener('load',rest);first.addEventListener('error',rest);setTimeout(rest,2500)}})();
   var cur=0,pos=0,isOpen=false,L={},selC=P.map(function(){return 0}),selS=2;
   var lerp=function(a,b,t){return a+(b-a)*t};
   var wrapK=function(k){k=((k%N)+N)%N;return k>N/2?k-N:k};
