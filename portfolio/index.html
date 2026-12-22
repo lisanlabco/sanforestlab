@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-page="portfolio">
+<html lang="en" data-page="portfolio" data-view="brand">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -299,7 +299,7 @@ html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
 @media(max-width:365px){.project-grid{grid-template-columns:1fr}.project-link{flex-direction:row;align-items:center}.project-visual{width:42%;flex:none}.project-caption{flex:1;min-width:0}}
 @media(prefers-reduced-motion:reduce){.project-link:hover{transform:none}}
 </style>
-<style>.project-link[href="./youli/"] .project-visual img{width:88%;height:auto;max-width:250px;max-height:none}@media(min-width:1120px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-bottom .card{width:min(790px,100%);max-width:790px}.project-visual{aspect-ratio:1/1.04}.project-name{font-size:1rem}.project-description{font-size:.68rem}}@media(max-width:1119px) and (min-width:366px){.project-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.project-link{grid-column:span 2}.project-link:last-child:nth-child(odd){grid-column:2/span 2}}@media(min-width:1400px){.project-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero-bottom .card{width:min(880px,100%);max-width:880px}}.project-link[href="./curry/"] .project-visual img{width:82%;height:82%;max-width:175px;max-height:175px}</style><link rel="stylesheet" href="./web/sanforestlab/mobile-cover.css"><link rel="stylesheet" href="./web/sanforestlab/category.css"><link rel="stylesheet" href="./web/job365-island/entry.css?v=20261221-flush"><link rel="stylesheet" href="./web/job365-hire/entry.css?v=20261220c"><link rel="stylesheet" href="./web/zjiou-staffing/entry.css?v=20261220a"><script src="./web/sanforestlab/category.js" defer></script><style>
+<style>.project-link[href="./youli/"] .project-visual img{width:88%;height:auto;max-width:250px;max-height:none}@media(min-width:1120px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-bottom .card{width:min(790px,100%);max-width:790px}.project-visual{aspect-ratio:1/1.04}.project-name{font-size:1rem}.project-description{font-size:.68rem}}@media(max-width:1119px) and (min-width:366px){.project-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.project-link{grid-column:span 2}.project-link:last-child:nth-child(odd){grid-column:2/span 2}}@media(min-width:1400px){.project-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero-bottom .card{width:min(880px,100%);max-width:880px}}.project-link[href="./curry/"] .project-visual img{width:82%;height:82%;max-width:175px;max-height:175px}</style><link rel="stylesheet" href="./web/sanforestlab/mobile-cover.css"><link rel="stylesheet" href="./web/sanforestlab/category.css"><link rel="stylesheet" href="./web/job365-island/entry.css?v=20261221-flush"><link rel="stylesheet" href="./web/job365-hire/entry.css?v=20261220c"><link rel="stylesheet" href="./web/zjiou-staffing/entry.css?v=20261220a"><style>
 .work-tabs{display:flex;align-items:center;gap:clamp(16px,3vw,32px);min-width:0;flex-wrap:wrap}
 .work-tab{font:500 .88rem/1.4 inherit;font-size:clamp(.82rem,1.4vw,.99rem);font-weight:400;font-family:inherit;background:none;border:0;padding:0 0 8px;color:#546160;cursor:pointer;position:relative;min-height:44px;display:flex;align-items:center}
 .work-tab[aria-pressed=true]{color:#151b1a;font-weight:500}.work-tab[aria-pressed=true]::after{content:"";height:1px;position:absolute;bottom:3px;left:0;right:0;background:#1d2826}
@@ -385,8 +385,30 @@ main.hero .digital-project .project-caption{width:100%}
 .lede__title,.gbtn,.card,.logo3d{animation:none}
 </style>
 <link rel="stylesheet" href="../assets/scale.css?v=20261222c">
+<style>
+/* 作品分類：Brand Identity｜Web Design。滑塊位置由下方 script 的彈簧控制 */
+html[data-view] main.hero #brand-works,html[data-view] main.hero #digital-works{display:none!important}
+html[data-view=brand] main.hero #brand-works,html[data-view=digital] main.hero #digital-works{display:grid!important}
+
+html[data-page=portfolio] main.hero .category-nav{display:flex;gap:0;width:auto;isolation:isolate}
+html[data-page=portfolio] main.hero .category-nav .category-link{flex:1 1 auto;z-index:1;padding:0 18px;border:0;background:none;transition:color .22s ease}
+main.hero .category-nav .category-link[aria-current=true]{color:#1f302b}
+@media(hover:hover){html[data-page=portfolio] main.hero .category-nav .category-link:hover{color:#182d25;background:none}}
+.category-pill{position:absolute;z-index:0;top:3px;bottom:3px;left:0;width:0;border-radius:999px;pointer-events:none;transition:none;will-change:transform,width;
+ background:linear-gradient(180deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.46) 52%,rgba(255,255,255,.7) 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 1.5px 1px #fff,inset 0 -5px 8px -5px rgba(110,160,148,.34),0 0 0 .5px rgba(53,79,72,.1),0 4px 12px -3px rgba(53,79,72,.2)}
+/* 玻璃邊緣一點點折射色，和背景同一組顏色 */
+.category-pill::after{content:"";position:absolute;inset:1px;border-radius:inherit;opacity:.42;
+ background:linear-gradient(90deg,rgba(255,190,214,.42),rgba(255,255,255,0) 20%,rgba(255,255,255,0) 80%,rgba(168,214,255,.46))}
+
+@media(max-width:767px){
+html[data-page=portfolio] main.hero .category-nav .category-link{padding:0 8px}
+}
+@media(max-width:365px){html[data-page=portfolio] main.hero .category-nav .category-link{padding:0 5px;font-size:.75rem}}
+</style>
+<script>document.documentElement.dataset.view={"#digital":"digital"}[location.hash]||"brand"</script>
 </head>
-<body><span id="portfolio" class="route-anchor" aria-hidden="true"></span><span id="digital" class="route-anchor" aria-hidden="true"></span>
+<body>
 <!-- Background video: replace bg-glass.mp4 with another file to change it -->
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
 <video id="bg-video" class="bg-video" aria-hidden="true" muted playsinline preload="none"></video>
@@ -489,8 +511,9 @@ main.hero .digital-project .project-caption{width:100%}
       <div class="card__head"><h2 class="card__title">Selected works</h2></div>
       <div class="card__body">
         <nav class="category-nav" aria-label="Portfolio categories">
-<a href="#portfolio" class="category-link brand-tab">Brand Identity</a>
-<a href="#digital" class="category-link digital-tab">Web Design</a>
+<span class="category-pill" aria-hidden="true"></span>
+<a href="#portfolio" class="category-link">Brand Identity</a>
+<a href="#digital" class="category-link">Web Design</a>
 </nav>
     <div id="brand-works" class="project-grid">
 <a class="project-link" href="./okuno/"><div class="project-visual" data-mc="okuno"><img alt="屋野燒肉黑色品牌 Logo" src="../assets/inline/ec536c165a4e.svg" width="990" height="940"></div><div class="project-caption"><div><span class="project-name">屋野燒肉</span><span class="project-description">Brand Identity / Packaging</span></div><span class="project-arrow" aria-hidden="true">↗</span></div></a>
@@ -501,6 +524,8 @@ main.hero .digital-project .project-caption{width:100%}
 <a class="project-link" href="./love-home-2021/"><div class="project-visual new-brand" data-mc="love-home-2021"><img alt="2021 愛加盃 Logo 參考線" src="./love-home-2021/display/construction.webp" width="1600" height="1200" loading="lazy" decoding="async"></div><div class="project-caption"><div><span class="project-name">2021 愛加盃</span><span class="project-description">Event Identity / Print</span></div><span class="project-arrow" aria-hidden="true">↗</span></div></a>
 <a class="project-link" href="./yayu/"><div class="project-visual new-brand" data-mc="yayu"><img alt="亞御車業 Logo 參考線" src="./yayu/display/construction.webp" width="1600" height="1200" loading="lazy" decoding="async"></div><div class="project-caption"><div><span class="project-name">亞御車業</span><span class="project-description">Brand Identity / Merchandise</span></div><span class="project-arrow" aria-hidden="true">↗</span></div></a>
 <a class="project-link" href="./anne-lucy/"><div class="project-visual new-brand" data-mc="anne-lucy"><img alt="ANNE &amp; LUCY Logo 參考線" src="./anne-lucy/display/construction.webp" width="1600" height="1200" loading="lazy" decoding="async"></div><div class="project-caption"><div><span class="project-name">ANNE &amp; LUCY</span><span class="project-description">Brand Identity / Packaging</span></div><span class="project-arrow" aria-hidden="true">↗</span></div></a>
+<a class="project-link" href="./fragments-gold/"><div class="project-visual new-brand" data-mc="fragments-gold"><img alt="碎金 Logo 參考線" src="./fragments-gold/display/construction.webp" width="1600" height="1200" loading="lazy" decoding="async"></div><div class="project-caption"><div><span class="project-name">碎金</span><span class="project-description">Brand Identity / Packaging / Print</span></div><span class="project-arrow" aria-hidden="true">↗</span></div></a>
+<a class="project-link" href="./apsy/"><div class="project-visual new-brand" data-mc="apsy"><img alt="Apsy 排球隊隊徽參考線" src="./apsy/display/construction.webp" width="1600" height="1200" loading="lazy" decoding="async"></div><div class="project-caption"><div><span class="project-name">APSY</span><span class="project-description">Team Identity / Apparel</span></div><span class="project-arrow" aria-hidden="true">↗</span></div></a>
 </div>
 <div id="digital-works" class="project-grid digital-works"><a class="project-link digital-project" href="./web/sanforestlab/" aria-label="View sanforestlab website case study"><div class="project-visual digital-visual"><div class="mobile-cover-scene" role="img" aria-label="手持霧銀手機，螢幕為依官網原始設計元素製作的手機版構圖示意"><div class="mobile-cover-photo"><div class="mobile-cover-screen"><div class="mcs-nav"><span>☰</span><span>• Contact</span></div><div class="mcs-content"><img class="mcs-logo" src="../assets/inline/9523cf22cbb9.svg" alt=""><div class="mcs-title">Design,<br>Photography,<br>Branding</div><span class="mcs-button">Shop now ↗</span></div><div class="mcs-explore">Explore <span>//01</span><div class="mcs-tiles"><i>Shop</i><i>Portfolio</i></div></div></div></div></div></div><div class="project-caption"><div class="wd-top"><span class="wd-kind">Studio website / UI &amp; UX</span><span class="project-name">sanforestlab</span><p class="wd-desc">A studio site in liquid glass, from a phone in hand to the desktop, with a virtual clothes rack for the shop.</p><ul class="wd-tags" aria-label="Highlights"><li>Liquid glass</li><li>Navigation system</li><li>Virtual rack</li></ul></div><div class="wd-foot"><span class="wd-meta">Mobile &amp; desktop</span><span class="project-arrow" aria-hidden="true">↗</span></div></div></a><a class="project-link digital-project ji-entry" href="./web/job365-island/" aria-label="View JOB365 Job Island case study"><div class="project-visual digital-visual ji-cover" role="img" aria-label="職缺島手機畫面：3D 小島地圖與竹苗島職缺列表"><span class="jif ji-c1"><span class="s"><b></b><span class="ji-screen-content" style="--screen-image:url('./web/job365-island/assets/phone-island.webp')"><img src="./web/job365-island/assets/phone-island.webp" width="780" height="1234" alt="" loading="lazy"></span></span><i></i></span><span class="jif ji-c2"><span class="s"><b></b><span class="ji-screen-content" style="--screen-image:url('./web/job365-island/assets/phone-joblist.webp')"><img src="./web/job365-island/assets/phone-joblist.webp" width="778" height="1544" alt="" loading="lazy"></span></span><i></i></span></div><div class="project-caption"><div class="wd-top"><span class="wd-kind">Job map web app / UI &amp; UX</span><span class="project-name">JOB365 Job Island</span><p class="wd-desc">A 3D island job map for job seekers, built mobile first, with a match quiz and a hand-off to consultants.</p><ul class="wd-tags" aria-label="Highlights"><li>3D island map</li><li>Match quiz</li><li>Mobile first</li></ul></div><div class="wd-foot"><span class="wd-meta">Mobile &amp; desktop</span><span class="project-arrow" aria-hidden="true">↗</span></div></div></a><a class="project-link digital-project jh-entry" href="./web/job365-hire/" aria-label="View JOB365 Recruitment case study"><div class="project-visual digital-visual jh-cover" role="img" aria-label="正職代招頁：淺灰底大字標題，斜放的手機壓在藍色圓角卡上，螢幕是正職代招頁手機版"><img class="jh-logo" src="./web/job365-hire/assets/job365-logo.png" width="256" height="256" alt="" loading="lazy"><p class="jh-t">Hiring help<br>by the day</p><span class="jh-card"><b>JOB365</b></span><span class="jh-ph"><span class="s"><img src="./web/job365-hire/assets/m-hero.webp" width="780" height="1595" alt="" loading="lazy"></span><i></i></span></div><div class="project-caption"><div class="wd-top"><span class="wd-kind">Employer landing page / UI &amp; UX</span><span class="project-name">JOB365 Recruitment</span><p class="wd-desc">A recruitment page that leads with the daily rate, shows the screening funnel and lets employers work out the fee.</p><ul class="wd-tags" aria-label="Highlights"><li>Day-rate pricing</li><li>Fee calculator</li><li>Two-step form</li></ul></div><div class="wd-foot"><span class="wd-meta">Mobile &amp; desktop</span><span class="project-arrow" aria-hidden="true">↗</span></div></div></a><a class="project-link digital-project zs-entry" href="./web/zjiou-staffing/" aria-label="View CareerSun Staffing case study"><div class="project-visual digital-visual zs-cover" role="img" aria-label="派遣頁：傍晚天空下手拿手機點螢幕，螢幕是派遣頁手機版首屏"><img src="./web/zjiou-staffing/assets/scene-cover.webp" width="1200" height="750" alt="" loading="lazy"><p class="zs-n">3,000+<span>dispatches a month</span></p></div><div class="project-caption"><div class="wd-top"><span class="wd-kind">Employer landing page / UI &amp; motion</span><span class="project-name">CareerSun Staffing</span><p class="wd-desc">A staffing page for factories and warehouses, built phone first, with dot-matrix hands in the hero and a five-step process.</p><ul class="wd-tags" aria-label="Highlights"><li>Dot-matrix motion</li><li>Five-step flow</li><li>Headcount form</li></ul></div><div class="wd-foot"><span class="wd-meta">Mobile &amp; desktop</span><span class="project-arrow" aria-hidden="true">↗</span></div></div></a></div>
       
@@ -963,6 +988,64 @@ main.hero .digital-project .project-caption{width:100%}
 })();
 </script>
 
+<script>
+/* 分類切換：滑塊彈簧移動，作品卡片往上浮入 */
+(function(){
+  var VIEW={'#digital':'digital'};           // 其他 hash 都是 Brand Identity
+  var K=140,C=18,M=1,STRETCH=.34,FAST=900;                       // FAST：每秒幾 px 時拉到最寬
+  var root=document.documentElement,nav=document.querySelector('.category-nav'),pill=nav.querySelector('.category-pill');
+  var links=[].slice.call(nav.querySelectorAll('.category-link'));
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  var view='',cur=null,x=0,w=0,vx=0,vw=0,tx=0,tw=0,raf=0,last=0;
+
+  function draw(){
+    var s=Math.min(STRETCH,Math.abs(vx)/FAST*STRETCH),ww=w*(1+s),pad=3,max=nav.clientWidth-pad;
+    var l=Math.max(pad,x-ww/2),r=Math.min(max,x+ww/2);            // 拉寬時不超出外框
+    pill.style.width=(r-l).toFixed(2)+'px';pill.style.transform='translate3d('+l.toFixed(2)+'px,0,0)';
+  }
+  function rest(){cancelAnimationFrame(raf);raf=0;x=tx;w=tw;vx=vw=0;draw()}
+  function tick(now){
+    var dt=Math.max(0,Math.min(.25,(now-last)/1000)),n=Math.max(1,Math.ceil(dt/.004)),h=dt/n;last=now;
+    while(n--){vx+=(-K*(x-tx)-C*vx)/M*h;x+=vx*h;vw+=(-K*(w-tw)-C*vw)/M*h;w+=vw*h}
+    if(Math.abs(x-tx)<.2&&Math.abs(vx)<4&&Math.abs(w-tw)<.2&&Math.abs(vw)<4)return rest();
+    draw();raf=requestAnimationFrame(tick);
+  }
+  function aim(jump){
+    tw=cur.offsetWidth;tx=cur.offsetLeft+tw/2;
+    if(jump||reduce.matches)return rest();
+    if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}
+  }
+  function rise(grid){
+    if(reduce.matches||!grid.animate)return;
+    [].forEach.call(grid.children,function(el,i){
+      el.getAnimations().forEach(function(a){if(a.id==='rise')a.cancel()});
+      el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],
+        {id:'rise',duration:500,delay:Math.min(i*40,300),easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+    });
+  }
+  function show(hash,first){
+    var v=VIEW[hash]||'brand';if(v===view)return;view=v;
+    root.setAttribute('data-view',v);
+    links.forEach(function(a){var on=(VIEW[a.getAttribute('href')]||'brand')===v;a.setAttribute('aria-current',on);if(on)cur=a});
+    aim(first);if(!first)rise(document.getElementById(v+'-works'));
+  }
+  links.forEach(function(a){a.addEventListener('click',function(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();var h=a.getAttribute('href');
+    if((VIEW[h]||'brand')===view)return;
+    try{history.pushState(null,'',h)}catch(_){}
+    show(h);
+  })});
+  addEventListener('hashchange',function(){show(location.hash)});
+  addEventListener('popstate',function(){show(location.hash)});
+  reduce.addEventListener&&reduce.addEventListener('change',function(){if(reduce.matches)rest()});
+  show(location.hash,true);
+  // 字型載入或轉向會改變按鈕寬度：直接對齊，不播動畫
+  new ResizeObserver(function(){if(!raf)aim(true);else aim()}).observe(nav);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(!raf)aim(true)});
+})();
+</script>
+
 <!-- motion-cover: brand case covers, logo moves to one shared top-left spot, product scenes slide in from the right -->
 <style id="mc-style">
 .project-visual[data-mc]{position:relative;isolation:isolate}
@@ -983,6 +1066,8 @@ main.hero .digital-project .project-caption{width:100%}
 <script id="mc-script">
 {
   const COVERS = {
+    "fragments-gold": { dir: "./fragments-gold/cover/", bb: [0.284, 0.267, 0.716, 0.733], delay: 1600, scenes: ["flag.webp?v=2","bowl.webp?v=2","menu.webp?v=2","bag.webp?v=2"] },
+    "apsy": { dir: "./apsy/cover/", bb: [0.263, 0.279, 0.738, 0.72], delay: 3000, scenes: ["back.webp?v=4","front.webp?v=4","ball.webp?v=2","bottle.webp?v=2"] },
     "broken-bridge": { dir: "./broken-bridge/display/", bb: [0.238, 0.2875, 0.762, 0.671], delay: 900, scenes: ["product-1.webp","product-2.webp","product-3.webp","product-4.webp"] },
     "love-home-2021": { dir: "./love-home-2021/display/", bb: [0.252, 0.23, 0.748, 0.77], delay: 2300, scenes: ["product-1.webp","product-2.webp","product-3.webp","product-4.webp"] },
     "yayu": { dir: "./yayu/display/", bb: [0.153, 0.431, 0.847, 0.569], delay: 3700, scenes: ["product-1.webp","product-2.webp","../cover/keychain-diecut.webp","product-4.webp"] },
