@@ -98,3 +98,13 @@ main.hero .project-grid{gap:.75rem}
 html[data-page=contact] .ct a{min-height:54px}
 main.hero .project-link{padding:.5rem;gap:.55rem;border-radius:16px}
 }
+
+/* 回首頁：電腦看上方導覽列，手機在標題下放小字連結；標題上的 logo 也能點 */
+main.hero .lede a.logo3d{display:block;pointer-events:auto;color:inherit}
+a.logo3d::after{content:"";position:absolute;inset:-16px -8px -8px}
+a.logo3d:focus-visible,.home-link:focus-visible{outline:2px solid rgba(0,0,0,.5);outline-offset:4px;border-radius:6px}
+main.hero .lede .home-link{display:none}
+@media (max-width:767px){
+main.hero .lede .home-link{display:inline-flex;align-items:center;gap:.4rem;height:44px;align-self:flex-start;margin:.35rem 0 -.75rem -2px;padding-right:.75rem;color:#33413f;font-size:.875rem;letter-spacing:.02em;text-decoration:none;pointer-events:auto}
+main.hero .lede .home-link:active{opacity:.55}
+}

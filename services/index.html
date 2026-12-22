@@ -449,6 +449,15 @@ html[data-page] .lede__title{margin-left:-.055em}
 @media(orientation:portrait){#bg-canvas{background-size:125% auto;background-position:center calc(30svh - 35.15625vw)}}
 /* First-screen content is never hidden for an entrance transition. */
 .lede__title,.gbtn,.card,.logo3d{animation:none}
+/* 回首頁：電腦看上方導覽列，手機在標題下放小字連結；標題上的 logo 也能點 */
+main.hero .lede a.logo3d{display:block;pointer-events:auto;color:inherit}
+a.logo3d::after{content:"";position:absolute;inset:-16px -8px -8px}
+a.logo3d:focus-visible,.home-link:focus-visible{outline:2px solid rgba(0,0,0,.5);outline-offset:4px;border-radius:6px}
+main.hero .lede .home-link{display:none}
+@media (max-width:767px){
+main.hero .lede .home-link{display:inline-flex;align-items:center;gap:.4rem;height:44px;align-self:flex-start;margin:.35rem 0 -.75rem -2px;padding-right:.75rem;color:#33413f;font-size:.875rem;letter-spacing:.02em;text-decoration:none;pointer-events:auto}
+main.hero .lede .home-link:active{opacity:.55}
+}
 </style>
 </head>
 <body>
@@ -534,17 +543,17 @@ html[data-page] .lede__title{margin-left:-.055em}
 
   <div class="hero-bottom">
     <div class="lede">
-      <div class="logo3d" role="img" aria-label="sanforestlab">
+      <a class="logo3d" href="../?v=1216e" aria-label="sanforestlab — Home">
         <div class="lg-shadow" aria-hidden="true"><div class="lg"></div></div>
         <div class="lg lg-depth" style="transform:translate(0,5.4%)"></div><div class="lg lg-depth" style="transform:translate(0,4.5%)"></div><div class="lg lg-depth" style="transform:translate(0,3.6%)"></div><div class="lg lg-depth" style="transform:translate(0,2.7%)"></div><div class="lg lg-depth" style="transform:translate(0,1.8%)"></div><div class="lg lg-depth" style="transform:translate(0,0.9%)"></div>
         <div class="lg lg-glass" aria-hidden="true"></div>
         <svg class="lg-hi" viewBox="0 0 2222 263" preserveAspectRatio="none" aria-hidden="true"><image href="../assets/inline/2d8c65c7b933.png" width="2222" height="263" filter="url(#logo-bevel)"/></svg>
-      </div>
+      </a>
       <h1 class="lede__title">Services</h1>
       <p class="lede__zh">我幫餐飲小店做 logo、菜單、包裝和網站。</p>
-      <a class="gbtn" href="../?v=1216e">
-        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
-        <span class="gbtn__label">Home</span>
+      <a class="home-link" href="../?v=1216e">
+        <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+        <span>Home</span>
       </a>
     </div>
 
