@@ -69,7 +69,7 @@ a:focus-visible{outline-offset:4px;outline-width:2px}
 .job-headline h1 span{background:linear-gradient(transparent 68%,#ff6a2a 68%,#ff6a2a 94%,transparent 94%);padding-inline:2px}
 .job-headline p{font-size:clamp(13px,1.3vw,16px);line-height:1.6;letter-spacing:.04em;padding-bottom:3px}
 .job-cover .photo{margin-top:10px;aspect-ratio:4/3}
-.job-cover .photo>a{display:block;width:100%;height:100%}
+.job-cover .photo>.view{display:block;width:100%;height:100%}
 .job-cover .photo img{width:100%;height:100%;object-fit:cover;object-position:center bottom}
 .job-phones{margin-top:clamp(22px,4vw,44px);width:min(100%,850px);margin-inline:auto}
 .job-type,.job-palette{width:min(100%,850px);margin-inline:auto}
@@ -103,3 +103,7 @@ a:focus-visible{outline-offset:4px;outline-width:2px}
 /* Optical alignment: compensate for the inset of 中 in the display serif. */
 .job-headline h1{text-indent:-.055em}
 .job-type .type-sample{text-indent:-.065em}
+
+/* Images are view-only: no links, no hover lift that suggests a click. */
+.mobile-figure .motion{display:block;width:100%}
+.mobile-figure .motion:hover{transform:none}

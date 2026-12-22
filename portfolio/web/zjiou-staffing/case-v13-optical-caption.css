@@ -215,4 +215,6 @@ main{width:min(100%,880px);margin-inline:auto;isolation:isolate;background:linea
 .staff-study .mobile-figure:first-child{--device-angle:-3deg}
 .staff-study .mobile-figure:nth-child(2){--device-angle:4deg}
 .staff-study .mobile-figure figcaption{margin-top:16px;transform:none}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.staff-study .mobile-figure .motion:hover{transform:translateY(-2px) rotate(var(--device-angle))}}
+
+/* Images are view-only: no links, no hover lift that suggests a click. */
+.mobile-figure .motion{display:block;width:100%}
