@@ -1,0 +1,100 @@
+/* 全站共用比例，以 Services 為準（2026-12-22）
+   版心：內容寬 1048px；768–1199px 左右留 48px；手機左右留 20px
+   大標 72／手機 48，內文 14–15，小字 12–13；卡片圓角 28／手機 24
+   只管標題、卡片和間距；玻璃背景、logo 材質、導覽列、作品圖都不在這裡改 */
+:root{--col:1096px;--pad:1.5rem;--ink:#16201e;--sub:#40504d;--line:rgba(20,40,36,.11)}
+@media (max-width:1199px){:root{--pad:3rem}}
+@media (max-width:767px){:root{--pad:1.25rem}}
+html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+.hero{height:auto;min-height:100vh;min-height:100svh}
+.rule{position:fixed}
+.scroll-cue{display:none}
+
+/* 版心和標題區 */
+main.hero .hero-bottom{flex:none;width:100%;max-width:var(--col);margin:0 auto;padding:3.5rem var(--pad) 4rem;gap:3rem;align-items:center}
+main.hero .hero-bottom .lede{align-self:center;flex:0 1 auto;min-width:0;min-height:0;padding:0;display:block}
+html[data-page] .hero-bottom .logo3d{width:132px;margin:0 0 .8rem}
+/* 大字字母左邊自帶空隙，往左推回來，讓字、logo、按鈕落在同一條線 */
+html[data-page] .hero-bottom .lede__title{font-size:clamp(3rem,5.4vw,4.5rem);line-height:.95;letter-spacing:-.045em;margin-left:-.055em;max-width:none}
+.lede__zh{margin-top:.9rem;font-size:.9375rem;line-height:1.7;font-weight:400;color:#33413f}
+main.hero .lede .gbtn{margin-top:1.25rem;height:44px;min-width:0;padding:0 1.25rem;font-size:.8125rem}
+
+/* 卡片 */
+main.hero .hero-bottom .card{align-self:center;flex:none;height:auto;min-height:0;justify-content:flex-start;padding:1.35rem 1.5rem 1.5rem;border-radius:28px}
+.card__frost,.card__rim{border-radius:28px}.card::after{border-radius:27px}
+main.hero .card__head{padding-bottom:.75rem}
+main.hero .card__title{font-size:.875rem;line-height:1.45;letter-spacing:0;font-weight:500}
+.card__index{display:none}
+
+/* 首頁 */
+html:not([data-page]) main.hero{justify-content:flex-start}
+html:not([data-page]) main.hero .hero-bottom{margin:auto}
+html:not([data-page]) main.hero .lede__title{font-size:clamp(1.75rem,2.6vw,2.25rem);line-height:1.16;letter-spacing:-.035em;margin-left:-.065em}
+html:not([data-page]) main.hero .hero-bottom .card{width:340px}
+main.hero .tiles{gap:.75rem;margin-top:1rem}
+main.hero .tile{min-height:96px;padding:.8rem .9rem;border-radius:16px}
+.tile__no{font-size:.6875rem;line-height:1}
+main.hero .tile__name{font-size:.9375rem;font-weight:500;letter-spacing:-.01em;line-height:1.35}
+main.hero .tile__sub{font-size:.75rem;line-height:1.4;margin-top:.1rem}
+.tile__arrow{top:.7rem;right:.75rem;width:14px;height:14px}
+html:not([data-page]) main.hero .card__wave{margin-top:1.1rem;max-height:none}
+
+/* logo 傾斜時以左邊為軸，左緣才不會離開版心線 */
+@media (min-width:768px) and (pointer:fine){html:not([data-page]) .logo3d{transform-origin:0 50%}}
+
+/* Contact */
+html[data-page=contact] main.hero .hero-bottom .card{width:380px;padding-bottom:.6rem}
+.ct{position:relative;z-index:2}
+.ct a{display:grid;grid-template-columns:6rem 1fr 14px;align-items:center;min-height:61px;color:#000;text-decoration:none;pointer-events:auto;border-bottom:1px solid rgba(0,0,0,.1);transition:padding 300ms cubic-bezier(.2,.8,.2,1)}
+.ct a:last-child{border:0}.ct a:hover{padding-left:6px}
+.ct a:focus-visible{outline:2px solid rgba(0,0,0,.5);outline-offset:4px;border-radius:6px}
+.ct span{font-size:.8125rem;color:#53635f;font-weight:400}.ct b{font-size:.875rem;font-weight:500;min-width:0}
+.ct .icon{width:14px;height:14px;opacity:.55}
+
+/* Portfolio：標題在上、作品卡片用滿版心 */
+html[data-page=portfolio] main.hero .hero-bottom{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2.5rem}
+html[data-page=portfolio] main.hero .hero-bottom .lede{align-self:flex-start}
+@media (min-width:768px){html[data-page=portfolio] main.hero .hero-bottom{padding-top:calc(3.5rem + 24px)}}
+html[data-page=portfolio] main.hero .hero-bottom .card{width:100%;max-width:none;align-self:stretch;padding:1.5rem}
+html[data-page=portfolio] main.hero .card__head{align-items:center;min-height:64px;padding:0 0 1rem;border-bottom:0}
+html[data-page=portfolio] main.hero .card__body{margin-top:0;gap:0;position:static}
+html[data-page=portfolio] main.hero .category-nav{position:absolute;top:1.5rem;right:1.5rem;width:264px;margin:0;padding:3px}
+html[data-page=portfolio] main.hero .category-nav .category-link{min-height:40px;padding:0 10px;font-size:.8125rem;letter-spacing:0}
+main.hero .project-grid{gap:1rem}
+@media (min-width:900px){main.hero #brand-works.project-grid{grid-template-columns:repeat(4,minmax(0,1fr))}main.hero #brand-works .project-link{grid-column:auto}}
+main.hero .project-link{padding:.75rem;gap:.7rem;border-radius:18px}
+main.hero #brand-works .project-caption{align-items:flex-start;padding:0 0 .3rem}
+main.hero #brand-works .project-name{font-size:.9375rem;line-height:1.4;color:var(--ink)}
+main.hero #brand-works .project-description{font-size:.75rem;line-height:1.5;margin-top:.1rem;color:#53635f}
+main.hero #brand-works .project-arrow{font-size:.875rem;line-height:1.5;color:#53635f}
+
+/* Shop：位置由頁面程式算，這裡只收字級 */
+.cfg__title{font-size:clamp(2.4rem,4.2vw,3.5rem)}
+.open__name{font-size:clamp(1.5rem,2.3vw,1.875rem);font-weight:400;letter-spacing:-.01em}
+.open__price{font-size:clamp(1.25rem,1.8vw,1.5rem)}
+.cfg__label{font-size:.875rem}
+.rack__count{font-size:.8125rem}
+
+@media (max-width:899px) and (min-width:768px){main.hero .hero-bottom{gap:2rem}html:not([data-page]) main.hero .logo3d{width:min(44vw,360px)}html:not([data-page]) main.hero .hero-bottom .card{width:300px}html[data-page=contact] main.hero .hero-bottom .card{width:340px}}
+@media (max-width:767px){
+main.hero .hero-bottom{padding:3.5rem var(--pad) calc(1.75rem + env(safe-area-inset-bottom));gap:1.5rem;align-items:stretch}
+main.hero .hero-bottom .lede{align-self:stretch;width:100%}
+html[data-page] .hero-bottom .lede__title{font-size:3rem;line-height:.95}
+main.hero .hero-bottom .card,html:not([data-page]) main.hero .hero-bottom .card,html[data-page=contact] main.hero .hero-bottom .card{width:100%;border-radius:24px;padding:1.1rem 1.25rem 1.25rem}
+html[data-page=contact] main.hero .hero-bottom .card{padding-bottom:.4rem}
+.card__frost,.card__rim{border-radius:24px}.card::after{border-radius:23px}
+.nav{padding-left:1.25rem;padding-right:1.25rem}
+html:not([data-page]) main.hero .hero-bottom{gap:2rem;padding-top:1.5rem}
+html:not([data-page]) main.hero .logo3d{width:100%;margin-bottom:1rem}
+html:not([data-page]) main.hero .lede__title{font-size:1.75rem}
+main.hero .tile{min-height:92px}
+html:not([data-page]) main.hero .card__wave{max-height:36px}
+html[data-page=portfolio] main.hero .hero-bottom{gap:1.5rem}
+html[data-page=portfolio] main.hero .hero-bottom .card{padding:1.1rem .75rem .75rem}
+html[data-page=portfolio] main.hero .card__head{min-height:0;padding:0 .5rem .85rem}
+html[data-page=portfolio] main.hero .category-nav{position:relative;top:auto;right:auto;width:100%;margin:0 0 .75rem}
+html[data-page=portfolio] main.hero .category-nav .category-link{min-height:44px}
+main.hero .project-grid{gap:.75rem}
+html[data-page=contact] .ct a{min-height:54px}
+main.hero .project-link{padding:.5rem;gap:.55rem;border-radius:16px}
+}

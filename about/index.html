@@ -51,6 +51,9 @@ header{height:84px;display:flex;justify-content:space-between;align-items:center
 @media(max-width:350px){.brand{width:74px}nav{gap:8px;font-size:10px}}
 .footer a{display:inline-flex;align-items:center;gap:9px}.footer-arrow{display:block;width:16px;height:16px;flex:0 0 16px;transform:none}
 
+/* 斜體 f 的尾巴會超出文字框，手機位移時被裁掉：框往左撐開，文字位置不變 */
+.statement h2 em{padding-left:.4em;margin-left:-.37em;padding-bottom:.2em;margin-bottom:-.165em}
+
 /* Optical interaction v2 — one surface, real-time optical displacement and datums. */
 .type-wrap{transform:translate3d(var(--type-shift,0px),var(--type-rise,0px),0);will-change:transform}
 .art{transform:translate3d(var(--art-shift,0px),var(--art-rise,0px),0);will-change:transform}
