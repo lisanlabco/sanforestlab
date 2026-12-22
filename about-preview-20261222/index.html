@@ -454,16 +454,14 @@ html[data-page] .lede__title{margin-left:-.055em}
    unmodified shared stylesheet below; Services remains the layout reference. */
 html[data-page=about] main.hero .about-single{display:flex;flex:1 0 auto;flex-direction:column;justify-content:center;align-items:stretch;gap:0;padding-top:clamp(2rem,5vh,4rem);padding-bottom:clamp(2.5rem,6vh,4.25rem)}
 html[data-page=about] main.hero .about-single .lede{width:100%;max-width:none;min-width:0;min-height:0;align-self:stretch;padding:0;display:block}
-.san-stage{position:relative;isolation:isolate;width:100%;max-width:900px;container-type:inline-size;--lens-dx:0px;--lens-dy:0px;--lens-x:calc(78% + var(--lens-dx));--lens-y:calc(50% + var(--lens-dy));--lens-rx:12.5%;--lens-ry:44%;height:auto;aspect-ratio:100/43;margin:.8rem 0 1.4rem}
-.san-typeface{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;margin:0;padding:0;color:#202724;font-family:"Arial Black",Arial,Helvetica,sans-serif;font-size:46cqw;font-weight:900;line-height:.91;letter-spacing:-.075em;text-indent:-.044em;white-space:nowrap;pointer-events:none;user-select:none}
-.san-refraction{position:absolute;inset:0;pointer-events:none;clip-path:ellipse(var(--lens-rx) var(--lens-ry) at var(--lens-x) var(--lens-y))}
-.san-enlarged{transform-origin:var(--lens-x) var(--lens-y);transform:translate(.8cqw,-.55cqw) scale(1.16);color:#293330}
-.san-glass{position:absolute;pointer-events:none;left:calc(var(--lens-x) - var(--lens-rx));top:calc(var(--lens-y) - var(--lens-ry));width:calc(2 * var(--lens-rx));height:calc(2 * var(--lens-ry));border-radius:50%;border:1px solid rgba(255,255,255,.68);background:linear-gradient(138deg,rgba(255,255,255,.27) 0%,rgba(255,255,255,.08) 30%,rgba(255,255,255,.015) 60%,rgba(225,245,239,.075) 100%);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.84),inset -1px -1px 0 rgba(112,153,147,.24),inset 0 0 6px rgba(217,236,244,.18),0 6px 18px -9px rgba(30,55,51,.20);z-index:2}
-.san-glass::after{content:"";position:absolute;inset:1px;border-radius:inherit;box-shadow:inset 1px 0 0 rgba(216,181,231,.20),inset -1px 0 0 rgba(160,218,211,.20);pointer-events:none}
-@supports ((-webkit-mask-image:radial-gradient(ellipse,#000,transparent)) or (mask-image:radial-gradient(ellipse,#000,transparent))){
- .san-base{-webkit-mask-image:radial-gradient(ellipse var(--lens-rx) var(--lens-ry) at var(--lens-x) var(--lens-y),transparent 99.7%,#000 100%);mask-image:radial-gradient(ellipse var(--lens-rx) var(--lens-ry) at var(--lens-x) var(--lens-y),transparent 99.7%,#000 100%)}
-}
-@supports not ((-webkit-mask-image:radial-gradient(ellipse,#000,transparent)) or (mask-image:radial-gradient(ellipse,#000,transparent))){.san-refraction{display:none}}
+/* The SVG has 12 units of left breathing room, offset back to the copy line.
+   Its explicit mask region is wider than the entire artwork, not the text box. */
+.san-stage{position:relative;isolation:isolate;width:100%;max-width:900px;height:auto;aspect-ratio:100/43;margin:.8rem 0 1.4rem}
+.san-typeface{position:absolute;inset:0;margin:0;padding:0;line-height:0;pointer-events:none;user-select:none}
+.san-vector{position:absolute;inset:0 auto 0 -1.2%;width:101.2%;height:100%;display:block;overflow:visible;pointer-events:none}
+.san-base{fill:#202724}
+.san-enlarged{fill:#293330}
+.san-glass{pointer-events:none}
 .san-copy{font-size:.9375rem;line-height:1.8;font-weight:400;color:#33413f;max-width:100%}
 .san-copy p{margin:0;font-weight:400}
 .san-copy p+p{margin-top:.35rem}
@@ -472,15 +470,13 @@ html[data-page=about] main.hero .about-single .lede{width:100%;max-width:none;mi
 html[data-page=about] main.hero .san-actions .gbtn{margin:0;min-width:0;height:44px;padding:0 1.15rem;font-size:.8125rem;white-space:nowrap}
 @media(max-width:767px){
  html[data-page=about] main.hero .about-single{padding-top:2rem;padding-bottom:calc(2.75rem + env(safe-area-inset-bottom));justify-content:center}
- .san-stage{margin:1.15rem 0 1.3rem;aspect-ratio:100/48;--lens-rx:13%;--lens-ry:40%}
- .san-typeface{font-size:45cqw}
+ .san-stage{margin:1.15rem 0 1.3rem;aspect-ratio:100/48}
  .san-copy span{white-space:nowrap}
  .san-actions{gap:.5rem;margin-top:1.2rem}
  html[data-page=about] main.hero .san-actions .gbtn{padding:0 .9rem}
 }
 @media(max-width:350px){.san-copy{font-size:.875rem}.san-actions{gap:.4rem}}
 @media(max-height:680px) and (min-width:768px){.san-stage{max-width:min(740px,100%)}html[data-page=about] main.hero .about-single{padding-top:1.25rem;padding-bottom:1.8rem}}
-@media (prefers-reduced-motion:reduce){.san-stage{--lens-dx:0px!important;--lens-dy:0px!important}}
 
 </style>
 <link rel="stylesheet" href="../assets/scale.css">
@@ -575,9 +571,60 @@ html[data-page=about] main.hero .san-actions .gbtn{margin:0;min-width:0;height:4
         <svg class="lg-hi" viewBox="0 0 2222 263" preserveAspectRatio="none" aria-hidden="true"><image href="../assets/inline/2d8c65c7b933.png" width="2222" height="263" filter="url(#logo-bevel)"/></svg>
       </div>
       <div class="san-stage" id="san-stage">
-        <h1 class="san-typeface san-base" aria-label="SAN">SAN</h1>
-        <div class="san-refraction" aria-hidden="true"><div class="san-typeface san-enlarged">SAN</div></div>
-        <div class="san-glass" aria-hidden="true"></div>
+        <h1 class="san-typeface" aria-label="SAN">
+          <svg class="san-vector" viewBox="-12 0 1012 430" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- The exact same glyph geometry serves the base and refraction. -->
+              <g id="san-outlines">
+                <path d="M275.596 282.809Q275.596 329.303 241.118 353.897Q206.641 378.492 139.932 378.492Q79.062 378.492 44.473 356.93Q9.883 335.367 0 291.568L64.014 281.012Q70.527 306.168 89.395 317.511Q108.262 328.854 141.729 328.854Q211.133 328.854 211.133 286.627Q211.133 273.15 203.159 264.391Q195.186 255.631 180.698 249.791Q166.211 243.951 125.107 235.641Q89.619 227.33 75.693 222.276Q61.768 217.223 50.537 210.372Q39.307 203.521 31.445 193.863Q23.584 184.205 19.204 171.178Q14.824 158.15 14.824 141.305Q14.824 98.404 47.056 75.606Q79.287 52.809 140.83 52.809Q199.678 52.809 229.214 71.227Q258.75 89.645 267.285 132.096L203.047 140.855Q198.105 120.416 182.944 110.084Q167.783 99.752 139.482 99.752Q79.287 99.752 79.287 137.486Q79.287 149.84 85.688 157.701Q92.09 165.562 104.668 171.065Q117.246 176.568 155.654 184.879Q201.25 194.537 220.903 202.735Q240.557 210.934 252.012 221.827Q263.467 232.721 269.531 247.882Q275.596 263.043 275.596 282.809Z"/>
+                <path d="M507.027 374 478.951 293.141H358.336L330.26 374H264L379.449 57.525H457.613L572.613 374ZM418.531 106.266 417.184 111.207Q414.938 119.293 411.793 129.625Q408.648 139.957 373.16 243.277H464.127L432.906 152.311L423.248 121.764Z"/>
+                <path d="M772.715 374 634.805 130.299Q638.848 165.787 638.848 187.35V374H580V57.525H655.693L795.625 303.248Q791.582 269.332 791.582 241.48V57.525H850.43V374Z"/>
+              </g>
+              <!-- The entire pane (cutout, clip, depth, rim) uses this one moving rect. -->
+              <rect id="san-lens-shape" x="620" y="-7" width="385" height="444" rx="34" transform="rotate(-5 812.5 215)"/>
+              <mask id="san-base-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-80" y="-90" width="1200" height="610" style="mask-type:luminance">
+                <rect x="-80" y="-90" width="1200" height="610" fill="white"/>
+                <use href="#san-lens-shape" fill="black"/>
+              </mask>
+              <clipPath id="san-lens-clip" clipPathUnits="userSpaceOnUse">
+                <use href="#san-lens-shape"/>
+              </clipPath>
+              <linearGradient id="san-pane" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".20"/>
+                <stop offset=".32" stop-color="#fff" stop-opacity=".045"/>
+                <stop offset=".68" stop-color="#fff" stop-opacity=".018"/>
+                <stop offset="1" stop-color="#d7eeeb" stop-opacity=".085"/>
+              </linearGradient>
+              <linearGradient id="san-edge" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".97"/>
+                <stop offset=".33" stop-color="#fff" stop-opacity=".80"/>
+                <stop offset=".60" stop-color="#d7e4df" stop-opacity=".53"/>
+                <stop offset="1" stop-color="#97b4ac" stop-opacity=".40"/>
+              </linearGradient>
+              <linearGradient id="san-inner" x1="0" y1=".05" x2="1" y2=".95">
+                <stop offset="0" stop-color="#fff" stop-opacity=".7"/>
+                <stop offset=".26" stop-color="#eadce9" stop-opacity=".13"/>
+                <stop offset=".65" stop-color="#fff" stop-opacity=".08"/>
+                <stop offset="1" stop-color="#acd3cb" stop-opacity=".36"/>
+              </linearGradient>
+              <filter id="san-depth-shadow" x="-25%" y="-25%" width="150%" height="160%" color-interpolation-filters="sRGB">
+                <feDropShadow dx="1.5" dy="5" stdDeviation="7" flood-color="#23423c" flood-opacity=".14"/>
+              </filter>
+            </defs>
+            <use class="san-base" href="#san-outlines" mask="url(#san-base-mask)"/>
+            <g class="san-glass">
+              <use href="#san-lens-shape" fill="#e3f0ed" fill-opacity=".065" stroke="#a3bcb4" stroke-opacity=".24" stroke-width="2.2" transform="translate(1.4 3)" filter="url(#san-depth-shadow)"/>
+            </g>
+            <g class="san-refraction" clip-path="url(#san-lens-clip)">
+              <use class="san-enlarged" id="san-enlarged" href="#san-outlines" transform="translate(788 209) scale(1.16) translate(-780 -215)"/>
+            </g>
+            <g class="san-glass">
+              <use href="#san-lens-shape" fill="url(#san-pane)"/>
+              <use href="#san-lens-shape" fill="none" stroke="url(#san-inner)" stroke-width="5" clip-path="url(#san-lens-clip)"/>
+              <use href="#san-lens-shape" fill="none" stroke="url(#san-edge)" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+            </g>
+          </svg>
+        </h1>
       </div>
       <div class="san-copy">
         <p><span>我是 SAN，做品牌識別、</span><wbr><span>平面設計和網站。</span></p>
@@ -994,22 +1041,31 @@ html[data-page=about] main.hero .san-actions .gbtn{margin:0;min-width:0;height:4
 <script>
 (function(){
   var stage=document.getElementById('san-stage');
-  if(!stage)return;
+  var shape=document.getElementById('san-lens-shape'),enlarged=document.getElementById('san-enlarged');
+  if(!stage||!shape||!enlarged)return;
   var motion=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(pointer:fine)');
   var x=0,y=0,tx=0,ty=0,scrollY=0,impulse=0,raf=0;
   function clamp(n,lo,hi){return Math.min(hi,Math.max(lo,n))}
+  // All movement uses SVG units, independent of viewport, font or device DPR.
+  // The +/-24 x +/-19 y envelope keeps the right N stem and its enlarged
+  // top/bottom corners inside the straight edges of the rounded rectangle.
+  function render(){
+    var dx=clamp(x,-24,24),dy=clamp(y,-19,19);
+    shape.setAttribute('transform','translate('+dx.toFixed(3)+' '+dy.toFixed(3)+') rotate(-5 812.5 215)');
+    var cx=780+dx,cy=215+dy;
+    enlarged.setAttribute('transform','translate('+(cx+8).toFixed(3)+' '+(cy-6).toFixed(3)+') scale(1.16) translate('+(-cx).toFixed(3)+' '+(-cy).toFixed(3)+')');
+  }
   function reset(){
     if(raf)cancelAnimationFrame(raf);raf=0;x=0;y=0;tx=0;ty=0;scrollY=0;impulse=0;
-    stage.style.setProperty('--lens-dx','0px');stage.style.setProperty('--lens-dy','0px');
+    render();
   }
   function tick(){
     raf=0;
     if(motion.matches){reset();return}
-    var w=stage.clientWidth, h=stage.clientHeight;
-    var targetX=tx*Math.min(22,w*.024),targetY=ty*Math.min(13,h*.034)+scrollY+impulse;
+    var targetX=tx*24,targetY=clamp(ty*17+scrollY+impulse,-19,19);
     x+=(targetX-x)*.055;y+=(targetY-y)*.055;
     impulse*=.965;
-    stage.style.setProperty('--lens-dx',x.toFixed(2)+'px');stage.style.setProperty('--lens-dy',clamp(y,-h*.048,h*.048).toFixed(2)+'px');
+    render();
     if(Math.abs(targetX-x)+Math.abs(targetY-y)+Math.abs(impulse)>.12)raf=requestAnimationFrame(tick);
   }
   function queue(){if(!motion.matches&&!raf)raf=requestAnimationFrame(tick)}
