@@ -203,6 +203,8 @@ main{width:min(100%,880px);margin-inline:auto;isolation:isolate;background:linea
 .staff-cover h1 span:first-child{transform:translateX(-.09em)}
 .staff-cover h1 span:nth-child(2){transform:translateX(-.09em)}
 .staff-cover .cover-detail figcaption{transform:translateX(-.07em)}
+/* Larger desktop type needs proportionally less overhang. */
+@media(min-width:660px){.staff-cover h1 span:first-child,.staff-cover h1 span:nth-child(2){transform:translateX(-.06em)}}
 /* Mobile: photo and role card both fill the column, so the page is balanced left and right. */
 @media(max-width:659px){.staff-cover .photo,.staff-cover .cover-detail{width:100%;max-width:none;margin:0}}
 
