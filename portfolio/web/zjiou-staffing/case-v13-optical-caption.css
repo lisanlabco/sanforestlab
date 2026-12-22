@@ -199,7 +199,7 @@ main{width:min(100%,880px);margin-inline:auto;isolation:isolate;background:linea
 
 /* Optical margin alignment: tuned by visual weight, not outermost ink. Diagonal strokes (人, 交) and round C hang past the edge; 日 only cancels its side bearing. */
 .staff-brandline span:first-child{transform:translateX(-.05em)}
-.staff-brandline span:last-child{transform:translateX(-.15em)}
+.staff-brandline span:last-child{transform:translateX(-.08em)}
 .staff-cover h1 span:first-child{transform:translateX(-.09em)}
 .staff-cover h1 span:nth-child(2){transform:translateX(-.09em)}
 .staff-cover .cover-detail figcaption{transform:translateX(-.07em)}
