@@ -94,7 +94,7 @@ a:focus-visible{outline-offset:4px;outline-width:2px}
 .connection-art>img{width:100%;height:auto;mix-blend-mode:multiply}
 .ripple-trigger{position:absolute;left:50%;top:37%;transform:translate(-50%,-50%);width:clamp(44px,14%,100px);aspect-ratio:1;display:grid;place-items:center;background:transparent;border:0;border-radius:50%;cursor:pointer;color:#d9611a;touch-action:manipulation}
 .ripple-trigger span{position:absolute;inset:5%;border:1px solid #d9611a70;border-radius:50%;opacity:0;transition:opacity .2s}
-.ripple-trigger:hover span,.ripple-trigger:focus-visible span{opacity:1}
+.ripple-trigger:focus-visible span{opacity:1}
 .ripple-trigger:focus-visible{outline:2px solid #d9611a;outline-offset:3px}
 .ripple-trigger::before,.ripple-trigger::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #d9611aa8;box-shadow:0 0 0 3px #ffffff85,inset 0 0 16px #ffffffa0;opacity:0;pointer-events:none}
 .ripple-trigger.is-rippling::before{animation:staff-wave 1.12s cubic-bezier(.2,.65,.34,1) both}
@@ -203,7 +203,8 @@ main{width:min(100%,880px);margin-inline:auto;isolation:isolate;background:linea
 .staff-cover h1 span:first-child{transform:translateX(-.035em)}
 /* 交 is the reference: 人 (larger) is centred on the vertical axis of 交. (.73em*(.5 - .035)) - .5em */
 .staff-cover h1 span:nth-child(2){transform:translateX(-.16em)}
-.staff-cover .cover-detail figcaption{transform:translateX(-.07em)}
+/* 派 sits on the same centre axis as C and 日. */
+.staff-cover .cover-detail figcaption{transform:translateX(0.075em)}
 /* Mobile: photo and role card both fill the column, so the page is balanced left and right. */
 @media(max-width:659px){.staff-cover .photo,.staff-cover .cover-detail{width:100%;max-width:none;margin:0}}
 
