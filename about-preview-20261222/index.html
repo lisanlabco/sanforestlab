@@ -444,26 +444,14 @@ html[data-page] .lede__title{margin-left:-.055em}
 
 /* About preview only: same 1048px interior and Services typography.
    At narrower widths the artwork goes below the introduction, with the
-   letter/photo toggle staying at the same location and a 44px target. */
+   artwork staying in the same Services-aligned interior. */
 html[data-page=about] .hero-bottom{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:1.5rem;padding-bottom:1.25rem}
 html[data-page=about] .hero-bottom .lede{min-width:0;max-width:none}
 html[data-page=about] .hero-bottom .about-art{width:100%;max-width:none;min-width:0;align-self:center;padding:1.1rem 1.25rem 1.25rem}
 .art-inner{position:relative;z-index:2;min-width:0;container-type:inline-size}
 .art-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:0;isolation:isolate}
-.art-letter{min-width:0;height:43cqw;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#233a36;font-family:Arial Black,Arial,Helvetica,sans-serif;font-size:42cqw;font-weight:900;line-height:1;letter-spacing:-.075em;background-size:cover;background-position:center;-webkit-text-stroke:0;user-select:none;transition:background-position .45s cubic-bezier(.2,.8,.2,1)}
-.art-s{background-image:linear-gradient(#18282a25,#18282a25),url('../camp/img/ov-02.jpg');background-position:50% 46%}
-.art-a{background-image:linear-gradient(#18282a20,#18282a20),url('../camp/img/b5-01.jpg');background-position:48% 51%}
-.art-n{background-image:linear-gradient(#18282a22,#18282a22),url('../camp/img/b2-15.jpg');background-position:50% 46%}
-@supports ((background-clip:text) or (-webkit-background-clip:text)){
- .art-stage:not(.photos-open) .art-letter{color:transparent;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-}
-.art-stage.photos-open{gap:5px}
-.art-stage.photos-open .art-letter{color:transparent;border-radius:10px;-webkit-text-fill-color:transparent;background-clip:border-box;-webkit-background-clip:border-box;background-position:center}
-.art-bottom{border-top:1px solid rgba(20,40,36,.11);display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-top:.6rem;margin-top:.65rem}
-.art-bottom p{color:#33413f;font-size:.8125rem;line-height:1.6;font-weight:400}
-.art-toggle.gbtn,.approach .gbtn{margin:0;min-width:0;height:44px;padding:0 .9rem;font-size:.8125rem}
-.art-toggle.gbtn{flex:none}
-.art-toggle[aria-pressed=true] .art-toggle-icon{transform:rotate(45deg)}
+.art-letter{min-width:0;height:46cqw;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#222725;font-family:Arial Black,Arial,Helvetica,sans-serif;font-size:42cqw;font-weight:900;line-height:1;letter-spacing:-.075em;user-select:none}
+.approach .gbtn{margin:0;min-width:0;height:44px;padding:0 .9rem;font-size:.8125rem}
 .about-details .approach{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;align-items:start}
 .about-details p{text-wrap:pretty;max-width:34em}
 .practice-list{margin:1.5rem 0;list-style:none;padding:0}
@@ -472,7 +460,6 @@ html[data-page=about] .hero-bottom .about-art{width:100%;max-width:none;min-widt
 .practice-list span{color:#53635f;font-size:.8125rem}
 @media (min-width:768px){html[data-page=about] .hero-bottom{padding-bottom:2rem}html[data-page=about] .hero-bottom .about-art{padding:1.35rem 1.5rem 1.5rem}.about-details .approach{grid-template-columns:minmax(0,.84fr) minmax(0,1fr);gap:2.5rem}}
 @media (min-width:960px){html[data-page=about] .hero-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:3rem;padding-bottom:3rem}}
-@media (prefers-reduced-motion:reduce){.art-letter,.art-toggle-icon{transition:none}}
 
 </style>
 </head>
@@ -573,22 +560,15 @@ html[data-page=about] .hero-bottom .about-art{width:100%;max-width:none;min-widt
       </a>
     </div>
 
-    <section class="card group about-art" data-glass-card aria-label="SAN 影像字形">
+    <section class="card group about-art" data-glass-card aria-label="SAN 字形">
       <div id="dup-video-container"><canvas id="dup-image"></canvas></div>
       <div class="card__frost" aria-hidden="true"></div>
       <div class="card__rim" aria-hidden="true"></div><div class="card__glare" aria-hidden="true"></div>
       <div class="art-inner">
-        <div class="art-stage" id="art-stage" role="img" aria-label="SAN，由街景、汽車與貓的三張攝影作品構成">
-          <div class="art-letter art-s" aria-hidden="true">S</div>
-          <div class="art-letter art-a" aria-hidden="true">A</div>
-          <div class="art-letter art-n" aria-hidden="true">N</div>
-        </div>
-        <div class="art-bottom">
-          <p>街景、路上、日常。</p>
-          <button class="gbtn art-toggle" type="button" aria-controls="art-stage" aria-pressed="false">
-            <span class="gbtn__label">查看照片</span>
-            <svg class="icon art-toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>
-          </button>
+        <div class="art-stage" id="art-stage" role="img" aria-label="SAN">
+          <div class="art-letter" aria-hidden="true">S</div>
+          <div class="art-letter" aria-hidden="true">A</div>
+          <div class="art-letter" aria-hidden="true">N</div>
         </div>
       </div>
     </section>
@@ -1056,18 +1036,6 @@ html[data-page=about] .hero-bottom .about-art{width:100%;max-width:none;min-widt
     var u=link();
     if(navigator.share&&window.matchMedia&&matchMedia('(pointer:coarse)').matches){navigator.share({title:document.title,url:u}).catch(function(){});return}
     copy(u).then(function(){b.classList.add('is-copied');clearTimeout(t);t=setTimeout(function(){b.classList.remove('is-copied')},1800)});
-  });
-})();
-</script>
-<script>
-(function(){
-  var btn=document.querySelector('.art-toggle'), stage=document.getElementById('art-stage');
-  btn.addEventListener('click',function(){
-    var open=btn.getAttribute('aria-pressed')!=='true';
-    btn.setAttribute('aria-pressed',String(open));
-    stage.classList.toggle('photos-open',open);
-    stage.setAttribute('aria-label',open?'街景、汽車與貓的三張攝影作品':'SAN，由街景、汽車與貓的三張攝影作品構成');
-    btn.querySelector('.gbtn__label').textContent=open?'返回字形':'查看照片';
   });
 })();
 </script>
