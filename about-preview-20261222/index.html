@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>About · sanforestlab</title>
-<meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="SAN — 品牌識別、平面設計與數位體驗。">
-<meta property="og:title" content="About · sanforestlab"><meta property="og:description" content="品牌識別、平面設計與數位體驗。"><meta property="og:type" content="website">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="SAN — 品牌識別、平面設計和網站。">
+<meta property="og:title" content="About · sanforestlab"><meta property="og:description" content="品牌識別、平面設計和網站。"><meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" />
-<link rel="preload" as="image" href="../assets/inline/2d8c65c7b933.png" fetchpriority="high" />
+<link rel="preload" as="image" href="../assets/inline/2d8c65c7b933.png" />
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#e6e8e3;color:#000;overflow-x:hidden;font-family:'Helvetica Neue',Inter,Helvetica,Arial,'Noto Sans TC','PingFang TC',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -441,27 +441,49 @@ html[data-page] .hero-bottom .card{width:100%;border-radius:24px;padding:1.1rem 
 @media (min-width:768px) and (max-width:1199px){.hero-bottom,.sv{padding-left:3rem;padding-right:3rem}}
 /* 大標字母左邊的空隙補回來，和 logo、按鈕同一條線 */
 html[data-page] .lede__title{margin-left:-.055em}
-
-/* About preview only: same 1048px interior and Services typography.
-   At narrower widths the artwork goes below the introduction, with the
-   artwork staying in the same Services-aligned interior. */
-html[data-page=about] .hero-bottom{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:1.5rem;padding-bottom:1.25rem}
-html[data-page=about] .hero-bottom .lede{min-width:0;max-width:none}
-html[data-page=about] .hero-bottom .about-art{width:100%;max-width:none;min-width:0;align-self:center;padding:1.1rem 1.25rem 1.25rem}
-.art-inner{position:relative;z-index:2;min-width:0;container-type:inline-size}
-.art-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:0;isolation:isolate}
-.art-letter{min-width:0;height:46cqw;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#222725;font-family:Arial Black,Arial,Helvetica,sans-serif;font-size:42cqw;font-weight:900;line-height:1;letter-spacing:-.075em;user-select:none}
-.approach .gbtn{margin:0;min-width:0;height:44px;padding:0 .9rem;font-size:.8125rem}
-.about-details .approach{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;align-items:start}
-.about-details p{text-wrap:pretty;max-width:34em}
-.practice-list{margin:1.5rem 0;list-style:none;padding:0}
-.practice-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;padding:.72rem 0;font-size:.875rem;line-height:1.5;border-top:1px solid rgba(20,40,36,.13)}
-.practice-list li:last-child{border-bottom:1px solid rgba(20,40,36,.13)}
-.practice-list span{color:#53635f;font-size:.8125rem}
-@media (min-width:768px){html[data-page=about] .hero-bottom{padding-bottom:2rem}html[data-page=about] .hero-bottom .about-art{padding:1.35rem 1.5rem 1.5rem}.about-details .approach{grid-template-columns:minmax(0,.84fr) minmax(0,1fr);gap:2.5rem}}
-@media (min-width:960px){html[data-page=about] .hero-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:3rem;padding-bottom:3rem}}
+</style>
+<style>
+/* First-paint scheduling: preserve the exact existing poster, then hand over to live glass. */
+#bg-canvas{background:#fafbfd url("../assets/inline/50f90541e88b.jpg") center / cover no-repeat}
+@media(orientation:portrait){#bg-canvas{background-size:125% auto;background-position:center calc(30svh - 35.15625vw)}}
+/* First-screen content is never hidden for an entrance transition. */
+.lede__title,.gbtn,.card,.logo3d{animation:none}
+</style>
+<style>
+/* About only: one-screen typography. Scale tokens are supplied by the
+   unmodified shared stylesheet below; Services remains the layout reference. */
+html[data-page=about] main.hero .about-single{display:flex;flex:1 0 auto;flex-direction:column;justify-content:center;align-items:stretch;gap:0;padding-top:clamp(2rem,5vh,4rem);padding-bottom:clamp(2.5rem,6vh,4.25rem)}
+html[data-page=about] main.hero .about-single .lede{width:100%;max-width:none;min-width:0;min-height:0;align-self:stretch;padding:0;display:block}
+.san-stage{position:relative;isolation:isolate;width:100%;max-width:900px;container-type:inline-size;--lens-dx:0px;--lens-dy:0px;--lens-x:calc(78% + var(--lens-dx));--lens-y:calc(50% + var(--lens-dy));--lens-rx:12.5%;--lens-ry:44%;height:auto;aspect-ratio:100/43;margin:.8rem 0 1.4rem}
+.san-typeface{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;margin:0;padding:0;color:#202724;font-family:"Arial Black",Arial,Helvetica,sans-serif;font-size:46cqw;font-weight:900;line-height:.91;letter-spacing:-.075em;text-indent:-.044em;white-space:nowrap;pointer-events:none;user-select:none}
+.san-refraction{position:absolute;inset:0;pointer-events:none;clip-path:ellipse(var(--lens-rx) var(--lens-ry) at var(--lens-x) var(--lens-y))}
+.san-enlarged{transform-origin:var(--lens-x) var(--lens-y);transform:translate(.8cqw,-.55cqw) scale(1.16);color:#293330}
+.san-glass{position:absolute;pointer-events:none;left:calc(var(--lens-x) - var(--lens-rx));top:calc(var(--lens-y) - var(--lens-ry));width:calc(2 * var(--lens-rx));height:calc(2 * var(--lens-ry));border-radius:50%;border:1px solid rgba(255,255,255,.68);background:linear-gradient(138deg,rgba(255,255,255,.27) 0%,rgba(255,255,255,.08) 30%,rgba(255,255,255,.015) 60%,rgba(225,245,239,.075) 100%);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.84),inset -1px -1px 0 rgba(112,153,147,.24),inset 0 0 6px rgba(217,236,244,.18),0 6px 18px -9px rgba(30,55,51,.20);z-index:2}
+.san-glass::after{content:"";position:absolute;inset:1px;border-radius:inherit;box-shadow:inset 1px 0 0 rgba(216,181,231,.20),inset -1px 0 0 rgba(160,218,211,.20);pointer-events:none}
+@supports ((-webkit-mask-image:radial-gradient(ellipse,#000,transparent)) or (mask-image:radial-gradient(ellipse,#000,transparent))){
+ .san-base{-webkit-mask-image:radial-gradient(ellipse var(--lens-rx) var(--lens-ry) at var(--lens-x) var(--lens-y),transparent 99.7%,#000 100%);mask-image:radial-gradient(ellipse var(--lens-rx) var(--lens-ry) at var(--lens-x) var(--lens-y),transparent 99.7%,#000 100%)}
+}
+@supports not ((-webkit-mask-image:radial-gradient(ellipse,#000,transparent)) or (mask-image:radial-gradient(ellipse,#000,transparent))){.san-refraction{display:none}}
+.san-copy{font-size:.9375rem;line-height:1.8;font-weight:400;color:#33413f;max-width:100%}
+.san-copy p{margin:0;font-weight:400}
+.san-copy p+p{margin-top:.35rem}
+.san-copy span{white-space:nowrap}
+.san-actions{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin-top:1.35rem}
+html[data-page=about] main.hero .san-actions .gbtn{margin:0;min-width:0;height:44px;padding:0 1.15rem;font-size:.8125rem;white-space:nowrap}
+@media(max-width:767px){
+ html[data-page=about] main.hero .about-single{padding-top:2rem;padding-bottom:calc(2.75rem + env(safe-area-inset-bottom));justify-content:center}
+ .san-stage{margin:1.15rem 0 1.3rem;aspect-ratio:100/48;--lens-rx:13%;--lens-ry:40%}
+ .san-typeface{font-size:45cqw}
+ .san-copy span{white-space:nowrap}
+ .san-actions{gap:.5rem;margin-top:1.2rem}
+ html[data-page=about] main.hero .san-actions .gbtn{padding:0 .9rem}
+}
+@media(max-width:350px){.san-copy{font-size:.875rem}.san-actions{gap:.4rem}}
+@media(max-height:680px) and (min-width:768px){.san-stage{max-width:min(740px,100%)}html[data-page=about] main.hero .about-single{padding-top:1.25rem;padding-bottom:1.8rem}}
+@media (prefers-reduced-motion:reduce){.san-stage{--lens-dx:0px!important;--lens-dy:0px!important}}
 
 </style>
+<link rel="stylesheet" href="../assets/scale.css">
 </head>
 <body>
 <!-- Background video: replace bg-glass.mp4 with another file to change it -->
@@ -544,7 +566,7 @@ html[data-page=about] .hero-bottom .about-art{width:100%;max-width:none;min-widt
     <div class="nav__right"><button class="share" id="share-btn" type="button" aria-label="Share this page"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg><span class="share__toast" role="status" aria-live="polite">Link copied</span></button><a class="nav__item" href="../contact/?v=1216e"><span class="nav__dot"></span><span class="nav__label">Contact</span></a></div>
   </nav>
 
-  <div class="hero-bottom">
+  <div class="hero-bottom about-single">
     <div class="lede">
       <div class="logo3d" role="img" aria-label="sanforestlab">
         <div class="lg-shadow" aria-hidden="true"><div class="lg"></div></div>
@@ -552,46 +574,28 @@ html[data-page=about] .hero-bottom .about-art{width:100%;max-width:none;min-widt
         <div class="lg lg-glass" aria-hidden="true"></div>
         <svg class="lg-hi" viewBox="0 0 2222 263" preserveAspectRatio="none" aria-hidden="true"><image href="../assets/inline/2d8c65c7b933.png" width="2222" height="263" filter="url(#logo-bevel)"/></svg>
       </div>
-      <h1 class="lede__title">About</h1>
-      <p class="lede__zh">我是 SAN，做品牌識別、平面設計和網站。</p>
-      <a class="gbtn" href="../portfolio/?v=1216e">
-        <span class="gbtn__label">看作品</span>
-        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-    </div>
-
-    <section class="card group about-art" data-glass-card aria-label="SAN 字形">
-      <div id="dup-video-container"><canvas id="dup-image"></canvas></div>
-      <div class="card__frost" aria-hidden="true"></div>
-      <div class="card__rim" aria-hidden="true"></div><div class="card__glare" aria-hidden="true"></div>
-      <div class="art-inner">
-        <div class="art-stage" id="art-stage" role="img" aria-label="SAN">
-          <div class="art-letter" aria-hidden="true">S</div>
-          <div class="art-letter" aria-hidden="true">A</div>
-          <div class="art-letter" aria-hidden="true">N</div>
-        </div>
+      <div class="san-stage" id="san-stage">
+        <h1 class="san-typeface san-base" aria-label="SAN">SAN</h1>
+        <div class="san-refraction" aria-hidden="true"><div class="san-typeface san-enlarged">SAN</div></div>
+        <div class="san-glass" aria-hidden="true"></div>
       </div>
-    </section>
+      <div class="san-copy">
+        <p><span>我是 SAN，做品牌識別、</span><wbr><span>平面設計和網站。</span></p>
+        <p><span>喜歡觀察生活裡的細節，</span><wbr><span>再用設計把想法說清楚。</span></p>
+      </div>
+      <div class="san-actions">
+        <a class="gbtn" href="../portfolio/?v=1216e">
+          <span class="gbtn__label">看作品</span>
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a class="gbtn" href="../contact/?v=1216e">
+          <span class="gbtn__label">聊聊你的想法</span>
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
   </div>
 </main>
-<section class="sv about-details" aria-labelledby="approach-title">
-  <div class="sheet approach">
-    <h2 id="approach-title">A way of seeing.</h2>
-    <div>
-      <p>從文字、比例、材質到互動，我喜歡觀察生活裡的細節，再用設計把想法說清楚。</p>
-      <ul class="practice-list" aria-label="設計領域">
-        <li>Brand identity<span>品牌識別</span></li>
-        <li>Graphic design<span>平面設計</span></li>
-        <li>Digital experience<span>數位體驗</span></li>
-      </ul>
-      <a class="gbtn" href="../contact/?v=1216e">
-        <span class="gbtn__label">聊聊你的想法</span>
-        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-    </div>
-  </div>
-  <footer class="foot">© sanforestlab</footer>
-</section>
 <div class="menu" id="menu">
   <div class="menu__backdrop" id="menu-backdrop"></div>
   <div class="menu__panel">
@@ -617,13 +621,9 @@ html[data-page=about] .hero-bottom .about-art{width:100%;max-width:none;min-widt
 
 <script>
 (function(){
-  var card=document.querySelector('[data-glass-card]');
   var video=document.getElementById('bg-video');
   var bg=document.getElementById('bg-canvas');
   var bctx=bg.getContext('2d');
-  var cont=document.getElementById('dup-video-container');
-  var cv=document.getElementById('dup-image');
-  var ctx=cv.getContext('2d');
   // 手機用較小的影片；畫布跟著螢幕解析度（最多2倍），手機上才不會糊
   var small=Math.min(screen.width,screen.height)<768;
   if(small&&video.getAttribute('data-mobile-src')){video.setAttribute('src',video.getAttribute('data-mobile-src'));video.load()}
@@ -638,7 +638,7 @@ html[data-page=about] .hero-bottom .about-art{width:100%;max-width:none;min-widt
   var useVideo=false,videoReady=false;
   var logo=document.querySelector('.logo3d');
   // 影片載入前先放影片第一格，不再畫舊的綠色霧
-  var poster=new Image();poster.onload=function(){if(still)paint(0)};poster.src='../assets/inline/50f90541e88b.jpg';
+  var poster=new Image();poster.fetchPriority='low';poster.onload=function(){if(still)paint(0)};poster.src='../assets/inline/50f90541e88b.jpg';
   var px=null,py=null,ang=0;
   window.addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;
     var vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
@@ -711,7 +711,7 @@ html[data-page=about] .hero-bottom .about-art{width:100%;max-width:none;min-widt
   }
   // 程式畫的雙層彩虹玻璃（不靠影片，依螢幕解析度即時算，所以不會糊）
   var glc=document.createElement('canvas'),gl=null,glU={};
-  (function(){try{
+  function initGL(){try{
     try{gl=glc.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true,premultipliedAlpha:false})}catch(e){gl=null}
     if(!gl)return;
     var vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
@@ -795,9 +795,10 @@ html[data-page=about] .hero-bottom .about-art{width:100%;max-width:none;min-widt
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     var loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
     ['uRes','uT','uC','uU','uP','uM','uR','uD','uG'].forEach(function(n){glU[n]=gl.getUniformLocation(pr,n)});
-  }catch(e){gl=null}})();
+  }catch(e){gl=null}
   // WebGL 畫布直接顯示（手機和電腦都是），不再每格複製到另一張畫布
   if(gl){glc.style.cssText='position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block';bg.parentNode.insertBefore(glc,bg);bg.style.display='none';GL_DIRECT=true}
+  }
   var lensT=0,lensS=0,lmx=0,lmy=0;
   function drawGL(t,w,h){
     if(glc.width!==w||glc.height!==h){glc.width=w;glc.height=h;gl.viewport(0,0,w,h)}
@@ -933,66 +934,17 @@ html[data-page=about] .hero-bottom .about-art{width:100%;max-width:none;min-widt
   }
   sizeBg();window.addEventListener('resize',function(){sizeBg();if(still)paint(0)});
 
-  // 電腦：折射畫布只蓋住卡片和外面一圈（不超出螢幕），SVG 濾鏡要算的面積小很多；
-  // 濾鏡的扭曲只發生在畫布邊緣約33px內、高光約135px內，留180px卡片裡看起來和原本一樣
-  var DUP_M=180,dupKey='';
+  // No card on About: paint the unchanged glass background and wordmark only.
   function frame(ms){
     if(!still)requestAnimationFrame(frame);
-    // 手機限30格，省電也比較順；電腦背景動得很慢，也限30格重畫，拖曳背景時才跑滿
     var skip=(coarse||(GL_DIRECT&&!drag))&&ms&&ms-lastF<30;
     if(coarse&&skip)return;
     if(!skip&&ms)lastF=ms;
     if(!skip&&!useVideo)paint((ms||0)/1000);
-    var r=card.getBoundingClientRect();
-    if(!r.width||!r.height)return;
-    if(!still){
-      if(!coarse)logo.style.transform='perspective(900px) rotateX('+(-sy*7).toFixed(2)+'deg) rotateY('+(sx*9).toFixed(2)+'deg)';
-      if(px!==null){card.style.setProperty('--gx',((px-r.left)/r.width*100).toFixed(1)+'%');card.style.setProperty('--gy',((py-r.top)/r.height*100).toFixed(1)+'%')}
-    }
-    var target=px===null?((ms||0)/1000*18)%360:Math.atan2(py-(r.top+r.height/2),px-(r.left+r.width/2))*57.2958+90;
-    var d=((target-ang+540)%360)-180;ang+=d*.08;
-    card.style.setProperty('--a',ang.toFixed(1)+'deg');
-    var vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
-    if(coarse){
-      cont.style.left=(-r.left-card.clientLeft)+'px';
-      cont.style.top=(-r.top-card.clientTop)+'px';
-      cont.style.width=vw+'px';cont.style.height=vh+'px';
-      return;
-    }
-    var x0=Math.max(0,Math.floor(r.left-DUP_M)),y0=Math.max(0,Math.floor(r.top-DUP_M));
-    var x1=Math.min(vw,Math.ceil(r.right+DUP_M)),y1=Math.min(vh,Math.ceil(r.bottom+DUP_M));
-    if(x1<=x0||y1<=y0)return; // 卡片不在畫面內：不複製
-    var key=x0+','+y0+','+x1+','+y1;
-    // 背景這格沒重畫、卡片也沒移動：不用再複製
-    if(skip&&key===dupKey)return;
-    if(key!==dupKey){
-      dupKey=key;
-      cont.style.left=(x0-r.left-card.clientLeft)+'px';
-      cont.style.top=(y0-r.top-card.clientTop)+'px';
-      cont.style.width=(x1-x0)+'px';cont.style.height=(y1-y0)+'px';
-    }
-    var w=Math.round((x1-x0)*DUP_PIXEL_RATIO),h=Math.round((y1-y0)*DUP_PIXEL_RATIO);
-    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
-    try{
-      if(useVideo&&video.videoWidth){
-        var cover=Math.max(vw/video.videoWidth,vh/video.videoHeight);
-        var sw=vw/cover,sh=vh/cover;
-        var vsx=(video.videoWidth-sw)/2,vsy=(video.videoHeight-sh)/2;
-        ctx.drawImage(video,vsx+x0/cover,vsy+y0/cover,(x1-x0)/cover,(y1-y0)/cover,0,0,w,h);
-      }else{
-        var src=GL_DIRECT?glc:bg,k=src.width/vw;
-        ctx.drawImage(src,x0*k,y0*k,(x1-x0)*k,(y1-y0)*k,0,0,w,h);
-        if(GL_DIRECT&&px!==null&&!still){
-          // 原本游標柔光畫在背景裡、會被卡片折射到；直接顯示後改在這裡補畫
-          var s=DUP_PIXEL_RATIO,gx=(px-x0)*s,gy=(py-y0)*s,R=Math.max(vw,vh)*.22*s,g=ctx.createRadialGradient(gx,gy,0,gx,gy,R);
-          g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');
-          ctx.globalCompositeOperation='screen';ctx.fillStyle=g;ctx.fillRect(gx-R,gy-R,R*2,R*2);
-          ctx.globalCompositeOperation='source-over';
-        }
-      }
-    }catch(e){}
+    if(!still&&!coarse&&logo)logo.style.transform='perspective(900px) rotateX('+(-sy*7).toFixed(2)+'deg) rotateY('+(sx*9).toFixed(2)+'deg)';
   }
-  requestAnimationFrame(frame);
+  // Let content and the existing poster paint before compiling the WebGL shader.
+  requestAnimationFrame(function(){requestAnimationFrame(function(ms){initGL();frame(ms)})});
 
   document.querySelectorAll('.gbtn').forEach(function(b){b.addEventListener('pointermove',function(e){var q=b.getBoundingClientRect();b.style.setProperty('--bx',(e.clientX-q.left)+'px');b.style.setProperty('--by',(e.clientY-q.top)+'px')})});
   var menu=document.getElementById('menu'),openBtn=document.getElementById('menu-open'),closeBtn=document.getElementById('menu-close');
@@ -1037,6 +989,39 @@ html[data-page=about] .hero-bottom .about-art{width:100%;max-width:none;min-widt
     if(navigator.share&&window.matchMedia&&matchMedia('(pointer:coarse)').matches){navigator.share({title:document.title,url:u}).catch(function(){});return}
     copy(u).then(function(){b.classList.add('is-copied');clearTimeout(t);t=setTimeout(function(){b.classList.remove('is-copied')},1800)});
   });
+})();
+</script>
+<script>
+(function(){
+  var stage=document.getElementById('san-stage');
+  if(!stage)return;
+  var motion=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(pointer:fine)');
+  var x=0,y=0,tx=0,ty=0,scrollY=0,impulse=0,raf=0;
+  function clamp(n,lo,hi){return Math.min(hi,Math.max(lo,n))}
+  function reset(){
+    if(raf)cancelAnimationFrame(raf);raf=0;x=0;y=0;tx=0;ty=0;scrollY=0;impulse=0;
+    stage.style.setProperty('--lens-dx','0px');stage.style.setProperty('--lens-dy','0px');
+  }
+  function tick(){
+    raf=0;
+    if(motion.matches){reset();return}
+    var w=stage.clientWidth, h=stage.clientHeight;
+    var targetX=tx*Math.min(22,w*.024),targetY=ty*Math.min(13,h*.034)+scrollY+impulse;
+    x+=(targetX-x)*.055;y+=(targetY-y)*.055;
+    impulse*=.965;
+    stage.style.setProperty('--lens-dx',x.toFixed(2)+'px');stage.style.setProperty('--lens-dy',clamp(y,-h*.048,h*.048).toFixed(2)+'px');
+    if(Math.abs(targetX-x)+Math.abs(targetY-y)+Math.abs(impulse)>.12)raf=requestAnimationFrame(tick);
+  }
+  function queue(){if(!motion.matches&&!raf)raf=requestAnimationFrame(tick)}
+  window.addEventListener('pointermove',function(e){if(!fine.matches||motion.matches)return;tx=clamp(e.clientX/innerWidth*2-1,-1,1);ty=clamp(e.clientY/innerHeight*2-1,-1,1);queue()},{passive:true});
+  document.addEventListener('pointerleave',function(){tx=ty=0;queue()},{passive:true});
+  window.addEventListener('scroll',function(){if(motion.matches)return;scrollY=clamp(window.scrollY*.045,0,10);queue()},{passive:true});
+  // A one-screen page need not create extra scroll space: a wheel gesture
+  // adds a small bounded impulse even when the viewport already fits it.
+  window.addEventListener('wheel',function(e){if(motion.matches)return;impulse=clamp(impulse+e.deltaY*.018,-9,9);queue()},{passive:true});
+  window.addEventListener('resize',queue,{passive:true});
+  if(motion.addEventListener)motion.addEventListener('change',function(){if(motion.matches)reset()});
+  else if(motion.addListener)motion.addListener(function(){if(motion.matches)reset()});
 })();
 </script>
 </body>
