@@ -339,6 +339,13 @@ html.scrolled .scroll-cue{opacity:0}
 .lg-hi{filter:drop-shadow(0 1px .6px rgba(75,82,87,.16));opacity:1}
 @media(max-width:767px){.lg-glass{background:linear-gradient(180deg,rgba(255,255,255,.64),rgba(255,255,255,.12) 52%,rgba(255,255,255,.31))}}
 </style>
+<style>
+/* First-paint scheduling: preserve the exact existing poster, then hand over to live glass. */
+#bg-canvas{background:#fafbfd url("assets/inline/50f90541e88b.jpg") center / cover no-repeat}
+@media(orientation:portrait){#bg-canvas{background-size:125% auto;background-position:center calc(30svh - 35.15625vw)}}
+/* First-screen content is never hidden for an entrance transition. */
+.lede__title,.gbtn,.card,.logo3d{animation:none}
+</style>
 </head>
 <body>
 <!-- Background video: replace bg-glass.mp4 with another file to change it -->
@@ -474,6 +481,10 @@ html.scrolled .scroll-cue{opacity:0}
   var bg=document.getElementById('bg-canvas');
   var bctx=bg.getContext('2d');
   var cont=document.getElementById('dup-video-container');
+  var dupCanvasEnabled=getComputedStyle(cont).display!=='none';
+  window.addEventListener('resize',function(){dupCanvasEnabled=getComputedStyle(cont).display!=='none'},{passive:true});
+  var dupCanvasEnabled=getComputedStyle(cont).display!=='none';
+  window.addEventListener('resize',function(){dupCanvasEnabled=getComputedStyle(cont).display!=='none'},{passive:true});
   var cv=document.getElementById('dup-image');
   var ctx=cv.getContext('2d');
   // 手機用較小的影片；畫布跟著螢幕解析度（最多2倍），手機上才不會糊
@@ -491,7 +502,7 @@ html.scrolled .scroll-cue{opacity:0}
   var logo=document.querySelector('.logo3d');
   var logoRX=0,logoRY=0,logoY=0,smallLogo=window.matchMedia('(max-width:767px)');
   // 影片載入前先放影片第一格，不再畫舊的綠色霧
-  var poster=new Image();poster.onload=function(){if(still)paint(0)};poster.src='assets/inline/50f90541e88b.jpg';
+  var poster=new Image();poster.fetchPriority='low';poster.onload=function(){if(still)paint(0)};poster.src='assets/inline/50f90541e88b.jpg';
   var px=null,py=null,ang=0;
   window.addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;
     var vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
@@ -564,7 +575,7 @@ html.scrolled .scroll-cue{opacity:0}
   }
   // 程式畫的雙層彩虹玻璃（不靠影片，依螢幕解析度即時算，所以不會糊）
   var glc=document.createElement('canvas'),gl=null,glU={};
-  (function(){try{
+  function initGL(){try{
     try{gl=glc.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true,premultipliedAlpha:false})}catch(e){gl=null}
     if(!gl)return;
     var vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
@@ -648,9 +659,10 @@ html.scrolled .scroll-cue{opacity:0}
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     var loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
     ['uRes','uT','uC','uU','uP','uM','uR','uD','uG'].forEach(function(n){glU[n]=gl.getUniformLocation(pr,n)});
-  }catch(e){gl=null}})();
+  }catch(e){gl=null}
   // WebGL 畫布直接顯示（手機和電腦都是），不再每格複製到另一張畫布
   if(gl){glc.style.cssText='position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block';bg.parentNode.insertBefore(glc,bg);bg.style.display='none';GL_DIRECT=true}
+  }
   var lensT=0,lensS=0,lmx=0,lmy=0;
   function drawGL(t,w,h){
     if(glc.width!==w||glc.height!==h){glc.width=w;glc.height=h;gl.viewport(0,0,w,h)}
@@ -811,6 +823,7 @@ html.scrolled .scroll-cue{opacity:0}
     var target=px===null?((ms||0)/1000*18)%360:Math.atan2(py-(r.top+r.height/2),px-(r.left+r.width/2))*57.2958+90;
     var d=((target-ang+540)%360)-180;ang+=d*.08;
     card.style.setProperty('--a',ang.toFixed(1)+'deg');
+    if(!dupCanvasEnabled)return; // no duplicate drawing for hidden refraction canvas
     var vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
     if(coarse){
       cont.style.left=(-r.left-card.clientLeft)+'px';
@@ -851,7 +864,8 @@ html.scrolled .scroll-cue{opacity:0}
       }
     }catch(e){}
   }
-  requestAnimationFrame(frame);
+  // Let content and the existing poster paint before compiling the WebGL shader.
+  requestAnimationFrame(function(){requestAnimationFrame(function(ms){initGL();frame(ms)})});
 
   document.querySelectorAll('.gbtn').forEach(function(b){b.addEventListener('pointermove',function(e){var q=b.getBoundingClientRect();b.style.setProperty('--bx',(e.clientX-q.left)+'px');b.style.setProperty('--by',(e.clientY-q.top)+'px')})});
   var menu=document.getElementById('menu'),openBtn=document.getElementById('menu-open'),closeBtn=document.getElementById('menu-close');

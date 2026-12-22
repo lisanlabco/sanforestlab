@@ -377,7 +377,14 @@ main.hero .digital-visual .interface-shot{position:static;display:block;width:10
 main.hero .category-nav{position:relative;z-index:4;margin-top:0;margin-bottom:clamp(14px,3vw,24px)}
 main.hero .digital-project{display:flex;flex-direction:column;align-items:stretch}
 main.hero .digital-project .project-caption{width:100%}
-</style><style>.project-visual.new-brand>img{width:94%;height:94%;max-width:260px;max-height:235px;object-fit:contain}.project-visual.new-brand[data-mc] .mc-stage .mc-in img{width:70%;height:70%}</style></head>
+</style><style>.project-visual.new-brand>img{width:94%;height:94%;max-width:260px;max-height:235px;object-fit:contain}.project-visual.new-brand[data-mc] .mc-stage .mc-in img{width:70%;height:70%}</style><style>
+/* First-paint scheduling: preserve the exact existing poster, then hand over to live glass. */
+#bg-canvas{background:#fafbfd url("../assets/inline/50f90541e88b.jpg") center / cover no-repeat}
+@media(orientation:portrait){#bg-canvas{background-size:125% auto;background-position:center calc(30svh - 35.15625vw)}}
+/* First-screen content is never hidden for an entrance transition. */
+.lede__title,.gbtn,.card,.logo3d{animation:none}
+</style>
+</head>
 <body><span id="portfolio" class="route-anchor" aria-hidden="true"></span><span id="digital" class="route-anchor" aria-hidden="true"></span>
 <!-- Background video: replace bg-glass.mp4 with another file to change it -->
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -487,7 +494,7 @@ main.hero .digital-project .project-caption{width:100%}
     <div id="brand-works" class="project-grid">
 <a class="project-link" href="./okuno/"><div class="project-visual" data-mc="okuno"><img alt="屋野燒肉黑色品牌 Logo" src="../assets/inline/ec536c165a4e.svg" width="990" height="940"></div><div class="project-caption"><div><span class="project-name">屋野燒肉</span><span class="project-description">Brand Identity / Packaging</span></div><span class="project-arrow" aria-hidden="true">↗</span></div></a>
 <a class="project-link" href="./identity/"><div class="project-visual" data-mc="identity"><img alt="林木制所橫式品牌字標" src="../assets/inline/9523cf22cbb9.svg" width="794" height="94"></div><div class="project-caption"><div><span class="project-name">林木制所</span><span class="project-description">Brand Identity / Merchandise</span></div><span class="project-arrow" aria-hidden="true">↗</span></div></a>
-<a class="project-link" href="./youli/"><div class="project-visual" data-mc="youli"><img alt="有利脆皮豬 Logo 幾何參考線" src="./youli/display/construction-transparent.svg" width="2400" height="864"></div><div class="project-caption"><div><span class="project-name">有利脆皮豬</span><span class="project-description">Brand Identity / Packaging / Print</span></div><span class="project-arrow" aria-hidden="true">↗</span></div></a>
+<a class="project-link" href="./youli/"><div class="project-visual" data-mc="youli"><img alt="有利脆皮豬 Logo 幾何參考線" src="./youli/display/construction-transparent.svg" width="2400" height="864" loading="lazy" decoding="async"></div><div class="project-caption"><div><span class="project-name">有利脆皮豬</span><span class="project-description">Brand Identity / Packaging / Print</span></div><span class="project-arrow" aria-hidden="true">↗</span></div></a>
 <a class="project-link" href="./curry/"><div class="project-visual" data-mc="curry"><img alt="咖哩譬飾 B 款 Logo 幾何參考線" src="./curry/display/construction.webp" width="1600" height="1600" loading="lazy" decoding="async"></div><div class="project-caption"><div><span class="project-name">咖哩譬飾</span><span class="project-description">Brand Identity / Packaging / Print</span></div><span class="project-arrow" aria-hidden="true">↗</span></div></a>
 <a class="project-link" href="./broken-bridge/"><div class="project-visual new-brand" data-mc="broken-bridge"><img alt="斷橋部落 Logo 參考線" src="./broken-bridge/display/construction.webp" width="1600" height="1200" loading="lazy" decoding="async"></div><div class="project-caption"><div><span class="project-name">斷橋部落</span><span class="project-description">Brand Identity / Merchandise</span></div><span class="project-arrow" aria-hidden="true">↗</span></div></a>
 <a class="project-link" href="./love-home-2021/"><div class="project-visual new-brand" data-mc="love-home-2021"><img alt="2021 愛加盃 Logo 參考線" src="./love-home-2021/display/construction.webp" width="1600" height="1200" loading="lazy" decoding="async"></div><div class="project-caption"><div><span class="project-name">2021 愛加盃</span><span class="project-description">Event Identity / Print</span></div><span class="project-arrow" aria-hidden="true">↗</span></div></a>
@@ -532,6 +539,10 @@ main.hero .digital-project .project-caption{width:100%}
   var bg=document.getElementById('bg-canvas');
   var bctx=bg.getContext('2d');
   var cont=document.getElementById('dup-video-container');
+  var dupCanvasEnabled=getComputedStyle(cont).display!=='none';
+  window.addEventListener('resize',function(){dupCanvasEnabled=getComputedStyle(cont).display!=='none'},{passive:true});
+  var dupCanvasEnabled=getComputedStyle(cont).display!=='none';
+  window.addEventListener('resize',function(){dupCanvasEnabled=getComputedStyle(cont).display!=='none'},{passive:true});
   var cv=document.getElementById('dup-image');
   var ctx=cv.getContext('2d');
   // 手機用較小的影片；畫布跟著螢幕解析度（最多2倍），手機上才不會糊
@@ -548,7 +559,7 @@ main.hero .digital-project .project-caption{width:100%}
   var useVideo=false,videoReady=false;
   var logo=document.querySelector('.logo3d');
   // 影片載入前先放影片第一格，不再畫舊的綠色霧
-  var poster=new Image();poster.onload=function(){if(still)paint(0)};poster.src='../assets/inline/50f90541e88b.jpg';
+  var poster=new Image();poster.fetchPriority='low';poster.onload=function(){if(still)paint(0)};poster.src='../assets/inline/50f90541e88b.jpg';
   var px=null,py=null,ang=0;
   window.addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;
     var vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
@@ -621,7 +632,7 @@ main.hero .digital-project .project-caption{width:100%}
   }
   // 程式畫的雙層彩虹玻璃（不靠影片，依螢幕解析度即時算，所以不會糊）
   var glc=document.createElement('canvas'),gl=null,glU={};
-  (function(){try{
+  function initGL(){try{
     try{gl=glc.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true,premultipliedAlpha:false})}catch(e){gl=null}
     if(!gl)return;
     var vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
@@ -705,9 +716,10 @@ main.hero .digital-project .project-caption{width:100%}
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     var loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
     ['uRes','uT','uC','uU','uP','uM','uR','uD','uG'].forEach(function(n){glU[n]=gl.getUniformLocation(pr,n)});
-  }catch(e){gl=null}})();
+  }catch(e){gl=null}
   // WebGL 畫布直接顯示（手機和電腦都是），不再每格複製到另一張畫布
   if(gl){glc.style.cssText='position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block';bg.parentNode.insertBefore(glc,bg);bg.style.display='none';GL_DIRECT=true}
+  }
   var lensT=0,lensS=0,lmx=0,lmy=0;
   function drawGL(t,w,h){
     if(glc.width!==w||glc.height!==h){glc.width=w;glc.height=h;gl.viewport(0,0,w,h)}
@@ -862,6 +874,7 @@ main.hero .digital-project .project-caption{width:100%}
     var target=px===null?((ms||0)/1000*18)%360:Math.atan2(py-(r.top+r.height/2),px-(r.left+r.width/2))*57.2958+90;
     var d=((target-ang+540)%360)-180;ang+=d*.08;
     card.style.setProperty('--a',ang.toFixed(1)+'deg');
+    if(!dupCanvasEnabled)return; // no duplicate drawing for hidden refraction canvas
     var vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
     if(coarse){
       cont.style.left=(-r.left-card.clientLeft)+'px';
@@ -902,7 +915,8 @@ main.hero .digital-project .project-caption{width:100%}
       }
     }catch(e){}
   }
-  requestAnimationFrame(frame);
+  // Let content and the existing poster paint before compiling the WebGL shader.
+  requestAnimationFrame(function(){requestAnimationFrame(function(ms){initGL();frame(ms)})});
 
   document.querySelectorAll('.gbtn').forEach(function(b){b.addEventListener('pointermove',function(e){var q=b.getBoundingClientRect();b.style.setProperty('--bx',(e.clientX-q.left)+'px');b.style.setProperty('--by',(e.clientY-q.top)+'px')})});
   var menu=document.getElementById('menu'),openBtn=document.getElementById('menu-open'),closeBtn=document.getElementById('menu-close');
@@ -1007,12 +1021,21 @@ main.hero .digital-project .project-caption{width:100%}
     const slides = cfg.scenes.map(file => {
       const d = document.createElement('div'), inner = document.createElement('div'), im = new Image();
       d.className = 'mc-slide'; inner.className = 'mc-in';
-      im.alt = ''; im.decoding = 'async'; im.src = cfg.dir + file;
+      im.alt = ''; im.decoding = 'async'; im.fetchPriority = 'low'; im.dataset.src = cfg.dir + file;
       inner.appendChild(im); d.appendChild(inner); stage.appendChild(d);
       return d;
     });
     vis.insertBefore(stage, vis.firstChild);
-    return { slides, ready: Promise.all(slides.map(d => d.querySelector('img').decode().catch(() => {}))) };
+    return { slides };
+  }
+
+  function loadSlide(d) {
+    const im = d.querySelector('img');
+    if (!im._ready) {
+      im.src = im.dataset.src;
+      im._ready = im.decode().then(() => true, () => { im._ready = null; return false; });
+    }
+    return im._ready;
   }
 
   function clear(d) { d.className = 'mc-slide mc-snap'; d.style.zIndex = ''; void d.offsetWidth; d.classList.remove('mc-snap'); }
@@ -1023,27 +1046,34 @@ main.hero .digital-project .project-caption{width:100%}
 
     async function loop(my) {
       if (!built) built = build(vis, cfg);
-      await built.ready;
       const { slides } = built;
       const live = () => my === token;
       let first = true;
       while (live()) {
         await wait(first ? cfg.delay : T.rest); first = false; if (!live()) return;
+        if (!img.complete || !img.naturalWidth) continue;
         place(vis, img, cfg);
+        let last = null;
         for (let k = 0; k < slides.length; k++) {
           const d = slides[k];
+          const ready = await loadSlide(d); if (!live()) return;
+          if (!ready) continue;
           d.style.zIndex = k + 1;
           d.classList.add('is-in');
-          if (k === 0) vis.classList.add('mc-top');
+          if (!last) vis.classList.add('mc-top');
+          // Keep the current slide on screen while the next one decodes.
+          if (k + 1 < slides.length) loadSlide(slides[k + 1]);
           await wait(T.move); if (!live()) return;
           for (let j = 0; j < k; j++) clear(slides[j]);
+          last = d;
           await wait(T.show); if (!live()) return;
         }
-        const last = slides[slides.length - 1];
-        last.classList.add('is-out');
-        vis.classList.remove('mc-top');
-        await wait(T.move); if (!live()) return;
-        clear(last);
+        if (last) {
+          last.classList.add('is-out');
+          vis.classList.remove('mc-top');
+          await wait(T.move); if (!live()) return;
+          clear(last);
+        }
       }
     }
 
@@ -1054,9 +1084,7 @@ main.hero .digital-project .project-caption{width:100%}
     }
 
     new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; visible ? start() : stop(); }), { threshold: 0.35 }).observe(vis);
-    // load the four product images before the card scrolls into view, so the first slide is ready when it starts
-    const pre = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { pre.disconnect(); if (!built && !reduce.matches) built = build(vis, cfg); } }, { rootMargin: '600px 0px' });
-    pre.observe(vis);
+    // Product images load one at a time only when the cover is actually visible.
     document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
     reduce.addEventListener?.('change', () => reduce.matches ? stop() : start());
     new ResizeObserver(() => { if (vis.classList.contains('mc-top')) place(vis, img, cfg); }).observe(vis);
