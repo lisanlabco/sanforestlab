@@ -197,9 +197,9 @@ main{width:min(100%,880px);margin-inline:auto;isolation:isolate;background:linea
 .staff-cover .cover-detail figcaption{text-align:left}
 @media(max-width:659px){.staff-cover .cover-detail{margin:0;justify-self:start}}
 
-/* Optical margin alignment: tuned by visual weight, not outermost ink. Round C hangs slightly past the edge; 交 and 日 only cancel their side bearing. */
+/* Optical alignment, approved by Li san: first glyphs share a centre axis within each group (日 on C, 人 on 交); C and 交 sit near the photo edge. */
 .staff-brandline span:first-child{transform:translateX(-.05em)}
-.staff-brandline span:last-child{transform:translateX(-.08em)}
+.staff-brandline span:last-child{transform:translateX(-.02em)}
 .staff-cover h1 span:first-child{transform:translateX(-.035em)}
 /* 交 is the reference: 人 (larger) is centred on the vertical axis of 交. (.73em*(.5 - .035)) - .5em */
 .staff-cover h1 span:nth-child(2){transform:translateX(-.16em)}
