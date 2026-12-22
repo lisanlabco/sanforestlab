@@ -108,3 +108,6 @@ main.hero .lede .home-link{display:none}
 main.hero .lede .home-link{display:inline-flex;align-items:center;gap:.4rem;height:44px;align-self:flex-start;margin:.35rem 0 -.75rem -2px;padding-right:.75rem;color:#33413f;font-size:.875rem;letter-spacing:.02em;text-decoration:none;pointer-events:auto}
 main.hero .lede .home-link:active{opacity:.55}
 }
+
+/* P 的直筆左側留白比 S、C 多，往左補到和 logo、內文同一條視覺邊 */
+html[data-page=portfolio] .hero-bottom .lede__title{margin-left:-.084em}
