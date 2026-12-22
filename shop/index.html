@@ -636,8 +636,6 @@ html.shop-empty .rack__ctrl{display:none}
   var cont=document.getElementById('dup-video-container');
   var dupCanvasEnabled=getComputedStyle(cont).display!=='none';
   window.addEventListener('resize',function(){dupCanvasEnabled=getComputedStyle(cont).display!=='none'},{passive:true});
-  var dupCanvasEnabled=getComputedStyle(cont).display!=='none';
-  window.addEventListener('resize',function(){dupCanvasEnabled=getComputedStyle(cont).display!=='none'},{passive:true});
   var cv=document.getElementById('dup-image');
   var ctx=cv.getContext('2d');
   // 手機用較小的影片；畫布跟著螢幕解析度（最多2倍），手機上才不會糊
