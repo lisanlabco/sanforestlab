@@ -581,7 +581,7 @@ html[data-page=about] main.hero .san-actions .gbtn{margin:0;min-width:0;height:4
                 <path d="M772.715 374 634.805 130.299Q638.848 165.787 638.848 187.35V374H580V57.525H655.693L795.625 303.248Q791.582 269.332 791.582 241.48V57.525H850.43V374Z"/>
               </g>
               <!-- The entire pane (cutout, clip, depth, rim) uses this one moving rect. -->
-              <rect id="san-lens-shape" x="620" y="-7" width="385" height="444" rx="34" transform="rotate(-5 812.5 215)"/>
+              <rect id="san-lens-shape" x="660" y="-7" width="360" height="444" rx="34" transform="rotate(-4 840 215)"/>
               <mask id="san-base-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-80" y="-90" width="1200" height="610" style="mask-type:luminance">
                 <rect x="-80" y="-90" width="1200" height="610" fill="white"/>
                 <use href="#san-lens-shape" fill="black"/>
@@ -1047,11 +1047,11 @@ html[data-page=about] main.hero .san-actions .gbtn{margin:0;min-width:0;height:4
   var x=0,y=0,tx=0,ty=0,scrollY=0,impulse=0,raf=0;
   function clamp(n,lo,hi){return Math.min(hi,Math.max(lo,n))}
   // All movement uses SVG units, independent of viewport, font or device DPR.
-  // The +/-24 x +/-19 y envelope keeps the right N stem and its enlarged
+  // The +/-17 x +/-19 y envelope keeps the right N stem and its enlarged
   // top/bottom corners inside the straight edges of the rounded rectangle.
   function render(){
-    var dx=clamp(x,-24,24),dy=clamp(y,-19,19);
-    shape.setAttribute('transform','translate('+dx.toFixed(3)+' '+dy.toFixed(3)+') rotate(-5 812.5 215)');
+    var dx=clamp(x,-17,17),dy=clamp(y,-19,19);
+    shape.setAttribute('transform','translate('+dx.toFixed(3)+' '+dy.toFixed(3)+') rotate(-4 840 215)');
     var cx=780+dx,cy=215+dy;
     enlarged.setAttribute('transform','translate('+(cx+8).toFixed(3)+' '+(cy-6).toFixed(3)+') scale(1.16) translate('+(-cx).toFixed(3)+' '+(-cy).toFixed(3)+')');
   }
@@ -1062,7 +1062,7 @@ html[data-page=about] main.hero .san-actions .gbtn{margin:0;min-width:0;height:4
   function tick(){
     raf=0;
     if(motion.matches){reset();return}
-    var targetX=tx*24,targetY=clamp(ty*17+scrollY+impulse,-19,19);
+    var targetX=tx*17,targetY=clamp(ty*17+scrollY+impulse,-19,19);
     x+=(targetX-x)*.055;y+=(targetY-y)*.055;
     impulse*=.965;
     render();
