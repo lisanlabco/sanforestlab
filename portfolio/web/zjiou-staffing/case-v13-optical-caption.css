@@ -197,8 +197,12 @@ main{width:min(100%,880px);margin-inline:auto;isolation:isolate;background:linea
 .staff-cover .cover-detail figcaption{text-align:left}
 @media(max-width:659px){.staff-cover .cover-detail{margin:0;justify-self:start}}
 
-/* Optical margin alignment: the diagonal opening stroke of 人 may overhang the vertical grid. */
-.staff-cover h1 span:nth-child(2){transform:translateX(-.10em)}
+/* Optical margin alignment: cancel each glyph's side bearing so all visible ink shares one left edge. */
+.staff-cover h1 span:first-child{transform:translateX(-.027em)}
+.staff-cover h1 span:nth-child(2){transform:translateX(-.02em)}
+.staff-brandline span:last-child{transform:translateX(-.08em)}
+/* Mobile: the photo fills the text column, so its edges match the title, card and caption. */
+@media(max-width:659px){.staff-cover .photo{width:100%;max-width:none;margin:0}}
 
 /* Keep device angles independent from the caption baseline. */
 .staff-study .phones{align-items:end}
