@@ -626,7 +626,7 @@ html[data-page=about] main.hero .san-actions .gbtn{margin:0;min-width:0;height:4
   if(!art||!canvas||!image)return;
   var motion=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(pointer:fine)');
   var ctx=canvas.getContext('2d'),sample=document.createElement('canvas'),sc=sample.getContext('2d',{willReadFrequently:true}),raster=document.createElement('canvas'),rc=raster.getContext('2d',{willReadFrequently:true});
-  var field=null,W=0,H=0,data=null,lastSource=null,lastStill=false,rendered=false,failed=false,tx=0,ty=0,mx=0,my=0;
+  var field=null,W=0,H=0,data=null,lastSource=null,lastStill=false,rendered=false,failed=false,tx=0,ty=0,mx=0,my=0,lastMX=Infinity,lastMY=Infinity;
   art.dataset.glassState='initializing';
   function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
   function smooth(a,b,x){var t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)}
@@ -641,7 +641,7 @@ html[data-page=about] main.hero .san-actions .gbtn{margin:0;min-width:0;height:4
     for(var y=0;y<h;y++){for(var x=0;x<w;x++)f[x]=alpha[(y*w+x)*4+3]<128?0:1e8;edt(w);tmp.set(d.subarray(0,w),y*w)}
     for(var x=0;x<w;x++){for(var y=0;y<h;y++)f[y]=tmp[y*w+x];edt(h);for(var y=0;y<h;y++)dist[y*w+x]=Math.sqrt(d[y])}
     var indices=[],normX=new Float32Array(w*h),normY=new Float32Array(w*h),depth=new Float32Array(w*h),offsetX=new Int16Array(w*h),offsetY=new Int16Array(w*h),rim=new Float32Array(w*h);
-    var radius=w*.044,step=Math.max(1,Math.round(w*.0035));
+    var radius=w*.044,step=Math.max(2,Math.round(w*.009));
     for(var y=0;y<h;y++)for(var x=0;x<w;x++){
       var i=y*w+x;if(alpha[i*4+3]<1)continue;
       indices.push(i);var dep=clamp((dist[i]-.5)/radius,0,1),gx=dist[y*w+Math.min(w-1,x+step)]-dist[y*w+Math.max(0,x-step)],gy=dist[Math.min(h-1,y+step)*w+x]-dist[Math.max(0,y-step)*w+x],len=Math.hypot(gx,gy)||1;
@@ -657,10 +657,10 @@ html[data-page=about] main.hero .san-actions .gbtn{margin:0;min-width:0;height:4
     if(motion.matches&&rendered&&!still)return;
     try{
       var r=canvas.getBoundingClientRect(),b=source.getBoundingClientRect();if(!r.width||!r.height||!b.width||!b.height)return;
-      var w=Math.min(960,Math.round(r.width*1.1)),h=Math.round(w*r.height/r.width);
+      var w=Math.min(960,Math.round(r.width*1.8)),h=Math.round(w*r.height/r.width);
       if(W!==w||H!==h||!field){
         W=w;H=h;canvas.width=w;canvas.height=h;sample.width=w;sample.height=h;
-        field=shape(w,h);data=ctx.createImageData(w,h);art.dataset.glassState='material-ready';
+        field=shape(w,h);data=ctx.createImageData(w,h);lastMX=lastMY=Infinity;art.dataset.glassState='material-ready';
       }
       if(still||motion.matches){mx=my=0}else{mx+=(tx-mx)*.09;my+=(ty-my)*.09}
       var sw=source.width/b.width,sh=source.height/b.height;
@@ -672,12 +672,14 @@ html[data-page=about] main.hero .san-actions .gbtn{margin:0;min-width:0;height:4
       ctx.fillStyle='rgba(249,253,252,.19)';ctx.fillRect(0,0,w,h);
       var out=data.data,F=field;
       var lx=-.73+mx*.12,ly=-.68+my*.12,l=Math.hypot(lx,ly);lx/=l;ly/=l;
+      if(Math.abs(mx-lastMX)+Math.abs(my-lastMY)>.006){
+      lastMX=mx;lastMY=my;
       for(var j=0;j<F.indices.length;j++){
         var i=F.indices[j],x=i%w,y=(i/w)|0,dep=F.d[i],edge=F.rim[i],nx=F.nx[i],ny=F.ny[i];
         var p=i*4;
-        var shade=Math.max(0,nx*.63+ny*.78),mix=edge*(.29+.18*shade),lit=Math.max(0,nx*lx+ny*ly);
+        var shade=Math.max(0,nx*.63+ny*.78),mix=edge*(.34+.19*shade),lit=Math.max(0,nx*lx+ny*ly);
         var broad=Math.pow(lit,2.8)*Math.exp(-Math.pow((dep-.32)/.32,2));
-        var spark=Math.pow(lit,26)*Math.exp(-Math.pow((dep-.17)/.12,2));
+        var spark=Math.pow(lit,18)*Math.exp(-Math.pow((dep-.18)/.15,2));
         var hi=clamp(broad*.30+spark*.87,0,.96);
         var aa=mix*(1-hi)+hi;
         out[p]=aa?(142*mix*(1-hi)+255*hi)/aa:0;
@@ -685,7 +687,8 @@ html[data-page=about] main.hero .san-actions .gbtn{margin:0;min-width:0;height:4
         out[p+2]=aa?(170*mix*(1-hi)+255*hi)/aa:0;
         out[p+3]=aa*255;
       }
-      sc.putImageData(data,0,0);ctx.drawImage(sample,0,0);ctx.globalCompositeOperation='destination-in';ctx.drawImage(raster,0,0);ctx.globalCompositeOperation='source-over';art.classList.add('is-rendered');art.dataset.glassState='live';rendered=true;
+      sc.putImageData(data,0,0);}
+      ctx.drawImage(sample,0,0);ctx.globalCompositeOperation='destination-in';ctx.drawImage(raster,0,0);ctx.globalCompositeOperation='source-over';art.classList.add('is-rendered');art.dataset.glassState='live';rendered=true;
     }catch(e){art.dataset.glassState='fallback: '+e.name+' at '+art.dataset.glassState;art.classList.remove('is-rendered');failed=true;console.warn('About glass fallback:',e)}
   }
   window.renderAboutGlass=render;
