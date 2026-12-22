@@ -664,21 +664,28 @@ html[data-page=about] main.hero .san-actions .gbtn{margin:0;min-width:0;height:4
       }
       if(still||motion.matches){mx=my=0}else{mx+=(tx-mx)*.09;my+=(ty-my)*.09}
       var sw=source.width/b.width,sh=source.height/b.height;
-      sc.drawImage(source,(r.left-b.left)*sw,(r.top-b.top)*sh,r.width*sw,r.height*sh,0,0,w,h);
-      var bg=sc.getImageData(0,0,w,h).data,out=data.data,F=field;
+      // Draw the live source without reading its pixels: this also works when the
+      // original background poster is delivered by a separate CDN.
+      ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,w,h);
+      var zoom=1.045,cw=r.width/zoom,ch=r.height/zoom;
+      ctx.drawImage(source,(r.left-b.left+(r.width-cw)/2)*sw,(r.top-b.top+(r.height-ch)/2)*sh,cw*sw,ch*sh,0,0,w,h);
+      ctx.fillStyle='rgba(249,253,252,.19)';ctx.fillRect(0,0,w,h);
+      var out=data.data,F=field;
       var lx=-.73+mx*.12,ly=-.68+my*.12,l=Math.hypot(lx,ly);lx/=l;ly/=l;
       for(var j=0;j<F.indices.length;j++){
         var i=F.indices[j],x=i%w,y=(i/w)|0,dep=F.d[i],edge=F.rim[i],nx=F.nx[i],ny=F.ny[i];
-        var xx=clamp(x+F.dx[i],0,w-1),yy=clamp(y+F.dy[i],0,h-1),k=(yy*w+xx)*4,p=i*4;
+        var p=i*4;
         var shade=Math.max(0,nx*.63+ny*.78),mix=edge*(.29+.18*shade),lit=Math.max(0,nx*lx+ny*ly);
         var broad=Math.pow(lit,2.8)*Math.exp(-Math.pow((dep-.32)/.32,2));
         var spark=Math.pow(lit,26)*Math.exp(-Math.pow((dep-.17)/.12,2));
         var hi=clamp(broad*.30+spark*.87,0,.96);
-        var rr=bg[k]*.80+248*.20,gg=bg[k+1]*.80+252*.20,bb=bg[k+2]*.80+252*.20;
-        rr=rr*(1-mix)+142*mix;gg=gg*(1-mix)+166*mix;bb=bb*(1-mix)+170*mix;
-        out[p]=rr*(1-hi)+255*hi;out[p+1]=gg*(1-hi)+255*hi;out[p+2]=bb*(1-hi)+255*hi;out[p+3]=F.alpha[p+3];
+        var aa=mix*(1-hi)+hi;
+        out[p]=aa?(142*mix*(1-hi)+255*hi)/aa:0;
+        out[p+1]=aa?(166*mix*(1-hi)+255*hi)/aa:0;
+        out[p+2]=aa?(170*mix*(1-hi)+255*hi)/aa:0;
+        out[p+3]=aa*255;
       }
-      ctx.putImageData(data,0,0);art.classList.add('is-rendered');art.dataset.glassState='live';rendered=true;
+      sc.putImageData(data,0,0);ctx.drawImage(sample,0,0);ctx.globalCompositeOperation='destination-in';ctx.drawImage(raster,0,0);ctx.globalCompositeOperation='source-over';art.classList.add('is-rendered');art.dataset.glassState='live';rendered=true;
     }catch(e){art.dataset.glassState='fallback: '+e.name+' at '+art.dataset.glassState;art.classList.remove('is-rendered');failed=true;console.warn('About glass fallback:',e)}
   }
   window.renderAboutGlass=render;
