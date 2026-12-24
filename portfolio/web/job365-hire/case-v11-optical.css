@@ -107,3 +107,7 @@ a:focus-visible{outline-offset:4px;outline-width:2px}
 /* Images are view-only: no links, no hover lift that suggests a click. */
 .mobile-figure .motion{display:block;width:100%}
 .mobile-figure .motion:hover{transform:none}
+
+/* Larger invisible tap area for the logo link back to the portfolio. */
+.bar>a{position:relative}
+.bar>a::after{content:"";position:absolute;inset:-16px 0}

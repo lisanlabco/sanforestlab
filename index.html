@@ -357,6 +357,12 @@ html.scrolled .scroll-cue{opacity:0}
 /* First-screen content is never hidden for an entrance transition. */
 .lede__title,.gbtn,.card,.logo3d{animation:none}
 </style>
+<style>
+/* 手機選單：圖示大小不變，只加大透明的可點範圍 */
+#menu-open,.menu__close,.menu__mail{position:relative}
+#menu-open::after,.menu__close::after,.menu__mail::after{content:"";position:absolute}
+#menu-open::after{inset:0 -12px}.menu__close::after{inset:-12px}.menu__mail::after{inset:-7px 0}
+</style>
 </head>
 <body>
 <!-- Background video: replace bg-glass.mp4 with another file to change it -->

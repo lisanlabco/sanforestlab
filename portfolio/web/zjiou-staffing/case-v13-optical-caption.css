@@ -218,3 +218,7 @@ main{width:min(100%,880px);margin-inline:auto;isolation:isolate;background:linea
 
 /* Images are view-only: no links, no hover lift that suggests a click. */
 .mobile-figure .motion{display:block;width:100%}
+
+/* Larger invisible tap area for the logo link back to the portfolio. */
+.bar>a{position:relative}
+.bar>a::after{content:"";position:absolute;inset:-16px 0}
