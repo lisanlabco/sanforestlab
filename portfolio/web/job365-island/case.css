@@ -217,7 +217,7 @@ html,body{margin:0;padding:0;background:#f3f6f7}
 .ji-fan .p2.reveal.is-in{transform:rotate(4deg)}
 .ji-fan .p3.reveal.is-in{transform:rotate(14deg)}
 @media (prefers-reduced-motion:reduce){
-  .float{animation:none}
+  .float,.float:nth-of-type(2n){animation:none}
   .reveal,.ji-fan .iphone.reveal{opacity:1;transition:none}
   .ji-fan .p1.reveal{transform:rotate(-7deg)}.ji-fan .p2.reveal{transform:rotate(4deg)}.ji-fan .p3.reveal{transform:rotate(14deg)}}
 
