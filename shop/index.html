@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" />
-<link rel="preload" as="image" href="img/tee-front.webp?v=1217l" fetchpriority="high" />
+<link rel="preload" as="image" href="img/lab-tree-front.webp?v=1224a" fetchpriority="high" />
 <link rel="preload" as="image" href="../assets/inline/2d8c65c7b933.png" />
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -1050,13 +1050,13 @@ html.shop-empty .rack__ctrl{display:none}
   // 佔位商品：之後換成真的衣服照片和價格
   var E={e:1,g:'Coming',s:'soon',t:'tee',price:'',c:[['','#fff','#fff']]};
   var P=[
+    {g:'Anatomy',s:'tee',t:'tee',price:'NT$780',img:['img/lab-tree-front.webp?v=1224a','img/lab-back.webp?v=1224a'],c:[['Black','#2a2b2e','#0b0b0c']]},
+    {g:'Flask',s:'tee',t:'tee',price:'NT$780',img:['img/lab-flask-front.webp?v=1224a','img/lab-back.webp?v=1224a'],c:[['Black','#2a2b2e','#0b0b0c']]},
+    {g:'Terrain',s:'tee',t:'tee',price:'NT$780',img:['img/lab-terrain-front.webp?v=1224a','img/lab-back.webp?v=1224a'],c:[['Black','#2a2b2e','#0b0b0c']]},
+    {g:'Ligature',s:'tee',t:'tee',price:'NT$780',img:['img/lab-tl-front.webp?v=1224a','img/lab-back.webp?v=1224a'],c:[['Black','#2a2b2e','#0b0b0c']]},
     {g:'Sumo',s:'tee',t:'tee',price:'NT$690',img:['img/tee-front.webp?v=1217l','img/tee-back.webp?v=1217l'],c:[['Black','#2a2b2e','#0b0b0c']]},
     {g:'Logo',s:'tee',t:'tee',price:'NT$690',img:['img/tee2-front.webp?v=1217l','img/tee2-back.webp?v=1217l'],c:[['Black','#2a2b2e','#0b0b0c']]},
     {g:'Tainan',s:'tee',t:'tee',price:'NT$690',img:['img/tee3-front.webp?v=1217l','img/tee3-back.webp?v=1217l'],c:[['Charcoal','#45474b','#26272a']]},
-    {g:'Anatomy',s:'tee',t:'tee',price:'NT$690',img:['img/lab-tree-front.webp?v=1224a','img/lab-back.webp?v=1224a'],c:[['Black','#2a2b2e','#0b0b0c']]},
-    {g:'Flask',s:'tee',t:'tee',price:'NT$690',img:['img/lab-flask-front.webp?v=1224a','img/lab-back.webp?v=1224a'],c:[['Black','#2a2b2e','#0b0b0c']]},
-    {g:'Terrain',s:'tee',t:'tee',price:'NT$690',img:['img/lab-terrain-front.webp?v=1224a','img/lab-back.webp?v=1224a'],c:[['Black','#2a2b2e','#0b0b0c']]},
-    {g:'Ligature',s:'tee',t:'tee',price:'NT$690',img:['img/lab-tl-front.webp?v=1224a','img/lab-back.webp?v=1224a'],c:[['Black','#2a2b2e','#0b0b0c']]},
     E,E
   ];
   var SIZES=['XS','S','M','L','XL'];
@@ -1071,7 +1071,7 @@ html.shop-empty .rack__ctrl{display:none}
   var HANGER='<g mask="url(#hm)"><path d="M100 19.25C96.8 19.25 94.7 21.4 94.8 23.8L95.1 26.1" fill="none" stroke="#68747b" stroke-opacity=".94" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 19.25C96.8 19.25 94.7 21.4 94.8 23.8L95.1 26.1" fill="none" stroke="url(#hg)" stroke-width=".88" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 19.25C96.8 19.25 94.7 21.4 94.8 23.8L95.1 26.1" transform="translate(-.16 -.16)" fill="none" stroke="#f5f8f9" stroke-opacity=".76" stroke-width=".33" stroke-linecap="round" stroke-linejoin="round"/></g><ellipse cx="99.9" cy="20.2" rx="1.18" ry=".42" fill="#3b4b54" opacity=".22"/><path d="M100 33.7V29.4C100 27.6 100.8 26.4 102.1 24.9C104.6 22.2 102.9 19.25 100 19.25" fill="none" stroke="#68747b" stroke-opacity=".94" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7V29.4C100 27.6 100.8 26.4 102.1 24.9C104.6 22.2 102.9 19.25 100 19.25" fill="none" stroke="url(#hg)" stroke-width=".88" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7V29.4C100 27.6 100.8 26.4 102.1 24.9C104.6 22.2 102.9 19.25 100 19.25" transform="translate(-.16 -.16)" fill="none" stroke="#f5f8f9" stroke-opacity=".76" stroke-width=".33" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7L45 53.8Q42.6 54.9 43.4 57.5Q44.3 60.2 47 60.2H153Q155.7 60.2 156.6 57.5Q157.4 54.9 155 53.8Z" fill="none" stroke="#68747b" stroke-opacity=".94" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7L45 53.8Q42.6 54.9 43.4 57.5Q44.3 60.2 47 60.2H153Q155.7 60.2 156.6 57.5Q157.4 54.9 155 53.8Z" fill="none" stroke="url(#hg)" stroke-width=".88" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 33.7L45 53.8Q42.6 54.9 43.4 57.5Q44.3 60.2 47 60.2H153Q155.7 60.2 156.6 57.5Q157.4 54.9 155 53.8Z" transform="translate(-.16 -.16)" fill="none" stroke="#f5f8f9" stroke-opacity=".76" stroke-width=".33" stroke-linecap="round" stroke-linejoin="round"/>';
   // The collar occludes the rest of the wire, but the two arm tips and bottom bar cross the visible inner neckline.
   var NECK_WIRE='<svg class="neck-wire" viewBox="0 0 200 260" aria-hidden="true"><path d="M80 41.01L100 33.7L123.5 42.29" fill="none" stroke="#68747b" stroke-opacity=".94" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 41.01L100 33.7L123.5 42.29" fill="none" stroke="url(#hg)" stroke-width=".88" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 41.01L100 33.7L123.5 42.29" transform="translate(-.16 -.16)" fill="none" stroke="#f5f8f9" stroke-opacity=".76" stroke-width=".33" stroke-linecap="round" stroke-linejoin="round"/><g class="lower-wire"><path d="M86.1 60.2H113.9" fill="none" stroke="#556168" stroke-opacity=".88" stroke-width="1.15" stroke-linecap="butt"/><path d="M86.1 60.2H113.9" fill="none" stroke="#a8b3ba" stroke-opacity=".9" stroke-width=".67" stroke-linecap="butt"/><path d="M86.1 60.2H113.9" transform="translate(0 -.16)" fill="none" stroke="#edf1f3" stroke-opacity=".68" stroke-width=".27" stroke-linecap="butt"/></g></svg>';
-  function neckWire(i){return i===2?NECK_WIRE.replaceAll('M86.1 60.2H113.9','M87.2 60.7H112.8'):NECK_WIRE}
+  function neckWire(i){return P[i].g==='Tainan'?NECK_WIRE.replaceAll('M86.1 60.2H113.9','M87.2 60.7H112.8'):NECK_WIRE}
   var SHAPE={
     tee:'<path class="b" d="M74 54c12 9 40 9 52 0l32 10 26 38-24 14-12-16v140H52V100l-12 16-24-14 26-38z"/><path class="h" d="M74 54c12 9 40 9 52 0"/>',
     shirt:'<path class="b" d="M76 54l24 22 24-22 32 8 22 148-20 4-12-106v136H54V108l-12 106-20-4 22-148z"/><path class="h" d="M76 54l12 26 12-4 12 4 12-26M100 76v166"/><circle class="d" cx="100" cy="110" r="2"/><circle class="d" cx="100" cy="145" r="2"/><circle class="d" cx="100" cy="180" r="2"/>',
