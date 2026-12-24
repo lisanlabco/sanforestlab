@@ -25,7 +25,8 @@
     '@media(hover:hover){.motion-btn:hover{background:rgba(255,255,255,.72)}}'+
     '.motion-btn:focus-visible{outline:2px solid rgba(0,0,0,.6);outline-offset:3px}'+
     '.motion-btn svg{width:14px;height:14px;display:block}.motion-btn .pl,.motion-btn.is-paused .pa{display:none}.motion-btn.is-paused .pl{display:block;transform:translateX(1px)}'+
-    '@media(max-width:1239px){.motion-btn{position:absolute;left:auto;bottom:auto;right:1.25rem;top:calc(76px + env(safe-area-inset-top))}}';
+    '@media(max-width:1239px){.motion-btn{position:absolute;left:auto;bottom:auto;right:1.25rem;top:calc(76px + env(safe-area-inset-top))}}'+
+    '@media(min-width:768px) and (max-width:1239px){.motion-btn{right:46px;top:76px}}';
   document.head.appendChild(css);
   mark();
   document.addEventListener('DOMContentLoaded',function(){
